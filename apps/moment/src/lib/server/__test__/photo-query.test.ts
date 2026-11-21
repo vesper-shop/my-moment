@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { PhotoItem } from "~/types";
-import { countTags, queryPhotos } from "../photos/repository";
+import { countTags, queryPhotos } from "../photos/query";
 
 const photo = (id: string, date: string, tags: string[], title = id): PhotoItem => ({
   id,

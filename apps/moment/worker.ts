@@ -4,13 +4,14 @@ import type { WorkerEnv } from "~/lib/server/access";
 import {
   countPhotos,
   getPhoto,
-  isValidCursor,
+  isPublic,
   loadPhotos,
   listPhotos,
   listRecentPhotos,
   listTagCounts,
   photoImage,
 } from "~/lib/server/photos/repository";
+import { isValidCursor } from "~/lib/server/photos/query";
 import { haulItems, mediaItems, wishlistItems } from "~/lib/server/collection/static";
 import { callback, authorize, readProfile } from "~/lib/server/vesper";
 import { photoListQuerySchema } from "~/lib/server/photos/schema";
@@ -262,7 +263,6 @@ app.get("/api/og/photos/:id", async (c) => {
     image = `data:image/jpeg;base64,${arrayBufferToBase64(await crop.arrayBuffer())}`;
   } else {
     const thumbnail = await photoImage(c.env, photo.id, "thumb");
-    if (!thumbnail) return c.notFound();
     image = `data:image/jpeg;base64,${arrayBufferToBase64(await thumbnail.arrayBuffer())}`;
   }
 
@@ -357,7 +357,7 @@ app.get("/api/og/:section", async (c) => {
         const response = photoId
           ? await photoImage(c.env, photoId[1], "thumb")
           : await c.env.ASSETS.fetch(new Request(new URL(url, c.req.url)));
-        return response && response.ok
+        return response.ok
           ? `data:${photoId ? "image/jpeg" : mimeType(url)};base64,${arrayBufferToBase64(await response.arrayBuffer())}`
           : null;
       }),
@@ -410,14 +410,17 @@ app.get("/api/og/:section", async (c) => {
 });
 
 app.get("/api/photos/:id/:size{original|thumb}", async (c) => {
+  const id = c.req.param("id");
   const size = c.req.param("size") === "thumb" ? "thumb" : "original";
-  const image = await photoImage(c.env, c.req.param("id"), size);
-  if (!image || !image.body) return c.notFound();
-  return new Response(image.body, {
-    headers: {
-      "content-type": image.headers.get("content-type") || "image/jpeg",
-      "cache-control": "public, max-age=86400",
-    },
+  if (!(await isPublic(c.env, id))) return c.notFound();
+  return edgeCache(c.req.raw, c.executionCtx, async () => {
+    const image = await photoImage(c.env, id, size);
+    return new Response(image.body, {
+      headers: {
+        "content-type": image.headers.get("content-type")!,
+        "cache-control": "public, max-age=31536000, immutable",
+      },
+    });
   });
 });
 
