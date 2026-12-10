@@ -1,6 +1,9 @@
 import type { PhotoItem } from "~/types";
-import { normalizeTags } from "./schema";
 import type { PhotoPage, PhotoQuery, TagCount } from "./types";
+
+function normalizeTags(tags: readonly string[]): string[] {
+  return [...new Set(tags.map((tag) => tag.trim().toLowerCase()).filter(Boolean))];
+}
 
 const CURSOR_SEPARATOR = "|";
 const UNDATED_DESC = "";

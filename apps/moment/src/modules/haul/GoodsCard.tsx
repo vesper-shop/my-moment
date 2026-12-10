@@ -2,8 +2,8 @@ import { Show } from "solid-js";
 import { Card, Badge, cn } from "@my-moment/ui";
 import Calendar from "@lucide/solid/icons/calendar";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import type { GoodsItem } from "~/types";
-import { formatPrice, formatDate, getCategoryConfig, getRatingConfig } from "./utils";
+import { CATEGORY_CONFIG, RATING_CONFIG, type GoodsItem } from "~/types";
+import { formatPrice, formatDate } from "./utils";
 
 interface GoodsCardProps {
   item: GoodsItem;
@@ -12,8 +12,8 @@ interface GoodsCardProps {
 }
 
 export function GoodsCard(props: GoodsCardProps) {
-  const category = () => getCategoryConfig(props.item.category);
-  const ratingConfig = () => getRatingConfig(props.item.rating);
+  const category = () => CATEGORY_CONFIG[props.item.category];
+  const ratingConfig = () => RATING_CONFIG[props.item.rating];
 
   return (
     <Card

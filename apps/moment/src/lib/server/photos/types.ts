@@ -25,18 +25,3 @@ export interface PhotoPage {
   photos: PhotoItem[];
   nextCursor: string | null;
 }
-
-export interface CreatePhotoFromR2Input {
-  r2Key: string;
-  thumbnailR2Key: string;
-  title: string;
-  description?: string;
-  tags: string[];
-  date?: string;
-  geo?: { lat: number; lng: number };
-  thumbHash?: string;
-  width: number;
-  height: number;
-  aspectRatio?: number;
-  format?: string;
-}

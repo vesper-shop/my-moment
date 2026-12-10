@@ -19,7 +19,7 @@ export default defineConfig(({ command }) => ({
   },
   plugins: lazyPlugins(() => [
     ...voidPlugin(),
-    ...[tanstackRouter({ target: "solid" })].flat(),
+    ...[tanstackRouter({ target: "solid", autoCodeSplitting: true })].flat(),
     ...tailwindcss(),
     solid(),
   ]),

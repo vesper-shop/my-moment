@@ -7,18 +7,16 @@
     "prepare": "void prepare",
     "dev": "vp dev",
     "build": "vp build",
-    "test": "vp test run --config vitest.config.ts --environment node"
+    "test": "vp test run --config vitest.config.ts --environment node",
+    "coverage": "vp test run --config vitest.config.ts --environment node --coverage"
   },
   "dependencies": {
-    "@6over3/zeroperl-ts": "1.0.10",
     "@lucide/solid": "1.89.0",
     "@mapbox/mapbox-gl-language": "1.0.1",
     "@my-moment/ui": "workspace:*",
     "@resvg/resvg-wasm": "2.6.2",
     "@solid-primitives/intersection-observer": "3.0.0",
     "@tanstack/solid-router": "2.0.0-rc.12",
-    "@uswriting/exiftool": "1.0.9",
-    "heic-to": "1.6.7",
     "hono": "4.13.24",
     "mapbox-gl": "3.36.1",
     "thumbhash": "0.1.1",
@@ -27,8 +25,6 @@
   },
   "devDependencies": {
     "@tanstack/router-plugin": "1.170.1",
-    "@testing-library/jest-dom": "8.0.0",
-    "sharp": "0.35.6",
     "void": "1.14.0"
   }
 }

@@ -39,7 +39,6 @@ curl https://moment.you-find.me/api/photos?search=edinburgh
 
 ## References
 
-- [Afilmory/afilmory](https://github.com/Afilmory/afilmory) — HEIC/HEIF detection and browser-side conversion
 - [Pleasurecruise/my-memos](https://github.com/Pleasurecruise/my-memos) — workspace layout, UI package, theming, and Cloudflare patterns
 - [dogxii/iGoods](https://github.com/dogxii/iGoods) — Haul item model, ratings, and filtering
 - [dogxii/astro-doge](https://github.com/dogxii/astro-doge) — Guestbook interactions and emoji packs

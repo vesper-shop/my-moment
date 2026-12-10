@@ -1,8 +1,8 @@
 import { Show } from "solid-js";
 import { Badge, cn } from "@my-moment/ui";
 import Heart from "@lucide/solid/icons/heart";
-import type { WishItem } from "~/types";
-import { formatPrice, getCategoryConfig } from "./utils";
+import { CATEGORY_CONFIG, type WishItem } from "~/types";
+import { formatPrice } from "./utils";
 
 interface WishCardProps {
   item: WishItem;
@@ -10,7 +10,7 @@ interface WishCardProps {
 }
 
 export function WishCard(props: WishCardProps) {
-  const category = () => getCategoryConfig(props.item.category);
+  const category = () => CATEGORY_CONFIG[props.item.category];
 
   return (
     <div

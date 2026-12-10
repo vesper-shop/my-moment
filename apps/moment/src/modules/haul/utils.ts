@@ -1,8 +1,3 @@
-import { CATEGORY_CONFIG, RATING_CONFIG, type Category, type Rating } from "~/types/haul";
-
-/**
- * Format price for display (e.g. ¥1899, ¥1.2w)
- */
 export function formatPrice(price: number): string {
   if (price >= 10000) {
     const wan = price / 10000;
@@ -11,9 +6,6 @@ export function formatPrice(price: number): string {
   return `¥${price % 1 === 0 ? price.toFixed(0) : price.toFixed(2)}`;
 }
 
-/**
- * Format ISO date string to "yyyy.MM.dd"
- */
 export function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
   if (Number.isNaN(date.getTime())) return dateStr;
@@ -21,18 +13,4 @@ export function formatDate(dateStr: string): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}.${month}.${day}`;
-}
-
-/**
- * Get rating display config
- */
-export function getRatingConfig(rating: Rating) {
-  return RATING_CONFIG[rating];
-}
-
-/**
- * Get category display config
- */
-export function getCategoryConfig(category: Category) {
-  return CATEGORY_CONFIG[category];
 }
