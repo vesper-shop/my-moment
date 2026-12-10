@@ -1,15 +1,13 @@
 import { Show, For, createSignal } from "solid-js";
 import { Button, Badge, Input, Tag, cn } from "@my-moment/ui";
-import {
-  Search,
-  SlidersHorizontal,
-  X,
-  RotateCcw,
-  Clock,
-  ArrowUpAZ,
-  ArrowDownAZ,
-  Star,
-} from "lucide-solid";
+import Search from "@lucide/solid/icons/search";
+import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
+import X from "@lucide/solid/icons/x";
+import RotateCcw from "@lucide/solid/icons/rotate-ccw";
+import Clock from "@lucide/solid/icons/clock";
+import ArrowUpAZ from "@lucide/solid/icons/arrow-up-a-z";
+import ArrowDownAZ from "@lucide/solid/icons/arrow-down-a-z";
+import Star from "@lucide/solid/icons/star";
 import {
   CATEGORY_CONFIG,
   RATING_CONFIG,

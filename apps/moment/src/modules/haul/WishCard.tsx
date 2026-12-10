@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 import { Badge, cn } from "@my-moment/ui";
-import { Heart } from "lucide-solid";
+import Heart from "@lucide/solid/icons/heart";
 import type { WishItem } from "~/types";
 import { formatPrice, getCategoryConfig } from "./utils";
 

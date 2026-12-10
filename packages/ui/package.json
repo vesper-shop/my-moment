@@ -18,16 +18,16 @@
     "storybook:build": "storybook build"
   },
   "dependencies": {
-    "@kobalte/core": "2.0.0-alpha.2",
+    "@kobalte/core": "2.1.0",
+    "@lucide/solid": "1.89.0",
     "clsx": "2.1.1",
-    "lucide-solid": "1.73.0",
-    "tailwind-merge": "3.7.0"
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "10.6.7",
-    "@storybook/addon-docs": "10.6.7",
-    "@storybook/addon-themes": "10.6.7",
-    "storybook": "10.6.7",
-    "storybook-solidjs-vite": "10.7.4"
+    "@storybook/addon-a11y": "11.0.3",
+    "@storybook/addon-docs": "11.0.3",
+    "@storybook/addon-themes": "11.0.3",
+    "storybook": "11.0.3",
+    "storybook-solidjs-vite": "11.0.1"
   }
 }

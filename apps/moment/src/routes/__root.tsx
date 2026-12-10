@@ -1,7 +1,14 @@
 import { createEffect, createSignal, onSettled, Show } from "solid-js";
 import { z } from "zod";
 import { createRootRoute, HeadContent, Link, Outlet, useRouter } from "@tanstack/solid-router";
-import { Images, Map, Library, MessageCircle, ShoppingBag, Heart, Sun, Moon } from "lucide-solid";
+import Images from "@lucide/solid/icons/images";
+import Map from "@lucide/solid/icons/map";
+import Library from "@lucide/solid/icons/library";
+import MessageCircle from "@lucide/solid/icons/message-circle";
+import ShoppingBag from "@lucide/solid/icons/shopping-bag";
+import Heart from "@lucide/solid/icons/heart";
+import Sun from "@lucide/solid/icons/sun";
+import Moon from "@lucide/solid/icons/moon";
 import {
   Avatar,
   Button,

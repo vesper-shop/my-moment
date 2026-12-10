@@ -2,7 +2,10 @@ import { For, Show, createEffect, createMemo, createSignal, onCleanup, onSettled
 import mapboxgl from "mapbox-gl";
 import MapboxLanguage from "@mapbox/mapbox-gl-language";
 import { z } from "zod";
-import { Globe2, Images, LocateFixed, Map as MapIcon } from "lucide-solid";
+import Globe2 from "@lucide/solid/icons/earth";
+import Images from "@lucide/solid/icons/images";
+import LocateFixed from "@lucide/solid/icons/locate-fixed";
+import MapIcon from "@lucide/solid/icons/map";
 import { Button, Spinner, cn, toast } from "@my-moment/ui";
 import { MAPBOX_TOKEN } from "~/lib/map";
 import type { AtlasPoint, PlaceGroup } from "~/types";

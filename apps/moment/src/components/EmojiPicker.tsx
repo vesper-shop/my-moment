@@ -1,5 +1,5 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
-import { Smile } from "lucide-solid";
+import Smile from "@lucide/solid/icons/face-slightly-smiling";
 import { Popover, PopoverContent, PopoverTrigger } from "@my-moment/ui";
 import { EMOJI_PACKS, emojiInputValue } from "~/lib/emojis";
 

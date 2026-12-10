@@ -3,7 +3,11 @@ import type { ComponentProps, JSX } from "@solidjs/web";
 import { Toast as KobalteToast, toaster } from "@kobalte/core/toast";
 import { cn } from "../lib/utils";
 import { omit } from "solid-js";
-import { X, AlertCircle, CheckCircle, Info, AlertTriangle } from "lucide-solid";
+import X from "@lucide/solid/icons/x";
+import AlertCircle from "@lucide/solid/icons/circle-exclamation-point";
+import CheckCircle from "@lucide/solid/icons/circle-check-big";
+import Info from "@lucide/solid/icons/info";
+import AlertTriangle from "@lucide/solid/icons/triangle-exclamation-point";
 
 export { toaster };
 

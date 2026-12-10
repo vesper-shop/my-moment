@@ -11,14 +11,6 @@ allowBuilds:
   sharp: true
   workerd: true
 
-minimumReleaseAgeExclude:
-  - "@tanstack/router-core@1.171.39"
-  - "@tanstack/router-generator@1.167.46"
-  - "@tanstack/router-plugin@1.168.48"
-
 overrides:
-  vite@*: npm:@voidzero-dev/vite-plus-core@1.6.0
-  vitest@*: 5.1.0
-
-patchedDependencies:
-  lucide-solid@1.73.0: patches/lucide-solid@1.73.0.patch
+  vite@*: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vitest@*: 5.1.2

@@ -2,7 +2,7 @@ import type { ComponentProps } from "@solidjs/web";
 import { Dialog as KobalteDialog } from "@kobalte/core/dialog";
 import { cn } from "../lib/utils";
 import { omit } from "solid-js";
-import { X } from "lucide-solid";
+import X from "@lucide/solid/icons/x";
 
 export const Dialog = KobalteDialog;
 

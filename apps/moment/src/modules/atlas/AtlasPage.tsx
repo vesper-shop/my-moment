@@ -1,7 +1,11 @@
 import { For, Show, createMemo, createSignal, lazy, onSettled } from "solid-js";
 import { useNavigate, useSearch } from "@tanstack/solid-router";
 import { z } from "zod";
-import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-solid";
+import CalendarDays from "@lucide/solid/icons/calendar-days";
+import ChevronDown from "@lucide/solid/icons/chevron-down";
+import ChevronLeft from "@lucide/solid/icons/chevron-left";
+import ChevronRight from "@lucide/solid/icons/chevron-right";
+import X from "@lucide/solid/icons/x";
 import {
   Button,
   Popover,

@@ -1,6 +1,6 @@
 import { Show, For, Match, Switch, createSignal, createEffect, type Accessor } from "solid-js";
 import { Dialog, DialogContent, DialogBody, Button } from "@my-moment/ui";
-import { Share2 } from "lucide-solid";
+import Share2 from "@lucide/solid/icons/share-2";
 import {} from "@tanstack/solid-router";
 import { shareLink } from "~/lib/share";
 import { PageHeader } from "~/components/PageHeader";

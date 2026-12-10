@@ -9,7 +9,8 @@ import {
   type Accessor,
 } from "solid-js";
 import { Dialog, DialogContent, DialogBody, Button } from "@my-moment/ui";
-import { SlidersHorizontal, Share2 } from "lucide-solid";
+import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
+import Share2 from "@lucide/solid/icons/share-2";
 import {} from "@tanstack/solid-router";
 import { PageHeader } from "~/components/PageHeader";
 import { EmptyState } from "~/components/EmptyState";

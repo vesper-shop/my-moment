@@ -1,13 +1,11 @@
 import { createSignal, createEffect, onSettled, Show } from "solid-js";
 import { Portal } from "@solidjs/web";
-import {
-  ChevronLeft,
-  ChevronRight,
-  X,
-  PanelRightOpen,
-  PanelRightClose,
-  Share2,
-} from "lucide-solid";
+import ChevronLeft from "@lucide/solid/icons/chevron-left";
+import ChevronRight from "@lucide/solid/icons/chevron-right";
+import X from "@lucide/solid/icons/x";
+import PanelRightOpen from "@lucide/solid/icons/panel-right-open";
+import PanelRightClose from "@lucide/solid/icons/panel-right-close";
+import Share2 from "@lucide/solid/icons/share-2";
 import { Button } from "@my-moment/ui";
 import { shareLink } from "~/lib/share";
 import type { PhotoItem } from "~/types";

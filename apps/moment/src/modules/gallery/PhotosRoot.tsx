@@ -1,6 +1,7 @@
 import { createSignal, Show } from "solid-js";
 import { useNavigate, useSearch } from "@tanstack/solid-router";
-import { Share2, SlidersHorizontal } from "lucide-solid";
+import Share2 from "@lucide/solid/icons/share-2";
+import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
 import { Segment } from "~/components/Segment";
 import { PageHeader } from "~/components/PageHeader";
 import { Button, Spinner } from "@my-moment/ui";

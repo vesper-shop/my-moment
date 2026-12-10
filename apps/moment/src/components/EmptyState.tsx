@@ -1,5 +1,5 @@
 import { Show } from "solid-js";
-import { Inbox } from "lucide-solid";
+import Inbox from "@lucide/solid/icons/inbox";
 import { cn } from "@my-moment/ui";
 import type { EmptyStateProps } from "~/types";
 

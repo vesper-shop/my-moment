@@ -1,5 +1,6 @@
 import { Errored, Loading, Show, createMemo } from "solid-js";
-import { ExternalLink, Music2 } from "lucide-solid";
+import ExternalLink from "@lucide/solid/icons/external-link";
+import Music2 from "@lucide/solid/icons/eighth-note";
 import { Button, Spinner } from "@my-moment/ui";
 import { EmptyState } from "~/components/EmptyState";
 import type { MusicResponse } from "~/types";

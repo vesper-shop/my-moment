@@ -1,6 +1,7 @@
 import type { ComponentProps } from "@solidjs/web";
 import { Select as KobalteSelect } from "@kobalte/core/select";
-import { ChevronDown, Check } from "lucide-solid";
+import ChevronDown from "@lucide/solid/icons/chevron-down";
+import Check from "@lucide/solid/icons/check";
 import { cn } from "../lib/utils";
 import { omit } from "solid-js";
 

@@ -1,5 +1,6 @@
 import { For, Show } from "solid-js";
-import { Check, RotateCcw } from "lucide-solid";
+import Check from "@lucide/solid/icons/check";
+import RotateCcw from "@lucide/solid/icons/rotate-ccw";
 import { Tag, cn } from "@my-moment/ui";
 import { useGallerySettings } from "~/providers/gallery-settings-provider";
 import type { TagCount } from "~/types";

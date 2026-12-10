@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/solid-router";
 import { Errored, Loading, Match, Switch, createMemo } from "solid-js";
 import { z } from "zod";
-import {} from "lucide-solid";
 import { Button, Spinner } from "@my-moment/ui";
 import { PageHeader } from "~/components/PageHeader";
 import { Segment, type SegmentOption } from "~/components/Segment";

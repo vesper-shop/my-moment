@@ -1,5 +1,6 @@
 import { For, Show, createMemo } from "solid-js";
-import { Clapperboard, Film } from "lucide-solid";
+import Clapperboard from "@lucide/solid/icons/clapperboard";
+import Film from "@lucide/solid/icons/film";
 import { EmptyState } from "~/components/EmptyState";
 import type { MediaItem } from "~/types";
 

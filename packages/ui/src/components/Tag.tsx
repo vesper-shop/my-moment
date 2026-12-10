@@ -1,6 +1,6 @@
 import { Show } from "solid-js";
 import type { ComponentProps } from "@solidjs/web";
-import { X } from "lucide-solid";
+import X from "@lucide/solid/icons/x";
 import { cn } from "../lib/utils";
 import { omit } from "solid-js";
 
