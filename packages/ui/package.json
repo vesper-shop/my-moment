@@ -19,15 +19,15 @@
   },
   "dependencies": {
     "@kobalte/core": "2.1.0",
-    "@lucide/solid": "1.89.0",
+    "@lucide/solid": "1.91.0",
     "clsx": "2.1.1",
     "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "11.0.3",
-    "@storybook/addon-docs": "11.0.3",
-    "@storybook/addon-themes": "11.0.3",
-    "storybook": "11.0.3",
+    "@storybook/addon-a11y": "11.0.5",
+    "@storybook/addon-docs": "11.0.5",
+    "@storybook/addon-themes": "11.0.5",
+    "storybook": "11.0.5",
     "storybook-solidjs-vite": "11.0.1"
   }
 }

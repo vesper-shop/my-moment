@@ -44,7 +44,6 @@ const vesper = {
       next: null,
     },
   ],
-  workspace: "owner",
   crop: true,
 };
 
@@ -59,21 +58,10 @@ async function route(input: string | URL | Request, init: RequestInit = {}) {
     if (url.pathname === "/api/photos")
       return json(url.searchParams.get("before") === "older" ? vesper.pages[1] : vesper.pages[0]);
     if (url.pathname.startsWith("/api/photos/")) return bytes("image/jpeg");
-    if (url.pathname === "/.well-known/oauth-authorization-server/api/auth")
-      return json({
-        authorization_endpoint: "https://noted-this.date/oauth/authorize",
-        token_endpoint: "https://noted-this.date/oauth/token",
-        registration_endpoint: "https://noted-this.date/oauth/register",
-      });
-    if (url.pathname === "/oauth/register") return json({ client_id: "client" });
-    if (url.pathname === "/oauth/token") return json({ access_token: "visitor-token" });
-    if (url.pathname === "/api/workspace") {
-      const id = auth === "Bearer vesper-token" ? "owner" : vesper.workspace;
-      return json({
-        workspace: { id, handle: "yiming" },
-        profile: { name: "Yiming", image: null },
-      });
-    }
+    if (url.pathname === "/api/workspace")
+      return auth === "Bearer vesper-token"
+        ? json({ workspace: { handle: "yiming" }, profile: { name: "Yiming", image: null } })
+        : json({ error: "unauthorized" }, 401);
   }
   if (url.hostname === "open.spotify.com")
     return json({ title: "Calm", thumbnail_url: "https://i.scdn.co/cover.jpg" });
@@ -108,16 +96,9 @@ const pageSchema = z.object({
 const read = async <Schema extends z.ZodType>(schema: Schema, path: string) =>
   schema.parse(await (await request(path)).json());
 
-async function connect() {
-  const location = (await request("/api/vesper/connect")).headers.get("location");
-  if (location === null) throw new Error("Expected an OAuth redirect");
-  return new URL(location);
-}
-
 beforeEach(() => {
   kv = memoryKv();
   caches = memoryCaches();
-  vesper.workspace = "owner";
   vesper.crop = true;
   runtime.waitUntil.mockReset();
   vi.stubGlobal("fetch", vi.fn(route));
@@ -229,40 +210,21 @@ describe("collection API", () => {
   });
 });
 
-describe("Vesper owner connection", () => {
-  it("starts OAuth with PKCE and reuses the registered client", async () => {
-    const location = await connect();
-    expect(location.searchParams.get("code_challenge_method")).toBe("S256");
-    expect(location.searchParams.get("client_id")).toBe("client");
-    const state = location.searchParams.get("state");
-    expect(kv.values.has(`vesper:pending:${state}`)).toBe(true);
-    await request("/api/vesper/connect");
-    const registrations = vi
+describe("owner profile", () => {
+  it("reads the workspace behind VESPER_TOKEN and caches it", async () => {
+    for (let i = 0; i < 2; i++)
+      await expect((await request("/api/profile")).json()).resolves.toEqual({
+        profile: { handle: "yiming", name: "Yiming", image: null },
+      });
+    const lookups = vi
       .mocked(fetch)
-      .mock.calls.filter(([url]) => String(url).endsWith("/oauth/register"));
-    expect(registrations).toHaveLength(1);
+      .mock.calls.filter(([url]) => String(url).endsWith("/api/workspace"));
+    expect(lookups).toHaveLength(1);
   });
 
-  it("stores the owner profile after the callback", async () => {
-    expect((await request("/api/vesper/callback")).status).toBe(400);
-    const location = await connect();
-    const callback = await request(
-      `/api/vesper/callback?code=code&state=${location.searchParams.get("state")}`,
-    );
-    expect(callback.headers.get("location")).toBe("/");
-    await expect((await request("/api/profile")).json()).resolves.toEqual({
-      profile: { handle: "yiming", name: "Yiming", image: null },
-    });
-  });
-
-  it("refuses a workspace that does not own the site", async () => {
-    vesper.workspace = "stranger";
-    const location = await connect();
-    const callback = await request(
-      `/api/vesper/callback?code=code&state=${location.searchParams.get("state")}`,
-    );
-    expect(callback.status).toBe(500);
-    await expect((await request("/api/profile")).json()).resolves.toEqual({ profile: null });
+  it("fails when Vesper refuses the token", async () => {
+    expect((await request("/api/profile", { VESPER_TOKEN: "revoked" })).status).toBe(500);
+    expect(kv.values.has("vesper:owner-card")).toBe(false);
   });
 });
 

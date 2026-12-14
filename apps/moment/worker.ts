@@ -28,7 +28,7 @@ import {
 } from "~/lib/server/photos/repository";
 import { photoListQuerySchema } from "~/lib/server/photos/schema";
 import { getSpotifyMusic } from "~/lib/server/spotify";
-import { authorize, callback, readProfile } from "~/lib/server/vesper";
+import { readProfile } from "~/lib/server/vesper";
 import { SITE_ORIGIN } from "~/lib/seo";
 import { mediaKindSchema } from "~/types/media";
 
@@ -96,19 +96,6 @@ app.get("/api/photos/:id/:size{original|thumb}", async (c) => {
 });
 
 app.get("/api/profile", async (c) => c.json({ profile: await readProfile(c.env) }));
-
-app.get("/api/vesper/connect", async (c) =>
-  c.redirect(await authorize(c.env, new URL("/api/vesper/callback", c.req.url).toString())),
-);
-
-app.get("/api/vesper/callback", async (c) => {
-  const code = c.req.query("code");
-  const state = c.req.query("state");
-  if (!code || !state) return c.text(c.req.query("error") || "Missing code.", 400);
-  await callback(c.env, new URL("/api/vesper/callback", c.req.url).toString(), code, state);
-  await c.env.MOMENT_CACHE.delete("vesper:photos");
-  return c.redirect("/");
-});
 
 app.get("/api/tags", async (c) => {
   return c.json({ tags: await listTagCounts(c.env) });
