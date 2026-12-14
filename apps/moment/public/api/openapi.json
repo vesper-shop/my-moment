@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://moment.you-find.me/api"
+      "url": "https://moment.kawa.ee/api"
     }
   ],
   "components": {},

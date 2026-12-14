@@ -9,7 +9,7 @@
     "preview_urls": false,
     "routes": [
       {
-        "pattern": "moment.you-find.me",
+        "pattern": "moment.kawa.ee",
         "custom_domain": true
       }
     ],
@@ -26,6 +26,9 @@
         "invocation_logs": true
       },
       "traces": {
+        "enabled": true
+      },
+      "issues": {
         "enabled": true
       }
     }
@@ -39,7 +42,7 @@
     "preview_urls": false,
     "routes": [
       {
-        "pattern": "moment.you-find.me",
+        "pattern": "moment.kawa.ee",
         "custom_domain": true
       }
     ],
@@ -57,8 +60,11 @@
       },
       "traces": {
         "enabled": true
+      },
+      "issues": {
+        "enabled": true
       }
     }
   },
-  "text": "{\n  \"name\": \"my-moment\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-08-01\",\n  \"upload_source_maps\": true,\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"moment.you-find.me\",\n      \"custom_domain\": true\n    }\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"MOMENT_CACHE\",\n      \"id\": \"50250d1bc6a04bc797cf15cfafdbec07\",\n      \"remote\": true\n    }\n  ],\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": true\n    }\n  }\n}"
+  "text": "{\n  \"name\": \"my-moment\",\n  \"account_id\": \"fb71c4eceaf623ae1b19b8b37d7a38cf\",\n  \"compatibility_date\": \"2026-08-01\",\n  \"upload_source_maps\": true,\n  \"workers_dev\": false,\n  \"preview_urls\": false,\n  \"routes\": [\n    {\n      \"pattern\": \"moment.kawa.ee\",\n      \"custom_domain\": true\n    }\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"MOMENT_CACHE\",\n      \"id\": \"50250d1bc6a04bc797cf15cfafdbec07\",\n      \"remote\": true\n    }\n  ],\n  \"observability\": {\n    \"logs\": {\n      \"enabled\": true,\n      \"invocation_logs\": true\n    },\n    \"traces\": {\n      \"enabled\": true\n    },\n    \"issues\": {\n      \"enabled\": true\n    }\n  }\n}\n"
 }

@@ -19,7 +19,7 @@ export default defineConfig({
     preview_urls: false,
     routes: [
       {
-        pattern: "moment.you-find.me",
+        pattern: "moment.kawa.ee",
         custom_domain: true,
       },
     ],

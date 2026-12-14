@@ -1,5 +1,5 @@
 export const SITE_NAME = "My Moment";
-export const SITE_ORIGIN = "https://moment.you-find.me";
+export const SITE_ORIGIN = "https://moment.kawa.ee";
 
 export const PUBLIC_PAGE_META = {
   gallery: {

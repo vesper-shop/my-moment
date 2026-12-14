@@ -7,7 +7,7 @@ describe("social metadata", () => {
     expect(meta).toContainEqual({ title: "Atlas — My Moment" });
     expect(meta).toContainEqual({
       property: "og:url",
-      content: "https://moment.you-find.me/atlas",
+      content: "https://moment.kawa.ee/atlas",
     });
     expect(meta).toContainEqual({ property: "og:type", content: "website" });
     expect(meta).toContainEqual({

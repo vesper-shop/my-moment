@@ -1,6 +1,6 @@
 # my-moment
 
-Personal moments — [moment.you-find.me](https://moment.you-find.me)
+Personal moments — [moment.kawa.ee](https://moment.kawa.ee)
 
 ## Stack
 
@@ -29,10 +29,10 @@ Add, edit and delete photos in Vesper.
 ## API
 
 Read-only, under `/api`, described by
-[`/api/openapi.json`](https://moment.you-find.me/api/openapi.json).
+[`/api/openapi.json`](https://moment.kawa.ee/api/openapi.json).
 
 ```sh
-curl https://moment.you-find.me/api/photos?search=edinburgh
+curl https://moment.kawa.ee/api/photos?search=edinburgh
 ```
 
 `/llms.txt` and `/.well-known/api-catalog` list these entry points.
