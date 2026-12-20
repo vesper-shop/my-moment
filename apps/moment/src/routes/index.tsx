@@ -34,6 +34,7 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   const { settings } = useGallerySettings();
+  const search = Route.useSearch();
   const [photos, setPhotos] = createSignal<PhotoItem[]>([]);
   const [tags, setTags] = createSignal<TagCount[]>([]);
   const [total, setTotal] = createSignal(0);
@@ -59,6 +60,8 @@ function HomePage() {
         order: sortOrder,
       });
       if (append && cursor()) query.set("cursor", cursor()!);
+      const { photo } = search();
+      if (!append && photo) query.set("through", photo);
       const response = await fetch(`${append ? "/api/photos" : "/api/gallery"}?${query}`);
       if (!response.ok) throw new Error("Failed to load gallery.");
       if (append) {

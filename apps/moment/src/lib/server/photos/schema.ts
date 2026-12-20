@@ -31,6 +31,7 @@ const dateSchema = z.string().refine(isValidDay, "Date must be a valid YYYY-MM-D
 export const photoListQuerySchema = z
   .object({
     cursor: z.string().optional(),
+    through: z.string().nullable().default(null),
     limit: z.coerce.number().int().min(1).max(100).default(25),
     search: searchSchema.optional(),
     fromDate: dateSchema.optional(),

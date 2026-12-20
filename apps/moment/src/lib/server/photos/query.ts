@@ -61,11 +61,13 @@ export function queryPhotos(photos: PhotoItem[], query: PhotoQuery): PhotoPage {
     )
     .filter((photo) => !after || (direction === 1 ? key(photo) > after : key(photo) < after))
     .sort((a, b) => (key(a) > key(b) ? direction : -direction));
-  const page = matching.slice(0, limit);
+  const through = matching.findIndex((photo) => photo.id === query.through) + 1;
+  const page = matching.slice(0, Math.max(limit, through));
   const last = page.at(-1);
   return {
     photos: page,
-    nextCursor: matching.length > limit && last ? encodeCursor(sortValue(last), last.id) : null,
+    nextCursor:
+      matching.length > page.length && last ? encodeCursor(sortValue(last), last.id) : null,
   };
 }
 

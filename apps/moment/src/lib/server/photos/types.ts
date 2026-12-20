@@ -19,6 +19,7 @@ export interface PhotoQuery {
   order: PhotoOrder;
   limit: number;
   cursor?: string;
+  through: string | null;
 }
 
 export interface PhotoPage {

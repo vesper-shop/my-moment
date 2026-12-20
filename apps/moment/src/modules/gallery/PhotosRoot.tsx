@@ -1,4 +1,4 @@
-import { createSignal, Show } from "solid-js";
+import { createEffect, createSignal, Show } from "solid-js";
 import { useNavigate, useSearch } from "@tanstack/solid-router";
 import Share2 from "@lucide/solid/icons/share-2";
 import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
@@ -46,6 +46,12 @@ export function PhotosRoot(props: PhotosRootProps) {
   const closePhoto = () => void navigate({ search: {}, replace: true, resetScroll: false });
 
   const viewerIndex = () => photos().findIndex((photo) => photo.id === search().photo);
+  createEffect(
+    () => props.hasMore && viewerIndex() >= 0 && viewerIndex() >= photos().length - 2,
+    (nearEnd) => {
+      if (nearEnd) props.onLoadMore();
+    },
+  );
 
   const shareGalleryLink = () =>
     void shareLink({ url: `${window.location.origin}/`, title: "Gallery" });
@@ -130,11 +136,7 @@ export function PhotosRoot(props: PhotosRootProps) {
           photos={photos()}
           index={viewerIndex()}
           onClose={closePhoto}
-          onIndexChange={(i) => {
-            openPhoto(photos()[i].id);
-            // Fetch the next page before the viewer reaches the last loaded photo.
-            if (props.hasMore && i >= photos().length - 2) props.onLoadMore();
-          }}
+          onIndexChange={(i) => openPhoto(photos()[i].id)}
         />
       </Show>
     </main>

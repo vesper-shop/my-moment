@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import type { PhotoItem } from "~/types";
 import { countTags, queryPhotos } from "../photos/query";
+import type { PhotoQuery } from "../photos/types";
 
 const photo = (id: string, date: string, tags: string[], title = id): PhotoItem => ({
   id,
@@ -20,7 +21,12 @@ const photos = [
   photo("c", "2026-03-01T00:00:00.000Z", ["food"]),
 ];
 
-const query = { tags: { names: [], mode: "any" as const }, order: "desc" as const, limit: 2 };
+const query: PhotoQuery = {
+  tags: { names: [], mode: "any" },
+  order: "desc",
+  limit: 2,
+  through: null,
+};
 
 describe("photos read from Vesper", () => {
   it("pages newest first with a cursor", () => {
@@ -29,6 +35,19 @@ describe("photos read from Vesper", () => {
     const second = queryPhotos(photos, { ...query, cursor: first.nextCursor! });
     expect(second.photos.map((item) => item.id)).toEqual(["a"]);
     expect(second.nextCursor).toBeNull();
+  });
+
+  it("pages through a linked photo", () => {
+    const last = queryPhotos(photos, { ...query, limit: 1, through: "a" });
+    expect(last.photos.map((item) => item.id)).toEqual(["c", "b", "a"]);
+    expect(last.nextCursor).toBeNull();
+    const middle = queryPhotos(photos, { ...query, limit: 1, through: "b" });
+    expect(middle).toEqual(queryPhotos(photos, query));
+    for (const through of ["c", "missing"]) {
+      expect(queryPhotos(photos, { ...query, through })).toEqual(queryPhotos(photos, query));
+    }
+    const food: PhotoQuery = { ...query, limit: 1, tags: { names: ["food"], mode: "any" } };
+    expect(queryPhotos(photos, { ...food, through: "a" })).toEqual(queryPhotos(photos, food));
   });
 
   it("filters by tags, search and date range", () => {

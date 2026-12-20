@@ -149,6 +149,9 @@ describe("photo API", () => {
   });
 
   it("pages photos and finds a single photo", async () => {
+    const linked = await read(pageSchema, "/api/gallery?limit=1&through=p1");
+    expect(linked.photos.map((photo) => photo.id)).toEqual(["p2", "p1"]);
+    expect(linked.nextCursor).toBeNull();
     const page = await read(pageSchema, "/api/photos?limit=1");
     expect(page.photos).toHaveLength(1);
     expect(page.nextCursor).toEqual(expect.any(String));
