@@ -141,6 +141,7 @@ describe("photo API", () => {
     expect(runtime.waitUntil).not.toHaveBeenCalled();
     await kv.put("vesper:photos", JSON.stringify([]), { metadata: { at: 0 } });
     await expect((await request("/api/atlas")).json()).resolves.toEqual({ photos: [] });
+    await request("/api/atlas");
     expect(runtime.waitUntil).toHaveBeenCalledOnce();
   });
 
@@ -262,6 +263,32 @@ describe("discovery documents", () => {
       expect(await (await request(path)).text()).toContain("p1");
     }
     expect(caches.stores.get("discovery")).toHaveProperty("size", 3);
+  });
+
+  it("OpenAPI routes", async () => {
+    const { paths } = z
+      .object({ paths: z.record(z.string(), z.object({ get: z.object({}) })) })
+      .parse(await (await request("/api/openapi.json")).json());
+    const routes = app.routes
+      .map(({ path }) => path.replace(/:(\w+)(?:\{[^}]+\})?/g, "{$1}"))
+      .filter((path) => path.startsWith("/api/") && !/^\/api\/(og|openapi\.json|\*)/.test(path));
+    expect(Object.keys(paths).toSorted()).toEqual([...new Set(routes)].toSorted());
+  });
+
+  it("home Markdown negotiation", async () => {
+    const headers = { accept: "text/markdown, text/html" };
+    const home = await app.request("https://moment.example/", { headers }, env(), executionCtx);
+    expect(home.headers.get("content-type")).toBe("text/markdown; charset=utf-8");
+    expect(home.headers.get("vary")).toBe("Accept");
+    expect(await home.text()).toContain("p1");
+    expect((await request("/")).headers.get("vary")).toBe("Accept");
+    const photo = await app.request(
+      "https://moment.example/?photo=p1",
+      { headers },
+      env(),
+      executionCtx,
+    );
+    expect(await photo.text()).toContain("<title>Edinburgh — My Moment</title>");
   });
 
   it("redirects legacy photo pages", async () => {

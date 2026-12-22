@@ -10,7 +10,7 @@ const workspaceSchema = z.object({
   workspace: z.object({ handle: z.string() }),
   profile: z.object({ name: z.string(), image: z.string().nullable() }),
 });
-const profileSchema = z.object({
+export const profileSchema = z.object({
   handle: z.string(),
   name: z.string(),
   image: z.string().nullable(),

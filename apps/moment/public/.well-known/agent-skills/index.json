@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "browse-moment",
+      "type": "skill-md",
+      "description": "Search photos, purchases, wishes, anime and films on moment.kawa.ee. Use when asked about photos by date, tag or place, or about these lists.",
+      "url": "/.well-known/agent-skills/browse-moment/SKILL.md",
+      "digest": "sha256:49e77c59c92b8b0868cca20cc4cd6b541f19597dbe53206db1cec4655f0533ef"
+    }
+  ]
+}

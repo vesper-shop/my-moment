@@ -13,6 +13,7 @@ import {
   rssXml,
   sitemapXml,
 } from "~/lib/server/discovery";
+import { openApi } from "~/lib/server/discovery/openapi";
 import { og } from "~/lib/server/og/routes";
 import { resolvePageMeta, staticHead } from "~/lib/server/pages";
 import { isValidCursor } from "~/lib/server/photos/query";
@@ -136,7 +137,7 @@ app.get("/api/music", async (c) => {
   }
 });
 
-app.get("/api/openapi.json", (c) => c.env.ASSETS.fetch(c.req.raw));
+app.get("/api/openapi.json", (c) => c.json(openApi(SITE_ORIGIN)));
 
 app.route("/api/og", og);
 
@@ -194,6 +195,21 @@ app.get("*", async (c) => {
     return c.env.ASSETS.fetch(c.req.raw);
   }
 
+  const accept = c.req.raw.headers.get("accept");
+  if (
+    url.pathname === "/" &&
+    url.search === "" &&
+    accept !== null &&
+    accept.includes("text/markdown")
+  ) {
+    const llms = await app.request(new URL("/llms.txt", url), {}, c.env, c.executionCtx);
+    const markdown = new Response(llms.body, llms);
+    markdown.headers.set("Content-Type", "text/markdown; charset=utf-8");
+    markdown.headers.set("Vary", "Accept");
+    markdown.headers.set("Link", API_LINK_HEADER);
+    return markdown;
+  }
+
   const indexUrl = new URL("/", url);
   const htmlRes = await c.env.ASSETS.fetch(
     new Request(indexUrl.toString(), {
@@ -223,7 +239,10 @@ app.get("*", async (c) => {
     })
     .transform(htmlRes);
   const headers = new Headers(response.headers);
-  if (url.pathname === "/") headers.append("Link", API_LINK_HEADER);
+  if (url.pathname === "/") {
+    headers.append("Link", API_LINK_HEADER);
+    headers.append("Vary", "Accept");
+  }
   return new Response(response.body, { status: page.notFound ? 404 : response.status, headers });
 });
 

@@ -7,6 +7,8 @@ import type { PhotoPage, PhotoQuery, TagCount } from "./types";
 
 const CACHE_KEY = "vesper:photos";
 const FRESH_MS = 60_000;
+// KV keeps serving the previous read for up to a minute after a refresh.
+let refreshedAt = 0;
 const OPENING_QUERY: PhotoQuery = {
   through: null,
   limit: 1,
@@ -92,7 +94,10 @@ async function cachedPhotos(env: WorkerBindings) {
 
 export async function loadPhotos(env: WorkerBindings): Promise<PhotoItem[]> {
   const { photos, stale } = await cachedPhotos(env);
-  if (stale) waitUntil(refreshPhotos(env));
+  if (stale && Date.now() - refreshedAt > FRESH_MS) {
+    refreshedAt = Date.now();
+    waitUntil(refreshPhotos(env));
+  }
   return photos;
 }
 

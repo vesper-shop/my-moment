@@ -16,7 +16,7 @@ const IMAGE_MIME_TYPES: Record<string, string> = {
   avif: "image/avif",
 };
 
-const API_DOCUMENTATION_URL = "https://github.com/Pleasurecruise/my-moment#api";
+const API_DOCUMENTATION_URL = "https://github.com/vesper-shop/my-moment#api";
 
 export const API_LINK_HEADER = [
   '</.well-known/api-catalog>; rel="api-catalog"',
@@ -190,6 +190,7 @@ export function apiCatalog(origin: string): JsonObject {
           },
         ],
         "service-doc": [{ href: API_DOCUMENTATION_URL, type: "text/html" }],
+        status: [{ href: new URL("/api/health", origin).href, type: "application/json" }],
       },
     ],
   };

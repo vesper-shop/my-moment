@@ -35,7 +35,8 @@ Read-only, under `/api`, described by
 curl https://moment.kawa.ee/api/photos?search=edinburgh
 ```
 
-`/llms.txt` and `/.well-known/api-catalog` list these entry points.
+`/llms.txt` and `/.well-known/api-catalog` list these entry points. The home page answers
+`Accept: text/markdown` with `llms.txt`.
 
 ## Performance
 

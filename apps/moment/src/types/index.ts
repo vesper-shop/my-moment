@@ -2,6 +2,7 @@ export { placeGroupSchema } from "./atlas";
 export type { AtlasMonth, AtlasPoint, AtlasView, PlaceGroup } from "./atlas";
 export { mediaFormSchema, mediaItemSchema, mediaKindSchema } from "./media";
 export type { MediaFormData, MediaFormInput, MediaItem, MediaKind } from "./media";
+export { musicResponseSchema } from "./music";
 export type { MusicResponse } from "./music";
 export type { GallerySettings, SortOrder, TagFilterMode } from "./gallery";
 export {
