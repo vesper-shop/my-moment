@@ -5,7 +5,12 @@ import { PUBLIC_PAGE_META, SITE_NAME } from "~/lib/seo";
 export const DISCOVERY_LIMIT = 5000;
 const FEED_PHOTO_LIMIT = 50;
 const SUMMARY_LENGTH = 160;
-const SITE_AUTHOR = { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" };
+const SITE_AUTHOR = {
+  "@type": "Person",
+  "@id": "https://kawa.ee/#person",
+  name: "Pleasure1234",
+  url: "https://kawa.ee/",
+};
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   webp: "image/webp",
