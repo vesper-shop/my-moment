@@ -9,11 +9,12 @@ export interface LazyImageProps extends JSX.ImgHTMLAttributes<HTMLImageElement> 
   thumbHash?: string | null;
   rootMargin?: string;
   threshold?: number;
+  priority: boolean;
 }
 
 export function LazyImage(props: LazyImageProps) {
   const local = props;
-  const rest = omit(props, "thumbHash", "rootMargin", "threshold", "class", "style");
+  const rest = omit(props, "thumbHash", "rootMargin", "threshold", "priority", "class", "style");
 
   const [containerRef, setContainerRef] = createSignal<HTMLDivElement>();
   const [isLoaded, setIsLoaded] = createSignal(false);
@@ -35,14 +36,15 @@ export function LazyImage(props: LazyImageProps) {
         <Thumbhash thumbHash={local.thumbHash!} class="absolute inset-0 scale-110 blur-sm" />
       </Show>
 
-      <Show when={isVisible() && !hasError()}>
+      <Show when={(local.priority || isVisible()) && !hasError()}>
         <img
           {...rest}
           class={cn(
             "h-full w-full object-cover transition-opacity duration-300",
-            isLoaded() ? "opacity-100" : "opacity-0",
+            local.priority || isLoaded() ? "opacity-100" : "opacity-0",
           )}
-          loading="lazy"
+          loading={local.priority ? "eager" : "lazy"}
+          fetchpriority={local.priority ? "high" : "auto"}
           decoding="async"
           onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}

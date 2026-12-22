@@ -34,7 +34,14 @@ export async function readProfile(env: WorkerBindings) {
   const { workspace, profile } = workspaceSchema.parse(
     await (await vesperFetch(env, "/api/workspace")).json(),
   );
-  const result = { handle: workspace.handle, name: profile.name, image: profile.image };
+  const image = profile.image === null ? null : new URL(profile.image);
+  if (image !== null && image.hostname === "avatars.githubusercontent.com")
+    image.searchParams.set("s", "96");
+  const result = {
+    handle: workspace.handle,
+    name: profile.name,
+    image: image === null ? null : image.href,
+  };
   await env.MOMENT_CACHE.put(PROFILE_KEY, JSON.stringify(result), { expirationTtl: PROFILE_TTL });
   return result;
 }

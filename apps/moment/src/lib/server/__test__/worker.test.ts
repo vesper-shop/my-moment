@@ -33,6 +33,7 @@ const vesperPhoto = (id: string, overrides: Record<string, unknown> = {}) => ({
   ...overrides,
 });
 
+let ownerImage: string | null = null;
 const vesper = {
   pages: [
     {
@@ -60,7 +61,10 @@ async function route(input: string | URL | Request, init: RequestInit = {}) {
     if (url.pathname.startsWith("/api/photos/")) return bytes("image/jpeg");
     if (url.pathname === "/api/workspace")
       return auth === "Bearer vesper-token"
-        ? json({ workspace: { handle: "yiming" }, profile: { name: "Yiming", image: null } })
+        ? json({
+            workspace: { handle: "yiming" },
+            profile: { name: "Yiming", image: ownerImage },
+          })
         : json({ error: "unauthorized" }, 401);
   }
   if (url.hostname === "open.spotify.com")
@@ -100,6 +104,7 @@ beforeEach(() => {
   kv = memoryKv();
   caches = memoryCaches();
   vesper.crop = true;
+  ownerImage = null;
   runtime.waitUntil.mockReset();
   vi.stubGlobal("fetch", vi.fn(route));
   vi.stubGlobal("caches", caches);
@@ -225,6 +230,22 @@ describe("owner profile", () => {
     expect(lookups).toHaveLength(1);
   });
 
+  it("requests small GitHub avatars only", async () => {
+    for (const [image, expected] of [
+      [
+        "https://avatars.githubusercontent.com/u/1?v=4",
+        "https://avatars.githubusercontent.com/u/1?v=4&s=96",
+      ],
+      ["https://images.example/me.png", "https://images.example/me.png"],
+    ]) {
+      ownerImage = image;
+      kv.values.clear();
+      await expect((await request("/api/profile")).json()).resolves.toMatchObject({
+        profile: { image: expected },
+      });
+    }
+  });
+
   it("fails when Vesper refuses the token", async () => {
     expect((await request("/api/profile", { VESPER_TOKEN: "revoked" })).status).toBe(500);
     expect(kv.values.has("vesper:owner-card")).toBe(false);
@@ -291,6 +312,17 @@ describe("pages", () => {
     );
     expect(html).toContain("<noscript><main><h1>Atlas — My Moment</h1>");
     expect(response.headers.has("link")).toBe(false);
+  });
+
+  it("preloads the opening photo from the cache", async () => {
+    const calls = vi.mocked(fetch).mock.calls.length;
+    expect(await (await request("/")).text()).not.toContain('rel="preload"');
+    expect(vi.mocked(fetch).mock.calls.length).toBe(calls);
+    await request("/api/gallery");
+    expect(await (await request("/")).text()).toContain(
+      '<link rel="preload" as="image" href="/api/photos/p2/thumb" fetchpriority="high" />',
+    );
+    expect(await (await request("/atlas")).text()).not.toContain('rel="preload"');
   });
 
   it("describes a shared photo and escapes its text", async () => {

@@ -82,6 +82,7 @@ export function Calendar(props: CalendarProps) {
                           src={list()[0].thumbnailUrl}
                           alt={list()[0].title}
                           thumbHash={list()[0].thumbHash}
+                          priority={false}
                           class="size-full transition-transform duration-500 ease-out group-hover:scale-105"
                         />
                         <span class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45" />

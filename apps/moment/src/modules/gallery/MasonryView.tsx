@@ -97,6 +97,7 @@ export function MasonryView(props: MasonryViewProps) {
                   <MasonryPhotoItem
                     photo={photo}
                     width={columnWidth()}
+                    priority={photo === photos()[0]}
                     onClick={() => {
                       const idx = photos().indexOf(photo);
                       if (idx >= 0) props.onPhotoClick?.(idx);

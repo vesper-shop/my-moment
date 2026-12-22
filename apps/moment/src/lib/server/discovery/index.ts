@@ -5,6 +5,7 @@ import { PUBLIC_PAGE_META, SITE_NAME } from "~/lib/seo";
 export const DISCOVERY_LIMIT = 5000;
 const FEED_PHOTO_LIMIT = 50;
 const SUMMARY_LENGTH = 160;
+const SITE_AUTHOR = { "@type": "Person", name: "Pleasure1234", url: "https://kawa.ee/" };
 
 const IMAGE_MIME_TYPES: Record<string, string> = {
   webp: "image/webp",
@@ -64,6 +65,7 @@ export function robotsTxt(origin: string): string {
     "Allow: /api/photos/",
     "Allow: /api/openapi.json",
     "Disallow: /api/",
+    "Content-Signal: search=yes, ai-input=yes",
     "",
     `Sitemap: ${new URL("/sitemap.xml", origin).href}`,
     "",
@@ -209,6 +211,7 @@ export function photoJsonLd(photo: PhotoItem, origin: string): JsonObject {
     ...(photo.height > 0 ? { height: photo.height } : {}),
     ...(photo.date ? { dateCreated: photo.date } : {}),
     dateModified: photo.updatedAt,
+    creator: SITE_AUTHOR,
     ...(photo.tags.length > 0 ? { keywords: photo.tags } : {}),
     ...(photo.geo
       ? {
@@ -233,6 +236,7 @@ export function websiteJsonLd(origin: string): JsonObject {
     name: SITE_NAME,
     description: PUBLIC_PAGE_META.gallery.description,
     url: new URL("/", origin).href,
+    author: SITE_AUTHOR,
   };
 }
 

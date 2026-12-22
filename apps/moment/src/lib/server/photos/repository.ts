@@ -7,6 +7,12 @@ import type { PhotoPage, PhotoQuery, TagCount } from "./types";
 
 const CACHE_KEY = "vesper:photos";
 const FRESH_MS = 60_000;
+const OPENING_QUERY: PhotoQuery = {
+  through: null,
+  limit: 1,
+  order: "desc",
+  tags: { names: [], mode: "any" },
+};
 
 const geoSchema = z.object({ lat: z.number(), lng: z.number() }).nullable();
 const photoPageSchema = z.object({
@@ -104,6 +110,13 @@ export async function listRecentPhotos(env: WorkerBindings, limit: number): Prom
 
 export async function countPhotos(env: WorkerBindings): Promise<number> {
   return (await loadPhotos(env)).length;
+}
+
+export async function cachedOpeningImage(env: WorkerBindings): Promise<string | null> {
+  const cached = await env.MOMENT_CACHE.get<PhotoItem[]>(CACHE_KEY, "json");
+  if (cached === null) return null;
+  const { photos } = queryPhotos(cached, OPENING_QUERY);
+  return photos.length === 0 ? null : photos[0].thumbnailUrl;
 }
 
 export async function getPhoto(env: WorkerBindings, id: string): Promise<PhotoItem | null> {

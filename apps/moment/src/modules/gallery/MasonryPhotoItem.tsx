@@ -7,6 +7,7 @@ import type { PhotoItem } from "~/types";
 interface MasonryPhotoItemProps {
   photo: PhotoItem;
   width?: number;
+  priority: boolean;
   onClick?: () => void;
 }
 
@@ -41,6 +42,7 @@ export function MasonryPhotoItem(props: MasonryPhotoItemProps) {
         thumbHash={photo().thumbHash ?? null}
         class="absolute inset-0 h-full w-full object-cover duration-300 group-hover:scale-105"
         rootMargin="400px"
+        priority={props.priority}
       />
 
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

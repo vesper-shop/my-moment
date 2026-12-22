@@ -11,7 +11,7 @@ import {
   websiteJsonLd,
 } from "./discovery";
 import { getOgImageVersion } from "./og/cache";
-import { getPhoto } from "./photos/repository";
+import { cachedOpeningImage, getPhoto } from "./photos/repository";
 
 export interface PageMeta {
   title: string;
@@ -25,6 +25,7 @@ export interface PageMeta {
   robots?: string;
   notFound?: boolean;
   jsonLd?: JsonObject;
+  preloadImage: string | null;
   /** Plain-text body for crawlers that do not run JavaScript. */
   fallback?: { heading: string; text: string; imageUrl?: string };
 }
@@ -48,6 +49,7 @@ function staticPageMeta(origin: string, key: PublicPageKey): PageMeta {
     imageHeight: 630,
     imageType: "image/png",
     type: "website",
+    preloadImage: null,
     fallback: { heading: page.title, text: page.description },
   };
 }
@@ -88,6 +90,7 @@ export async function resolvePageMeta(url: URL, env: WorkerBindings): Promise<Pa
         imageWidth: 1200,
         imageHeight: 630,
         type: "article",
+        preloadImage: null,
         jsonLd: photoJsonLd(photo, url.origin),
         fallback: {
           heading: title,
@@ -96,7 +99,11 @@ export async function resolvePageMeta(url: URL, env: WorkerBindings): Promise<Pa
         },
       };
     }
-    return { ...staticPageMeta(url.origin, "gallery"), jsonLd: websiteJsonLd(url.origin) };
+    return {
+      ...staticPageMeta(url.origin, "gallery"),
+      preloadImage: await cachedOpeningImage(env),
+      jsonLd: websiteJsonLd(url.origin),
+    };
   }
   if (path === "/atlas") return staticPageMeta(url.origin, "atlas");
   if (path === "/messages" || path === "/snapshot") return staticPageMeta(url.origin, "guestbook");
@@ -121,6 +128,7 @@ export async function resolvePageMeta(url: URL, env: WorkerBindings): Promise<Pa
       imageWidth: 1200,
       imageHeight: 630,
       type: "article",
+      preloadImage: null,
       fallback: {
         heading: item.name,
         text: description,
@@ -180,6 +188,11 @@ export function staticHead(page: PageMeta): { head: string; body: string } {
   const head = [
     ...Object.entries(tags).map(([name, value]) => headTag(name, value)),
     `<link rel="alternate" type="application/rss+xml" title="${SITE_NAME} RSS" href="/rss.xml" data-static-head />`,
+    ...(page.preloadImage === null
+      ? []
+      : [
+          `<link rel="preload" as="image" href="${escAttr(page.preloadImage)}" fetchpriority="high" />`,
+        ]),
     ...(page.jsonLd
       ? [`<script type="application/ld+json" data-static-head>${toJsonLd(page.jsonLd)}</script>`]
       : []),

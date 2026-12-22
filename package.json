@@ -16,7 +16,8 @@
     "check": "pnpm --filter @my-moment/app prepare && vp check && pnpm typecheck",
     "typecheck": "tsc --noEmit -p apps/moment/tsconfig.json && tsc --noEmit -p packages/ui/tsconfig.json",
     "lint": "vp lint",
-    "format": "vp fmt"
+    "format": "vp fmt",
+    "perf": "lhci autorun"
   },
   "devDependencies": {
     "@solidjs/web": "2.0.5",

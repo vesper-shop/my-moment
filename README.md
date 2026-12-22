@@ -37,6 +37,10 @@ curl https://moment.kawa.ee/api/photos?search=edinburgh
 
 `/llms.txt` and `/.well-known/api-catalog` list these entry points.
 
+## Performance
+
+`pnpm perf` checks the Lighthouse budgets on the live site; it needs the global `lhci` (`npm:@lhci/cli`).
+
 ## References
 
 - [Pleasurecruise/my-memos](https://github.com/Pleasurecruise/my-memos) — workspace layout, UI package, theming, and Cloudflare patterns
