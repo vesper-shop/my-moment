@@ -255,7 +255,9 @@ describe("owner profile", () => {
 
 describe("discovery documents", () => {
   it("serves robots, the API catalog and cached feeds", async () => {
-    expect(await (await request("/robots.txt")).text()).toContain("Sitemap:");
+    const robots = await (await request("/robots.txt")).text();
+    expect(robots).toContain("Sitemap:");
+    expect(robots).not.toContain("Disallow:");
     expect((await request("/.well-known/api-catalog")).headers.get("content-type")).toContain(
       "linkset+json",
     );

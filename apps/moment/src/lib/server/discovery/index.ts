@@ -66,10 +66,6 @@ export function robotsTxt(origin: string): string {
   return [
     "User-agent: *",
     "Allow: /",
-    "Allow: /api/og/",
-    "Allow: /api/photos/",
-    "Allow: /api/openapi.json",
-    "Disallow: /api/",
     "Content-Signal: search=yes, ai-input=yes",
     "",
     `Sitemap: ${new URL("/sitemap.xml", origin).href}`,

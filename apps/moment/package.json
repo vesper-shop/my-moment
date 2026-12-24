@@ -11,13 +11,13 @@
     "coverage": "vp test run --config vitest.config.ts --environment node --coverage"
   },
   "dependencies": {
-    "@lucide/solid": "1.94.0",
+    "@lucide/solid": "1.96.0",
     "@mapbox/mapbox-gl-language": "1.0.1",
     "@my-moment/ui": "workspace:*",
     "@resvg/resvg-wasm": "2.6.2",
     "@solid-primitives/intersection-observer": "3.0.1",
     "@tanstack/solid-router": "2.0.0-rc.12",
-    "hono": "5.0.3",
+    "hono": "5.0.5",
     "mapbox-gl": "3.37.1",
     "thumbhash": "0.1.1",
     "yaml": "2.9.1",
@@ -25,6 +25,6 @@
   },
   "devDependencies": {
     "@tanstack/router-plugin": "1.170.1",
-    "void": "1.18.1"
+    "void": "1.19.1"
   }
 }
