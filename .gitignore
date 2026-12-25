@@ -5,6 +5,7 @@ node_modules/
 # Build output
 dist/
 coverage/
+apps/moment/e2e/.results/
 .turbo/
 .svelte-kit/
 .vite/

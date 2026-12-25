@@ -38,6 +38,11 @@ curl https://moment.kawa.ee/api/photos?search=edinburgh
 `/llms.txt` and `/.well-known/api-catalog` list these entry points. The home page answers
 `Accept: text/markdown` with `llms.txt`.
 
+## Tests
+
+`pnpm coverage` runs the unit tests and fails below 80%. `pnpm e2e` builds the Worker and drives it in Chromium with
+Vesper mocked, so neither the network nor the live cache is touched.
+
 ## Performance
 
 `pnpm perf` checks the Lighthouse budgets on the live site; it needs the global `lhci` (`npm:@lhci/cli`).

@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit -p apps/moment/tsconfig.json && tsc --noEmit -p packages/ui/tsconfig.json",
     "lint": "vp lint",
     "format": "vp fmt",
-    "perf": "lhci autorun"
+    "perf": "lhci autorun",
+    "e2e": "pnpm --filter @my-moment/app e2e"
   },
   "devDependencies": {
     "@solidjs/web": "2.0.6",
@@ -28,7 +29,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "7.1.2",
     "vite-plugin-solid": "3.0.0-next.27",
-    "vite-plus": "1.11.1"
+    "vite-plus": "1.12.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

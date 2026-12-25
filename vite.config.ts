@@ -2,6 +2,8 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   lint: {
+    // Playwright fixtures without dependencies are declared as `async ({}, use) => …`.
+    rules: { "no-empty-pattern": ["warn", { allowObjectPatternsAsParameters: true }] },
     ignorePatterns: ["dist/**", "build/**", ".wrangler/**"],
   },
   fmt: {
