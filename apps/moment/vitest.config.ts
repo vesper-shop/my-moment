@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   test: {
+    include: ["src/**/*.test.ts"],
     coverage: {
       include: ["src/**/*.ts", "routes/**/*.ts", "worker.ts", "../../packages/ui/src/**/*.ts"],
       exclude: ["**/*.d.ts", "**/__test__/**", "src/routeTree.gen.ts", "src/types/**"],
