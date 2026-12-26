@@ -347,6 +347,15 @@
       "updatedAt": "2026-09-19T11:44:51.000Z"
     },
     {
+      "id": "01100415-a05a-475d-a2b2-34994a52b1df",
+      "kind": "film",
+      "title": "复仇者联盟5：毁灭之日",
+      "description": "",
+      "imageUrl": "/img/film/image106.jpg",
+      "createdAt": "2026-12-26T21:08:18.000Z",
+      "updatedAt": "2026-12-26T21:08:18.000Z"
+    },
+    {
       "id": "4bc0996e-970f-4dad-ae9e-d5e1e861d022",
       "kind": "film",
       "title": "旺达幻视",
@@ -894,6 +903,15 @@
       "imageUrl": "/img/film/image105.jpg",
       "createdAt": "2026-09-19T11:54:55.000Z",
       "updatedAt": "2026-09-19T11:54:55.000Z"
+    },
+    {
+      "id": "46e9a99d-c227-496e-a43f-dd5c1c915c7a",
+      "kind": "film",
+      "title": "沙丘3",
+      "description": "",
+      "imageUrl": "/img/film/image107.jpg",
+      "createdAt": "2026-12-26T21:08:18.000Z",
+      "updatedAt": "2026-12-26T21:08:18.000Z"
     }
   ],
   "haul": [
