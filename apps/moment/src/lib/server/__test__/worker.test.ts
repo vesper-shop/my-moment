@@ -165,6 +165,13 @@ describe("photo API", () => {
     expect((await request("/api/photos/secret")).status).toBe(404);
   });
 
+  it("answers browsers on other sites", async () => {
+    for (const path of ["/api/photos", "/api/photos/p1/thumb"]) {
+      expect((await request(path)).headers.get("access-control-allow-origin")).toBe("*");
+    }
+    expect((await request("/")).headers.get("access-control-allow-origin")).toBeNull();
+  });
+
   it("proxies images only for public photos through the edge cache", async () => {
     const image = await request("/api/photos/p1/thumb");
     expect(image.headers.get("cache-control")).toContain("immutable");

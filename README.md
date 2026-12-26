@@ -28,8 +28,8 @@ photos in Vesper.
 
 ## API
 
-Read-only, under `/api`, described by
-[`/api/openapi.json`](https://moment.kawa.ee/api/openapi.json).
+Read-only, under `/api`, open to browsers on any site, described by
+[`/api/openapi.json`](https://moment.kawa.ee/api/openapi.json). kawa.ee lists the newest photos from it.
 
 ```sh
 curl https://moment.kawa.ee/api/photos?search=edinburgh

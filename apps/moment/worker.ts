@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 import type { WorkerEnv } from "~/lib/server/access";
 import { haulItems, mediaItems, wishlistItems } from "~/lib/server/collection/static";
 import {
@@ -34,6 +35,8 @@ import { SITE_ORIGIN } from "~/lib/seo";
 import { mediaKindSchema } from "~/types/media";
 
 const app = new Hono<WorkerEnv>();
+
+app.use("/api/*", cors({ origin: "*", allowMethods: ["GET", "HEAD"] }));
 
 app.get("/api/health", (c) =>
   c.json({

@@ -27,6 +27,6 @@
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@tanstack/router-plugin": "1.170.3",
-    "void": "1.20.0"
+    "void": "1.20.1"
   }
 }
