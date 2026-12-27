@@ -1,15 +1,17 @@
-import { createSignal, createEffect, onSettled, Show } from "solid-js";
-import { Portal } from "@solidjs/web";
+import { For, Show, createEffect, createSignal, onSettled } from "solid-js";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import X from "@lucide/solid/icons/x";
-import PanelRightOpen from "@lucide/solid/icons/panel-right-open";
-import PanelRightClose from "@lucide/solid/icons/panel-right-close";
+import Info from "@lucide/solid/icons/info";
 import Share2 from "@lucide/solid/icons/share-2";
-import { Button } from "@my-moment/ui";
+import X from "@lucide/solid/icons/x";
+import { Button, Dialog, DialogPortal, cn, type ButtonProps } from "@my-moment/ui";
+import { Thumbhash } from "~/components/Thumbhash";
 import { shareLink } from "~/lib/share";
 import type { PhotoItem } from "~/types";
 import { PhotoDetails } from "./PhotoDetails";
+
+const SWIPE_DISTANCE = 48;
+const ARROW = "row-start-1 hidden place-self-center lg:inline-flex";
 
 interface PhotoViewerProps {
   photos: PhotoItem[];
@@ -20,162 +22,195 @@ interface PhotoViewerProps {
 
 export function PhotoViewer(props: PhotoViewerProps) {
   const photo = () => props.photos[props.index];
-  const [sidebarOpen, setSidebarOpen] = createSignal(true);
-  const [loadedUrl, setLoadedUrl] = createSignal("");
+  const [open, setOpen] = createSignal(true);
+  const [infoOpen, setInfoOpen] = createSignal(true);
+  let strip!: HTMLDivElement;
+  let touch: Touch | null = null;
 
+  const step = (by: number) => {
+    const next = props.index + by;
+    if (next >= 0 && next < props.photos.length) props.onIndexChange(next);
+  };
+
+  const close = () => {
+    if (!open()) return;
+    setOpen(false);
+    props.onClose();
+  };
+
+  const centerThumbnail = (index: number, behavior: ScrollBehavior) => {
+    strip.children[index].scrollIntoView({ behavior, inline: "center", block: "nearest" });
+  };
+
+  onSettled(() => centerThumbnail(props.index, "instant"));
   createEffect(
-    () => ({ index: props.index, photos: props.photos }),
-    ({ index: idx, photos }) => {
-      [idx - 1, idx + 1]
-        .filter((i) => i >= 0 && i < photos.length)
-        .forEach((i) => {
-          const img = new Image();
-          img.src = photos[i].url;
-        });
-    },
+    () => props.index,
+    (index) => centerThumbnail(index, "auto"),
+    { defer: true },
   );
 
-  const goPrev = () => {
-    if (props.index > 0) props.onIndexChange(props.index - 1);
-  };
-  const goNext = () => {
-    if (props.index < props.photos.length - 1) props.onIndexChange(props.index + 1);
-  };
-
-  onSettled(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") props.onClose();
-      if (e.key === "ArrowLeft") goPrev();
-      if (e.key === "ArrowRight") goNext();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  });
-
   return (
-    <Portal>
-      <div class="fixed inset-0 z-50 flex bg-background/95 backdrop-blur-sm">
-        <div class="relative flex min-h-0 min-w-0 flex-1 flex-col">
-          <div class="flex items-center justify-between px-4 py-3">
-            <span class="text-sm tabular-nums text-muted-foreground">
-              {props.index + 1} / {props.photos.length}
-            </span>
-            <div class="flex items-center gap-2">
-              <Button
-                variant="ghost"
-                size="icon"
-                class="size-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-                onClick={() =>
-                  void shareLink({
-                    url: `${window.location.origin}/?photo=${encodeURIComponent(photo().id)}`,
-                    title: photo().title,
-                  })
-                }
-              >
-                <Share2 size={15} />
-              </Button>
-              <Show when={!sidebarOpen()}>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  class="size-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-                  onClick={() => setSidebarOpen(true)}
-                >
-                  <PanelRightOpen size={16} />
-                </Button>
-              </Show>
-              <Button
-                variant="ghost"
-                size="icon"
-                class="size-8 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
-                onClick={props.onClose}
-              >
-                <X size={18} />
-              </Button>
-            </div>
-          </div>
-
-          <div class="flex min-h-0 flex-1 items-center justify-center px-12">
-            <Show when={props.index > 0}>
-              <Button
-                variant="ghost"
-                size="icon"
-                class="absolute left-4 top-1/2 -translate-y-1/2 size-10 rounded-full bg-card/80 text-muted-foreground backdrop-blur-sm hover:bg-muted hover:text-foreground"
-                onClick={goPrev}
-              >
-                <ChevronLeft size={22} />
-              </Button>
-            </Show>
-
-            <div class="relative flex h-full w-full items-center justify-center overflow-hidden p-4">
-              <img
-                src={
-                  loadedUrl() === photo().url ? photo().url : photo().thumbnailUrl || photo().url
-                }
-                alt={photo().title}
-                class="h-full w-full object-contain transition-opacity duration-300"
-                draggable={false}
-                onLoad={() => {
-                  const url = photo().url;
-                  if (loadedUrl() !== url) {
-                    const img = new Image();
-                    img.src = url;
-                    img.onload = () => setLoadedUrl(url);
-                  }
-                }}
-              />
-            </div>
-
-            <Show when={props.index < props.photos.length - 1}>
-              <Button
-                variant="ghost"
-                size="icon"
-                class="absolute right-4 top-1/2 -translate-y-1/2 size-10 rounded-full bg-card/80 text-muted-foreground backdrop-blur-sm hover:bg-muted hover:text-foreground"
-                onClick={goNext}
-              >
-                <ChevronRight size={22} />
-              </Button>
-            </Show>
-          </div>
-          <details class="group max-h-[42dvh] shrink-0 overflow-auto border-t border-border bg-background/92 lg:hidden">
-            <summary class="sticky top-0 flex cursor-pointer list-none items-center justify-between bg-background/95 px-4 py-3 text-sm font-medium backdrop-blur-sm">
-              Photo details
-              <span class="text-xs font-normal text-muted-foreground group-open:hidden">Open</span>
-              <span class="hidden text-xs font-normal text-muted-foreground group-open:inline">
-                Close
-              </span>
-            </summary>
-            <PhotoDetails photo={photo()} class="px-4 pb-5" />
-          </details>
-        </div>
-
-        <div
-          class="hidden shrink-0 flex-col border-l border-border bg-background/60 backdrop-blur-sm transition-all duration-300 lg:flex"
-          style={{ width: sidebarOpen() ? "20rem" : "0", overflow: "hidden" }}
+    <Dialog open={open()} onOpenChange={close}>
+      <DialogPortal>
+        <Dialog.Content
+          role="dialog"
+          tabindex={-1}
+          class="fixed inset-0 z-50 grid grid-cols-[1fr_auto] grid-rows-[auto_minmax(0,1fr)_auto] overflow-clip bg-background outline-none lg:grid-cols-[6rem_minmax(0,1fr)_6rem] lg:grid-rows-[minmax(0,1fr)_auto]"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            if (event.target instanceof HTMLElement) event.target.focus();
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowLeft") step(-1);
+            if (event.key === "ArrowRight") step(1);
+          }}
         >
-          <div class="flex h-full w-80 flex-col">
-            <div class="flex items-center justify-between border-b border-border px-4 py-3">
-              <span class="text-sm text-muted-foreground">Info</span>
-              <Button
-                variant="ghost"
-                size="icon"
-                class="size-7 rounded text-muted-foreground hover:bg-muted hover:text-foreground"
-                onClick={() => setSidebarOpen(false)}
-              >
-                <PanelRightClose size={16} />
-              </Button>
-            </div>
+          <Thumbhash
+            thumbHash={photo().thumbHash}
+            class="pointer-events-none absolute inset-0 -z-10 scale-125 object-cover opacity-30 mix-blend-color blur-3xl"
+          />
 
-            <div class="flex-1 overflow-auto p-4">
-              <PhotoDetails photo={photo()} />
-            </div>
+          <span class="col-start-1 row-start-1 self-center px-4 text-sm tabular-nums text-muted-foreground lg:mt-6 lg:place-self-start lg:justify-self-center lg:px-0 lg:leading-9">
+            {props.index + 1} / {props.photos.length}
+          </span>
+          <div class="flex flex-row-reverse gap-2 px-4 py-2 lg:col-start-3 lg:row-start-1 lg:mt-6 lg:flex-col lg:place-self-start lg:justify-self-center lg:p-0">
+            <Control class="lg:mb-4" aria-label="Close photo" onClick={close}>
+              <X size={17} />
+            </Control>
+            <Control
+              class="hidden aria-pressed:bg-muted aria-pressed:text-foreground lg:inline-flex"
+              aria-label="Photo details"
+              aria-pressed={infoOpen() ? "true" : "false"}
+              onClick={() => setInfoOpen(!infoOpen())}
+            >
+              <Info size={16} />
+            </Control>
+            <Control
+              aria-label="Share photo"
+              onClick={() =>
+                void shareLink({
+                  url: `${window.location.origin}/?photo=${encodeURIComponent(photo().id)}`,
+                  title: photo().title,
+                })
+              }
+            >
+              <Share2 size={15} />
+            </Control>
           </div>
-        </div>
-      </div>
-    </Portal>
+
+          <div
+            class={cn(
+              "photo-spread col-span-full lg:col-span-1 lg:col-start-2 lg:row-start-1",
+              infoOpen() && "with-details",
+            )}
+            style={{ "--ratio": `${photo().width / photo().height}` }}
+          >
+            <div
+              class="grid place-items-center"
+              onTouchStart={(event) => {
+                const viewport = window.visualViewport;
+                const zoomed = viewport !== null && viewport.scale > 1;
+                touch = event.touches.length > 1 || zoomed ? null : event.touches[0];
+              }}
+              onTouchEnd={(event) => {
+                if (!touch) return;
+                const across = event.changedTouches[0].clientX - touch.clientX;
+                const down = event.changedTouches[0].clientY - touch.clientY;
+                if (Math.abs(across) > SWIPE_DISTANCE && Math.abs(across) > 2 * Math.abs(down))
+                  step(across < 0 ? 1 : -1);
+              }}
+            >
+              <Show when={photo()} keyed>
+                {(item) => <Picture photo={item} />}
+              </Show>
+            </div>
+            <PhotoDetails photo={photo()} />
+          </div>
+          <Show when={props.index > 0}>
+            <Control
+              class={cn(ARROW, "col-start-1")}
+              aria-label="Previous photo"
+              onClick={() => step(-1)}
+            >
+              <ChevronLeft size={18} />
+            </Control>
+          </Show>
+          <Show when={props.index < props.photos.length - 1}>
+            <Control
+              class={cn(ARROW, "col-start-3")}
+              aria-label="Next photo"
+              onClick={() => step(1)}
+            >
+              <ChevronRight size={18} />
+            </Control>
+          </Show>
+
+          <div
+            ref={(element) => {
+              strip = element;
+            }}
+            class="col-span-full flex gap-2 overflow-x-auto p-4 justify-center-safe motion-safe:scroll-smooth"
+          >
+            <For each={props.photos}>
+              {(item, index) => (
+                <button
+                  type="button"
+                  aria-label={`Open ${item.title}`}
+                  aria-current={index() === props.index ? "true" : "false"}
+                  class="relative size-12 shrink-0 cursor-pointer overflow-hidden rounded-sm ring-ring ring-offset-2 ring-offset-background transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 aria-[current=true]:ring-2"
+                  onClick={() => props.onIndexChange(index())}
+                >
+                  <Thumbhash thumbHash={item.thumbHash} class="absolute inset-0 object-cover" />
+                  <img
+                    src={item.thumbnailUrl}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    class="relative size-full object-cover"
+                  />
+                </button>
+              )}
+            </For>
+          </div>
+        </Dialog.Content>
+      </DialogPortal>
+    </Dialog>
+  );
+}
+
+function Control(props: ButtonProps) {
+  return (
+    <Button
+      {...props}
+      variant="outline"
+      size="icon"
+      title={props["aria-label"]}
+      class={cn(
+        "size-11 rounded-full bg-card text-muted-foreground shadow-sm lg:size-9",
+        props.class,
+      )}
+    />
+  );
+}
+
+function Picture(props: { photo: PhotoItem }) {
+  const [loaded, setLoaded] = createSignal(false);
+  return (
+    <div
+      class="photo-frame relative ring-1 ring-border"
+      style={{ "max-width": `${props.photo.width}px` }}
+    >
+      <img src={props.photo.thumbnailUrl} alt="" class="absolute inset-0 size-full" />
+      <img
+        src={props.photo.url}
+        alt={props.photo.title}
+        draggable={false}
+        class={cn(
+          "absolute inset-0 size-full transition-opacity duration-300",
+          loaded() ? "opacity-100" : "opacity-0",
+        )}
+        onLoad={() => setLoaded(true)}
+      />
+    </div>
   );
 }

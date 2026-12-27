@@ -1,12 +1,14 @@
 import { waitUntil } from "cloudflare:workers";
 import { z } from "zod";
 import type { PhotoItem, WorkerBindings } from "~/types";
+import { exifSchema, geoSchema } from "~/types/photo";
 import { vesperFetch } from "../vesper";
 import { countTags, queryPhotos } from "./query";
 import type { PhotoPage, PhotoQuery, TagCount } from "./types";
 
-const CACHE_KEY = "vesper:photos";
+const CACHE_KEY = "photos";
 const FRESH_MS = 60_000;
+const IMAGE_TTL = 30 * 86_400;
 // KV keeps serving the previous read for up to a minute after a refresh.
 let refreshedAt = 0;
 const OPENING_QUERY: PhotoQuery = {
@@ -16,15 +18,19 @@ const OPENING_QUERY: PhotoQuery = {
   tags: { names: [], mode: "any" },
 };
 
-const geoSchema = z.object({ lat: z.number(), lng: z.number() }).nullable();
 const photoPageSchema = z.object({
   photos: z.array(
     z.object({
       id: z.string(),
+      version: z.string(),
       width: z.number(),
       height: z.number(),
       takenAt: z.number().nullable(),
-      geo: geoSchema,
+      offset: z.number().nullable(),
+      geo: geoSchema.nullable(),
+      altitude: z.number().nullable(),
+      place: z.string().nullable(),
+      exif: exifSchema,
       entryId: z.string(),
       caption: z.string(),
       tags: z.array(z.string()),
@@ -56,23 +62,25 @@ async function fetchPhotos(env: WorkerBindings): Promise<PhotoItem[]> {
     .filter((photo) => photo.visibility === "public")
     .map((photo) => {
       const [title = "", ...rest] = photo.caption.split("\n\n");
-      const date = new Date(
-        photo.takenAt === null ? photo.occurredAt : photo.takenAt,
-      ).toISOString();
+      const takenAt = photo.takenAt === null ? null : new Date(photo.takenAt).toISOString();
       return {
         id: photo.id,
-        url: `/api/photos/${photo.id}/original`,
-        thumbnailUrl: `/api/photos/${photo.id}/thumb`,
+        version: photo.version,
+        url: `/api/photos/${photo.id}/large?v=${photo.version}`,
+        thumbnailUrl: `/api/photos/${photo.id}/thumb?v=${photo.version}`,
         thumbHash: hex(photo.thumbHash),
         title,
-        description: rest.length === 0 ? undefined : rest.join("\n\n"),
+        description: rest.length === 0 ? null : rest.join("\n\n"),
         width: photo.width,
         height: photo.height,
-        aspectRatio: photo.width / photo.height,
         tags: photo.tags,
-        date,
-        updatedAt: date,
-        geo: photo.geo === null ? undefined : photo.geo,
+        date: takenAt === null ? new Date(photo.occurredAt).toISOString() : takenAt,
+        takenAt,
+        offset: photo.offset,
+        geo: photo.geo,
+        altitude: photo.altitude,
+        place: photo.place,
+        exif: photo.exif,
       };
     });
 }
@@ -99,10 +107,6 @@ export async function loadPhotos(env: WorkerBindings): Promise<PhotoItem[]> {
     waitUntil(refreshPhotos(env));
   }
   return photos;
-}
-
-export async function isPublic(env: WorkerBindings, id: string) {
-  return (await cachedPhotos(env)).photos.some((photo) => photo.id === id);
 }
 
 export async function listPhotos(env: WorkerBindings, query: PhotoQuery): Promise<PhotoPage> {
@@ -133,5 +137,16 @@ export async function listTagCounts(env: WorkerBindings): Promise<TagCount[]> {
   return countTags(await loadPhotos(env));
 }
 
-export const photoImage = (env: WorkerBindings, id: string, size: "original" | "thumb") =>
-  vesperFetch(env, `/api/photos/${id}?size=${size}`);
+export async function photoImage(
+  env: WorkerBindings,
+  { id, version }: Pick<PhotoItem, "id" | "version">,
+  size: "large" | "thumb",
+): Promise<ArrayBuffer> {
+  const key = `image:${id}:${version}:${size}`;
+  const stored = await env.MOMENT_CACHE.get(key, "arrayBuffer");
+  if (stored !== null) return stored;
+  const response = await vesperFetch(env, `/api/photos/${id}?size=${size}`);
+  const image = await response.arrayBuffer();
+  waitUntil(env.MOMENT_CACHE.put(key, image, { expirationTtl: IMAGE_TTL }));
+  return image;
+}

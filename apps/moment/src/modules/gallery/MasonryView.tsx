@@ -53,9 +53,7 @@ export function MasonryView(props: MasonryViewProps) {
     const heights = Array.from({ length: columnCount() }, () => 0);
 
     photos().forEach((photo) => {
-      const ar =
-        photo.aspectRatio || (photo.width && photo.height ? photo.width / photo.height : 1);
-      const normalizedH = 1 / (ar || 1);
+      const normalizedH = photo.height / photo.width;
 
       let shortest = 0;
       let minH = heights[0]!;

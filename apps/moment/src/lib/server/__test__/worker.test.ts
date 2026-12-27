@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { z } from "zod";
+import { PHOTO } from "~/lib/__test__/photo";
 import app from "../../../../worker";
 import { assets, memoryCaches, memoryKv, TestHTMLRewriter } from "./bindings";
 
@@ -20,10 +21,15 @@ vi.mock("@resvg/resvg-wasm", () => ({
 const day = (iso: string) => Date.parse(iso);
 const vesperPhoto = (id: string, overrides: Record<string, unknown> = {}) => ({
   id,
+  version: "4f1d",
   width: 1200,
   height: 800,
   takenAt: day("2026-05-01T08:00:00Z"),
+  offset: 60,
   geo: { lat: 55.95, lng: -3.19 },
+  altitude: 80,
+  place: "Edinburgh",
+  exif: { ...PHOTO.exif, camera: "Apple iPhone 17" },
   entryId: `entry-${id}`,
   caption: "Edinburgh\n\nCastle <at> dusk",
   tags: ["travel", "scotland"],
@@ -128,9 +134,17 @@ describe("photo API", () => {
       title: "Edinburgh",
       description: "Castle <at> dusk",
       thumbHash: "010203",
-      url: "/api/photos/p1/original",
+      url: "/api/photos/p1/large?v=4f1d",
+      takenAt: "2026-05-01T08:00:00.000Z",
+      offset: 60,
+      place: "Edinburgh",
+      exif: { camera: "Apple iPhone 17", lens: null },
     });
-    expect(body.photos[0]).not.toHaveProperty("geo");
+    expect(body.photos[0]).toMatchObject({
+      geo: null,
+      takenAt: null,
+      date: "2026-05-02T08:00:00.000Z",
+    });
   });
 
   it("serves cached photos and refreshes them in the background when stale", async () => {
@@ -139,7 +153,7 @@ describe("photo API", () => {
     await request("/api/atlas");
     expect(vi.mocked(fetch).mock.calls.length).toBe(fetches);
     expect(runtime.waitUntil).not.toHaveBeenCalled();
-    await kv.put("vesper:photos", JSON.stringify([]), { metadata: { at: 0 } });
+    await kv.put("photos", JSON.stringify([]), { metadata: { at: 0 } });
     await expect((await request("/api/atlas")).json()).resolves.toEqual({ photos: [] });
     await request("/api/atlas");
     expect(runtime.waitUntil).toHaveBeenCalledOnce();
@@ -161,22 +175,74 @@ describe("photo API", () => {
     const page = await read(pageSchema, "/api/photos?limit=1");
     expect(page.photos).toHaveLength(1);
     expect(page.nextCursor).toEqual(expect.any(String));
-    expect((await request("/api/photos/p1")).status).toBe(200);
+    await expect((await request("/api/photos/p1")).json()).resolves.toMatchObject({
+      photo: { id: "p1" },
+      facts: {
+        place: "Edinburgh",
+        position: "55.95000° N, 3.19000° W · 80 m",
+        time: "May 1, 2026 at 9:00:00 AM",
+        zone: "Friday · UTC+1",
+        camera: "Apple iPhone 17",
+        lens: null,
+        settings: [],
+        frame: "1.0 MP · 3:2",
+      },
+    });
     expect((await request("/api/photos/secret")).status).toBe(404);
   });
 
+  it("map of a public photo's place", async () => {
+    const map = await request("/api/photos/p1/map/dark");
+    expect(map.headers.get("content-type")).toBe("image/png");
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toContainEqual(
+      expect.stringMatching(/dark-v11\/static\/-3\.19,55\.95,13/),
+    );
+    for (const path of ["/api/photos/p2/map/dark", "/api/photos/secret/map/dark"])
+      expect((await request(path)).status).toBe(404);
+  });
+
   it("answers browsers on other sites", async () => {
-    for (const path of ["/api/photos", "/api/photos/p1/thumb"]) {
+    for (const path of ["/api/photos", "/api/photos/p1/thumb?v=4f1d"]) {
       expect((await request(path)).headers.get("access-control-allow-origin")).toBe("*");
     }
     expect((await request("/")).headers.get("access-control-allow-origin")).toBeNull();
   });
 
   it("proxies images only for public photos through the edge cache", async () => {
-    const image = await request("/api/photos/p1/thumb");
+    const image = await request("/api/photos/p1/thumb?v=4f1d");
     expect(image.headers.get("cache-control")).toContain("immutable");
     expect(runtime.waitUntil).toHaveBeenCalled();
+    expect((await request("/api/photos/secret/large?v=4f1d")).status).toBe(404);
     expect((await request("/api/photos/secret/original")).status).toBe(404);
+  });
+
+  it("one read from Vesper per image for every data center", async () => {
+    const reads = () =>
+      vi.mocked(fetch).mock.calls.filter(([url]) => String(url).endsWith("/p1?size=thumb")).length;
+    await request("/api/photos/p1/thumb?v=4f1d");
+    vi.stubGlobal("caches", memoryCaches());
+    const image = await request("/api/photos/p1/thumb?v=4f1d");
+    expect(new Uint8Array(await image.arrayBuffer())).toEqual(new Uint8Array([255, 216, 255]));
+    expect(image.headers.get("content-type")).toBe("image/jpeg");
+    expect(reads()).toBe(1);
+  });
+
+  it("current copy for embeds and replaced versions", async () => {
+    for (const [path, target] of [
+      ["/api/photos/p1/original", "/api/photos/p1/large?v=4f1d"],
+      ["/api/photos/p1/large?v=old", "/api/photos/p1/large?v=4f1d"],
+      ["/api/photos/p1/thumb", "/api/photos/p1/thumb?v=4f1d"],
+    ]) {
+      const response = await request(path);
+      expect(response.status).toBe(302);
+      expect(response.headers.get("location")).toBe(target);
+      expect(response.headers.get("cache-control")).toBe("public, max-age=300");
+    }
+    const large = await request("/api/photos/p1/large?v=4f1d");
+    expect(large.status).toBe(200);
+    expect(vi.mocked(fetch).mock.calls.map(([url]) => String(url))).toContain(
+      "https://noted-this.date/api/photos/p1?size=large",
+    );
   });
 
   it("counts tags", async () => {
@@ -356,7 +422,7 @@ describe("pages", () => {
     expect(vi.mocked(fetch).mock.calls.length).toBe(calls);
     await request("/api/gallery");
     expect(await (await request("/")).text()).toContain(
-      '<link rel="preload" as="image" href="/api/photos/p2/thumb" fetchpriority="high" />',
+      '<link rel="preload" as="image" href="/api/photos/p2/thumb?v=4f1d" fetchpriority="high" />',
     );
     expect(await (await request("/atlas")).text()).not.toContain('rel="preload"');
   });

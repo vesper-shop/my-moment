@@ -1,5 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { photoFacts } from "~/lib/camera";
+import { staticMap } from "~/lib/map";
 import type { WorkerEnv } from "~/lib/server/access";
 import { haulItems, mediaItems, wishlistItems } from "~/lib/server/collection/static";
 import {
@@ -21,7 +23,6 @@ import { isValidCursor } from "~/lib/server/photos/query";
 import {
   countPhotos,
   getPhoto,
-  isPublic,
   listPhotos,
   listRecentPhotos,
   listTagCounts,
@@ -33,6 +34,8 @@ import { getSpotifyMusic } from "~/lib/server/spotify";
 import { readProfile } from "~/lib/server/vesper";
 import { SITE_ORIGIN } from "~/lib/seo";
 import { mediaKindSchema } from "~/types/media";
+
+const PHOTO_CACHE = "public, max-age=300";
 
 const app = new Hono<WorkerEnv>();
 
@@ -81,22 +84,37 @@ app.get("/api/photos/:id{[^./]+}", async (c) => {
   const id = c.req.param("id");
   const photo = await getPhoto(c.env, id);
   if (!photo) return c.json({ error: "Photo not found" }, 404);
-  return c.json({ photo });
+  return c.json({ photo, facts: photoFacts(photo) }, 200, { "cache-control": PHOTO_CACHE });
 });
 
-app.get("/api/photos/:id/:size{original|thumb}", async (c) => {
-  const id = c.req.param("id");
-  const size = c.req.param("size") === "thumb" ? "thumb" : "original";
-  if (!(await isPublic(c.env, id))) return c.notFound();
-  return edgeCache(c.req.raw, c.executionCtx, async () => {
-    const image = await photoImage(c.env, id, size);
-    return new Response(image.body, {
-      headers: {
-        "content-type": image.headers.get("content-type")!,
-        "cache-control": "public, max-age=31536000, immutable",
-      },
-    });
-  });
+app.get("/api/photos/:id/map/:theme{light|dark}", async (c) => {
+  const photo = await getPhoto(c.env, c.req.param("id"));
+  if (!photo || photo.geo === null) return c.notFound();
+  const { lat, lng } = photo.geo;
+  return edgeCache(c.req.raw, c.executionCtx, () =>
+    fetch(staticMap(c.req.param("theme"), lat, lng), { headers: { referer: `${SITE_ORIGIN}/` } }),
+  );
+});
+
+app.get("/api/photos/:id/:size{original|large|thumb}", async (c) => {
+  const size = c.req.param("size") === "thumb" ? "thumb" : "large";
+  const photo = await getPhoto(c.env, c.req.param("id"));
+  if (!photo) return c.notFound();
+  if (c.req.param("size") === "original" || c.req.query("v") !== photo.version) {
+    c.header("cache-control", PHOTO_CACHE);
+    return c.redirect(size === "thumb" ? photo.thumbnailUrl : photo.url);
+  }
+  return edgeCache(
+    c.req.raw,
+    c.executionCtx,
+    async () =>
+      new Response(await photoImage(c.env, photo, size), {
+        headers: {
+          "content-type": "image/jpeg",
+          "cache-control": "public, max-age=31536000, immutable",
+        },
+      }),
+  );
 });
 
 app.get("/api/profile", async (c) => c.json({ profile: await readProfile(c.env) }));

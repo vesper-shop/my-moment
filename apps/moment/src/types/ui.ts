@@ -16,14 +16,14 @@ export interface EmptyStateProps {
   class?: string;
 }
 
-export interface PhotoDetailsProps {
-  photo: PhotoItem;
-  class?: string;
+export interface FactProps {
+  label: string;
+  icon: JSX.Element;
+  children: JSX.Element;
 }
 
-export interface LabelValueProps {
-  label: string;
-  value: string;
+export interface PhotoDetailsProps {
+  photo: PhotoItem;
 }
 
 export interface ShareLinkOptions {

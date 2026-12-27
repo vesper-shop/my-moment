@@ -82,10 +82,7 @@ export async function resolvePageMeta(url: URL, env: WorkerBindings): Promise<Pa
         title: `${title} — ${SITE_NAME}`,
         description: photoSummary(photo),
         canonical: photoUrl(url.origin, photo.id),
-        image: absoluteUrl(
-          url.origin,
-          `/api/og/photos/${photo.id}?v=${Date.parse(photo.updatedAt)}`,
-        ),
+        image: absoluteUrl(url.origin, `/api/og/photos/${photo.id}?v=${photo.version}`),
         imageType: "image/png",
         imageWidth: 1200,
         imageHeight: 630,

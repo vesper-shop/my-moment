@@ -7,6 +7,7 @@ import {
   mediaItemSchema,
   mediaKindSchema,
   musicResponseSchema,
+  photoFactsSchema,
   photoItemSchema,
   tagCountSchema,
   wishItemSchema,
@@ -50,6 +51,7 @@ export function openApi(origin: string) {
     components: {
       schemas: {
         Photo: z.toJSONSchema(photoItemSchema),
+        PhotoFacts: z.toJSONSchema(photoFactsSchema),
         TagCount: z.toJSONSchema(tagCountSchema),
         HaulItem: z.toJSONSchema(goodsItemSchema),
         WishItem: z.toJSONSchema(wishItemSchema),
@@ -78,8 +80,27 @@ export function openApi(origin: string) {
           summary: "Get a photo",
           parameters: [id],
           responses: {
-            "200": json("The photo", object({ photo: ref("Photo") })),
+            "200": json("The photo", object({ photo: ref("Photo"), facts: ref("PhotoFacts") })),
             "404": missing,
+          },
+        },
+      },
+      "/api/photos/{id}/map/{theme}": {
+        get: {
+          operationId: "getPhotoMap",
+          summary: "Get a map of the place where a photo was taken",
+          parameters: [
+            id,
+            {
+              name: "theme",
+              in: "path",
+              required: true,
+              schema: { type: "string", enum: ["light", "dark"] },
+            },
+          ],
+          responses: {
+            "200": { description: "The map", content: { "image/png": {} } },
+            "404": { description: "The photo has no position" },
           },
         },
       },
@@ -93,7 +114,7 @@ export function openApi(origin: string) {
               name: "size",
               in: "path",
               required: true,
-              schema: { type: "string", enum: ["original", "thumb"] },
+              schema: { type: "string", enum: ["large", "thumb"] },
             },
           ],
           responses: {

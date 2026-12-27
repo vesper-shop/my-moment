@@ -74,14 +74,13 @@ export function robotsTxt(origin: string): string {
 }
 
 export function sitemapXml(photos: readonly PhotoItem[], origin: string): string {
-  // Photos arrive most recently updated first.
-  const newest = photos.length > 0 ? photos[0].updatedAt : null;
+  const newest = photos.length > 0 ? photos[0].date : null;
   const entries = [
     ...Object.values(PUBLIC_PAGE_META).map((page) => ({
       loc: new URL(page.path, origin).href,
       lastmod: page.path === "/" ? newest : null,
     })),
-    ...photos.map((photo) => ({ loc: photoUrl(origin, photo.id), lastmod: photo.updatedAt })),
+    ...photos.map((photo) => ({ loc: photoUrl(origin, photo.id), lastmod: photo.date })),
   ];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -102,19 +101,16 @@ export function sitemapXml(photos: readonly PhotoItem[], origin: string): string
 export function rssXml(photos: readonly PhotoItem[], origin: string): string {
   const feedUrl = new URL("/rss.xml", origin).href;
   const homeUrl = new URL("/", origin).href;
-  const lastBuildDate = photos.length > 0 ? photos[0].updatedAt : null;
+  const lastBuildDate = photos.length > 0 ? photos[0].date : null;
   const items = photos.slice(0, FEED_PHOTO_LIMIT).map((photo) => {
     const url = photoUrl(origin, photo.id);
-    const published = photo.date ? new Date(photo.date) : null;
     return [
       "    <item>",
       `      <title>${escapeXml(photoTitle(photo))}</title>`,
       `      <description>${escapeXml(photoSummary(photo))}</description>`,
       `      <link>${escapeXml(url)}</link>`,
       `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
-      ...(published && !Number.isNaN(published.getTime())
-        ? [`      <pubDate>${published.toUTCString()}</pubDate>`]
-        : []),
+      `      <pubDate>${new Date(photo.date).toUTCString()}</pubDate>`,
       ...photo.tags.map((tag) => `      <category>${escapeXml(tag)}</category>`),
       "    </item>",
     ].join("\n");
@@ -145,8 +141,7 @@ export function llmsTxt(photos: readonly PhotoItem[], origin: string): string {
       `- [${escapeMarkdownLinkText(page.title)}](${new URL(page.path, origin).href}): ${page.description}`,
   );
   const moments = photos.map((photo) => {
-    const parts: string[] = [];
-    if (photo.date) parts.push(photo.date.slice(0, 10));
+    const parts = [photo.date.slice(0, 10)];
     if (photo.description) parts.push(photoSummary(photo));
     const detail = parts.join(" — ");
     const tags = photo.tags.length > 0 ? ` (${photo.tags.map((tag) => `#${tag}`).join(" ")})` : "";
@@ -208,17 +203,17 @@ export function photoJsonLd(photo: PhotoItem, origin: string): JsonObject {
     mainEntityOfPage: url,
     contentUrl: new URL(photo.url, origin).href,
     thumbnailUrl: new URL(photo.thumbnailUrl, origin).href,
-    encodingFormat: mimeType(photo.url),
-    ...(photo.width > 0 ? { width: photo.width } : {}),
-    ...(photo.height > 0 ? { height: photo.height } : {}),
-    ...(photo.date ? { dateCreated: photo.date } : {}),
-    dateModified: photo.updatedAt,
+    encodingFormat: "image/jpeg",
+    width: photo.width,
+    height: photo.height,
+    dateCreated: photo.date,
     creator: SITE_AUTHOR,
     ...(photo.tags.length > 0 ? { keywords: photo.tags } : {}),
     ...(photo.geo
       ? {
           contentLocation: {
             "@type": "Place",
+            ...(photo.place ? { name: photo.place } : {}),
             geo: {
               "@type": "GeoCoordinates",
               latitude: photo.geo.lat,

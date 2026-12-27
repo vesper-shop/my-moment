@@ -161,6 +161,61 @@
   }
 }
 
+.photo-spread {
+  --photo-height: max(62cqh, 14rem);
+  --details-width: 0rem;
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  overflow-y: auto;
+  padding: 0 1rem 1rem;
+  container-type: size;
+}
+
+.photo-frame {
+  width: min(100cqw - var(--details-width), var(--photo-height) * var(--ratio));
+  aspect-ratio: var(--ratio);
+}
+
+@media (width >= 64rem) {
+  .photo-spread {
+    --photo-height: 100cqh;
+    grid-template: 100% / minmax(0, 1fr);
+    gap: 3rem;
+    overflow: hidden;
+    padding: 1.5rem 0 0.5rem;
+  }
+
+  .photo-spread.with-details {
+    --details-width: 23rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .photo-spread:not(.with-details) .photo-details {
+    display: none;
+  }
+
+  .photo-details {
+    overflow-y: auto;
+    mask-image: linear-gradient(black calc(100% - var(--details-fade)), transparent);
+    animation: details-fade linear;
+    animation-timeline: scroll(self);
+  }
+}
+
+@property --details-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes details-fade {
+  from,
+  80% {
+    --details-fade: 4rem;
+  }
+}
+
 @layer base {
   html,
   body {

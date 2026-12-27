@@ -48,17 +48,6 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
     updateSettings({ selectedTags: newTags });
   };
 
-  const formatDate = (dateStr?: string) => {
-    if (!dateStr) return null;
-    const date = new Date(dateStr);
-    if (Number.isNaN(date.getTime())) return dateStr;
-    return date.toLocaleDateString("zh-CN", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    });
-  };
-
   return (
     <Card
       class="group flex flex-col gap-2 p-3 backdrop-blur-sm transition-colors hover:border-border/80 sm:h-44 sm:flex-row sm:gap-3"
@@ -79,7 +68,7 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
             src={photo().thumbnailUrl}
             alt={photo().title}
             class="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-full sm:w-full"
-            style={{ "aspect-ratio": photo().aspectRatio ? `${photo().aspectRatio}` : undefined }}
+            style={{ "aspect-ratio": `${photo().width} / ${photo().height}` }}
             loading="lazy"
             onError={() => setImageError(true)}
           />
@@ -118,17 +107,15 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
         </Show>
 
         <div class="mt-auto space-y-1 text-[11px] text-muted-foreground">
-          <Show when={photo().date}>
-            <span>{formatDate(photo().date)}</span>
-          </Show>
-          <div class="flex items-center gap-2">
-            <span>
-              {photo().width} × {photo().height}
-            </span>
-            <Show when={photo().size}>
-              <span>•</span>
-              <span>{(photo().size! / 1024 / 1024).toFixed(1)} MB</span>
-            </Show>
+          <span>
+            {new Date(photo().date).toLocaleDateString("zh-CN", {
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit",
+            })}
+          </span>
+          <div>
+            {photo().width} × {photo().height}
           </div>
         </div>
       </div>

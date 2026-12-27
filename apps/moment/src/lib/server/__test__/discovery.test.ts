@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import { PHOTO } from "~/lib/__test__/photo";
 import type { PhotoItem } from "~/types";
 import { llmsTxt, photoJsonLd, rssXml, toJsonLd } from "../discovery";
 
@@ -6,16 +7,14 @@ const origin = "https://moment.example";
 
 function photo(overrides: Partial<PhotoItem> = {}): PhotoItem {
   return {
+    ...PHOTO,
     id: "photo-1",
-    url: "/api/photos/photo-1.webp",
-    thumbnailUrl: "/api/photos/img/thumbnails/photo-1.webp",
     title: "Harbor [dusk]",
-    width: 800,
-    height: 600,
     tags: ["sea"],
-    date: "2026-08-01",
+    date: "2026-08-01T10:00:00.000Z",
     description: "Boats\nat <night> & rain",
-    updatedAt: "2026-08-03T10:00:00.000Z",
+    geo: { lat: 54.486, lng: -0.614 },
+    place: "Whitby",
     ...overrides,
   };
 }
@@ -45,8 +44,9 @@ describe("discovery documents", () => {
     expect(serialized).not.toContain("</");
     expect(JSON.parse(serialized)).toMatchObject({
       "@type": "ImageObject",
-      contentUrl: "https://moment.example/api/photos/photo-1.webp",
-      encodingFormat: "image/webp",
+      contentUrl: "https://moment.example/api/photos/photo/large?v=4f1d",
+      encodingFormat: "image/jpeg",
+      contentLocation: { name: "Whitby" },
     });
   });
 });

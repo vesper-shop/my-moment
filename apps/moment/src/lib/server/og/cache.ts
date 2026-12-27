@@ -9,20 +9,20 @@ export function getOgImageVersion(date = new Date()): string {
 export async function readOgImageKv(
   kv: KVNamespace,
   section: string,
-  count: number,
+  stamp: number | string,
   imageVersion: string,
 ): Promise<ArrayBuffer | null> {
-  return kv.get(`${KV_PREFIX}${imageVersion}:${section}:${count}`, "arrayBuffer");
+  return kv.get(`${KV_PREFIX}${imageVersion}:${section}:${stamp}`, "arrayBuffer");
 }
 
 export async function writeOgImageKv(
   kv: KVNamespace,
   section: string,
-  count: number,
+  stamp: number | string,
   imageVersion: string,
   image: ArrayBuffer,
 ): Promise<void> {
-  await kv.put(`${KV_PREFIX}${imageVersion}:${section}:${count}`, image, {
+  await kv.put(`${KV_PREFIX}${imageVersion}:${section}:${stamp}`, image, {
     expirationTtl: PNG_TTL,
   });
 }

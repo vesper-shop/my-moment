@@ -25,11 +25,19 @@ export type {
   WishFormInput,
   WishItem,
 } from "./haul";
-export { photoItemSchema, tagCountSchema } from "./photo";
-export type { PhotoItem, TagCount } from "./photo";
+export { photoFactsSchema, photoItemSchema, tagCountSchema } from "./photo";
+export type {
+  CaptureTime,
+  PhotoExif,
+  PhotoFacts,
+  PhotoItem,
+  PhotoReading,
+  PhotoTones,
+  TagCount,
+} from "./photo";
 export type {
   EmptyStateProps,
-  LabelValueProps,
+  FactProps,
   PageHeaderProps,
   PhotoDetailsProps,
   ShareLinkOptions,

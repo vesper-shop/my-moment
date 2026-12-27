@@ -1,0 +1,31 @@
+import type { PhotoItem } from "~/types";
+
+export const PHOTO: PhotoItem = {
+  id: "photo",
+  version: "4f1d",
+  url: "/api/photos/photo/large?v=4f1d",
+  thumbnailUrl: "/api/photos/photo/thumb?v=4f1d",
+  thumbHash: "010203",
+  title: "Photo",
+  description: null,
+  width: 4,
+  height: 3,
+  tags: [],
+  date: "2026-06-04T10:52:07.000Z",
+  takenAt: "2026-06-04T10:52:07.000Z",
+  offset: 60,
+  geo: null,
+  altitude: null,
+  place: null,
+  exif: {
+    camera: null,
+    lens: null,
+    focalLength: null,
+    focalLength35: null,
+    fNumber: null,
+    exposure: null,
+    exposureBias: null,
+    iso: null,
+    film: null,
+  },
+};

@@ -29,9 +29,8 @@ og.get("/photos/:id", async (c) => {
     "Cache-Control": "public, max-age=86400, s-maxage=86400",
   };
   const section = `photo-${photo.id}`;
-  const stamp = Date.parse(photo.updatedAt);
   const imageVersion = getOgImageVersion();
-  const cached = await readOgImageKv(c.env.MOMENT_CACHE, section, stamp, imageVersion);
+  const cached = await readOgImageKv(c.env.MOMENT_CACHE, section, photo.version, imageVersion);
   if (cached) return new Response(cached, { headers: pngHeaders });
 
   const crop = await fetch(
@@ -44,31 +43,26 @@ og.get("/photos/:id", async (c) => {
   if (crop.ok && crop.headers.get("Content-Type") === "image/jpeg") {
     image = `data:image/jpeg;base64,${arrayBufferToBase64(await crop.arrayBuffer())}`;
   } else {
-    const thumbnail = await photoImage(c.env, photo.id, "thumb");
-    image = `data:image/jpeg;base64,${arrayBufferToBase64(await thumbnail.arrayBuffer())}`;
+    image = `data:image/jpeg;base64,${arrayBufferToBase64(await photoImage(c.env, photo, "thumb"))}`;
   }
 
   const logo = await c.env.ASSETS.fetch(new Request(new URL("/favicon.png", c.req.url)));
   const svg = renderOgPhoto({
     title: photoTitle(photo),
     meta: [
-      ...(photo.date
-        ? [
-            new Date(photo.date).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            }),
-          ]
-        : []),
+      new Date(photo.date).toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      }),
       ...photo.tags.slice(0, 1),
     ].join(" · "),
     logo: `data:image/png;base64,${arrayBufferToBase64(await logo.arrayBuffer())}`,
     image,
-    ratio: photo.height > 0 ? photo.width / photo.height : 4 / 3,
+    ratio: photo.width / photo.height,
   });
   const png = await renderOgPng(svg, c.env.MOMENT_CACHE);
-  await writeOgImageKv(c.env.MOMENT_CACHE, section, stamp, imageVersion, png);
+  await writeOgImageKv(c.env.MOMENT_CACHE, section, photo.version, imageVersion, png);
   return new Response(png, { headers: pngHeaders });
 });
 
@@ -135,12 +129,14 @@ og.get("/:section", async (c) => {
   const images = (
     await Promise.all(
       urls.map(async (url) => {
-        const photoId = url.match(/^\/api\/photos\/([^/]+)\/thumb$/);
-        const response = photoId
-          ? await photoImage(c.env, photoId[1], "thumb")
-          : await c.env.ASSETS.fetch(new Request(new URL(url, c.req.url)));
+        const photo = url.match(/^\/api\/photos\/([^/]+)\/thumb\?v=(.+)$/);
+        if (photo) {
+          const [, id, version] = photo;
+          return `data:image/jpeg;base64,${arrayBufferToBase64(await photoImage(c.env, { id, version }, "thumb"))}`;
+        }
+        const response = await c.env.ASSETS.fetch(new Request(new URL(url, c.req.url)));
         return response.ok
-          ? `data:${photoId ? "image/jpeg" : mimeType(url)};base64,${arrayBufferToBase64(await response.arrayBuffer())}`
+          ? `data:${mimeType(url)};base64,${arrayBufferToBase64(await response.arrayBuffer())}`
           : null;
       }),
     )

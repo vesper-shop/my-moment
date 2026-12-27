@@ -6,8 +6,6 @@ function normalizeTags(tags: readonly string[]): string[] {
 }
 
 const CURSOR_SEPARATOR = "|";
-const UNDATED_DESC = "";
-const UNDATED_ASC = "~";
 
 function encodeCursor(sortValue: string, id: string): string {
   return btoa(encodeURIComponent([sortValue, id].join(CURSOR_SEPARATOR)));
@@ -26,8 +24,6 @@ export function isValidCursor(raw: string): boolean {
 
 export function queryPhotos(photos: PhotoItem[], query: PhotoQuery): PhotoPage {
   const { order, limit } = query;
-  const undated = order === "asc" ? UNDATED_ASC : UNDATED_DESC;
-  const sortValue = (photo: PhotoItem) => (photo.date === undefined ? undated : photo.date);
   const tagNames = normalizeTags(query.tags.names);
   const search = query.search ? query.search.toLowerCase() : null;
   const nextDay = query.toDate
@@ -35,14 +31,12 @@ export function queryPhotos(photos: PhotoItem[], query: PhotoQuery): PhotoPage {
     : null;
   const cursor = query.cursor ? decodeCursor(query.cursor) : null;
   if (query.cursor && !cursor) throw new Error("Invalid photo cursor.");
-  const key = (photo: PhotoItem) => `${sortValue(photo)}${CURSOR_SEPARATOR}${photo.id}`;
+  const key = (photo: PhotoItem) => `${photo.date}${CURSOR_SEPARATOR}${photo.id}`;
   const direction = order === "asc" ? 1 : -1;
   const after = cursor ? `${cursor.value}${CURSOR_SEPARATOR}${cursor.id}` : null;
   const matching = photos
-    .filter(
-      (photo) => !query.fromDate || (photo.date !== undefined && photo.date >= query.fromDate),
-    )
-    .filter((photo) => !nextDay || (photo.date !== undefined && photo.date < nextDay))
+    .filter((photo) => !query.fromDate || photo.date >= query.fromDate)
+    .filter((photo) => !nextDay || photo.date < nextDay)
     .filter((photo) =>
       tagNames.length === 0
         ? true
@@ -56,7 +50,7 @@ export function queryPhotos(photos: PhotoItem[], query: PhotoQuery): PhotoPage {
         [
           photo.title,
           ...photo.tags,
-          ...(photo.description === undefined ? [] : [photo.description]),
+          ...(photo.description === null ? [] : [photo.description]),
         ].some((text) => text.toLowerCase().includes(search)),
     )
     .filter((photo) => !after || (direction === 1 ? key(photo) > after : key(photo) < after))
@@ -66,8 +60,7 @@ export function queryPhotos(photos: PhotoItem[], query: PhotoQuery): PhotoPage {
   const last = page.at(-1);
   return {
     photos: page,
-    nextCursor:
-      matching.length > page.length && last ? encodeCursor(sortValue(last), last.id) : null,
+    nextCursor: matching.length > page.length && last ? encodeCursor(last.date, last.id) : null,
   };
 }
 

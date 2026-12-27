@@ -1,18 +1,15 @@
 import { describe, expect, it } from "vite-plus/test";
+import { PHOTO } from "~/lib/__test__/photo";
 import type { PhotoItem } from "~/types";
 import { countTags, queryPhotos } from "../photos/query";
 import type { PhotoQuery } from "../photos/types";
 
 const photo = (id: string, date: string, tags: string[], title = id): PhotoItem => ({
+  ...PHOTO,
   id,
-  url: `/api/photos/${id}/original`,
-  thumbnailUrl: `/api/photos/${id}/thumb`,
   title,
-  width: 4,
-  height: 3,
   tags,
   date,
-  updatedAt: date,
 });
 
 const photos = [

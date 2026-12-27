@@ -6,10 +6,25 @@ const image = readFileSync(new URL("../public/favicon.png", import.meta.url));
 
 const photos = Array.from({ length: 30 }, (_, index) => ({
   id: `photo-${index + 1}`,
+  version: "4f1d",
   width: 1200,
   height: index % 2 ? 800 : 1600,
   takenAt: Date.parse("2026-06-30T08:00:00Z") - index * 86_400_000,
-  geo: null,
+  offset: 60,
+  geo: index === 1 ? { lat: 54.4863, lng: -0.6133 } : null,
+  altitude: index === 1 ? 12.4 : null,
+  place: index % 2 ? "Whitby" : null,
+  exif: {
+    camera: index % 2 ? "Apple iPhone 17" : null,
+    lens: null,
+    focalLength: null,
+    focalLength35: index % 2 ? 26 : null,
+    fNumber: index % 2 ? 1.6 : null,
+    exposure: null,
+    exposureBias: null,
+    iso: null,
+    film: null,
+  },
   entryId: `entry-${index + 1}`,
   caption: `Photo ${index + 1}\n\nTaken on day ${index + 1}`,
   tags: index % 10 === 0 ? ["harbour"] : ["street"],
@@ -60,10 +75,42 @@ test("a shared link opens its photo and the keyboard moves through the viewer", 
 }) => {
   await page.goto("/?photo=photo-27");
   await expect(page.getByText(/^27 \/ \d+$/)).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeFocused();
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/photo=photo-26$/);
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("recorded and missing details of a photo", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("img", { name: "Photo 2", exact: true }).click();
+  const viewer = page.getByRole("dialog", { name: "Photo 2" });
+  await expect(viewer.getByText("Whitby")).toBeVisible();
+  await expect(viewer.getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute(
+    "href",
+    /query=54\.4863,-0\.6133$/,
+  );
+  await expect(viewer.getByText("June 29, 2026 at 9:00:00 AM")).toBeVisible();
+  await expect(viewer.getByText("Monday · UTC+1")).toBeVisible();
+  await expect(viewer.getByText("Apple iPhone 17")).toBeVisible();
+  await expect(viewer.getByText("1.0 MP · 3:2")).toBeVisible();
+  await expect(viewer.getByText("Brightness")).toBeVisible();
+  await expect(viewer.getByRole("img", { name: "Histogram" }).locator("path")).toHaveCount(3);
+  await expect(viewer.getByRole("img", { name: "Photo 2", exact: true })).toHaveAttribute(
+    "src",
+    /\/large\?v=4f1d$/,
+  );
+
+  await viewer.getByRole("button", { name: "Open Photo 3", exact: true }).click();
+  await expect(page).toHaveURL(/photo=photo-3$/);
+  const bare = page.getByRole("dialog", { name: "Photo 3" });
+  await expect(bare.getByText("Date")).toBeAttached();
+  await expect(bare.getByText("Place")).toHaveCount(0);
+  await expect(bare.getByText("Camera")).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("filtering by a tag narrows the gallery until it is cleared", async ({ page }) => {

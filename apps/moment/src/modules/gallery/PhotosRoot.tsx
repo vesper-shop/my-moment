@@ -1,5 +1,5 @@
 import { createEffect, createSignal, Show } from "solid-js";
-import { useNavigate, useSearch } from "@tanstack/solid-router";
+import { useNavigate, useRouter, useSearch } from "@tanstack/solid-router";
 import Share2 from "@lucide/solid/icons/share-2";
 import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
 import { Segment } from "~/components/Segment";
@@ -35,17 +35,21 @@ export function PhotosRoot(props: PhotosRootProps) {
   const { settings } = useGallerySettings();
   const search = useSearch({ from: "/" });
   const navigate = useNavigate({ from: "/" });
+  const { history } = useRouter();
   const [viewMode, setViewMode] = createSignal<ViewMode>("grid");
   const [showFilters, setShowFilters] = createSignal(false);
 
   const photos = () => props.photos;
   const filtered = () => settings().selectedTags.length > 0;
 
-  const openPhoto = (photo: string) =>
-    void navigate({ search: { photo }, replace: true, resetScroll: false });
-  const closePhoto = () => void navigate({ search: {}, replace: true, resetScroll: false });
-
   const viewerIndex = () => photos().findIndex((photo) => photo.id === search().photo);
+  const openPhoto = (photo: string) =>
+    void navigate({ search: { photo }, replace: viewerIndex() >= 0, resetScroll: false });
+  const closePhoto = () => {
+    if (history.canGoBack()) history.back();
+    else void navigate({ search: {}, replace: true, resetScroll: false });
+  };
+
   createEffect(
     () => props.hasMore && viewerIndex() >= 0 && viewerIndex() >= photos().length - 2,
     (nearEnd) => {

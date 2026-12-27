@@ -1,87 +1,91 @@
-import { For, Show, createMemo } from "solid-js";
-import { Badge, Card, cn } from "@my-moment/ui";
-import type { LabelValueProps, PhotoDetailsProps } from "~/types";
+import { For, Show } from "solid-js";
+import Aperture from "@lucide/solid/icons/aperture";
+import Clock from "@lucide/solid/icons/clock";
+import MapPin from "@lucide/solid/icons/map-pin";
+import Scaling from "@lucide/solid/icons/scaling";
+import { DialogTitle } from "@my-moment/ui";
+import { photoFacts } from "~/lib/camera";
+import type { PhotoDetailsProps } from "~/types";
+import { Fact, Note, Readings } from "./Fact";
+import { Tones } from "./Tones";
+
+const MAPS = [
+  { theme: "light", class: "dark:hidden" },
+  { theme: "dark", class: "hidden dark:block" },
+];
 
 export function PhotoDetails(props: PhotoDetailsProps) {
-  const date = createMemo(() => {
-    if (!props.photo.date) return null;
-    const parsed = new Date(props.photo.date);
-    return Number.isNaN(parsed.getTime())
-      ? props.photo.date
-      : parsed.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-  });
-  const dimensions = () =>
-    props.photo.width > 0 && props.photo.height > 0
-      ? `${props.photo.width} × ${props.photo.height}`
-      : null;
-  const size = () =>
-    props.photo.size
-      ? props.photo.size >= 1024 * 1024
-        ? `${(props.photo.size / 1024 / 1024).toFixed(1)} MB`
-        : `${Math.round(props.photo.size / 1024)} KB`
-      : null;
-  const hasFileInfo = () => Boolean(dimensions() || props.photo.format || size());
+  const facts = () => photoFacts(props.photo);
 
   return (
-    <div class={cn("space-y-4", props.class)}>
-      <div>
-        <h2 class="font-serif text-xl font-semibold tracking-tight text-foreground">
-          {props.photo.title}
-        </h2>
+    <div class="photo-details flex flex-col justify-between gap-6">
+      <div class="space-y-3 lg:min-h-50">
+        <DialogTitle class="font-serif text-2xl leading-tight">{props.photo.title}</DialogTitle>
         <Show when={props.photo.description}>
-          <p class="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
+          <p class="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
             {props.photo.description}
+          </p>
+        </Show>
+        <Show when={props.photo.tags.length > 0}>
+          <p class="text-sm text-muted-foreground">
+            {props.photo.tags.map((tag) => `#${tag}`).join("  ")}
           </p>
         </Show>
       </div>
 
-      <Show when={date()}>
-        <Detail label="Date" value={date()!} />
-      </Show>
-      <Show when={props.photo.geo}>
-        {(geo) => (
-          <Detail label="Location" value={`${geo().lat.toFixed(5)}, ${geo().lng.toFixed(5)}`} />
-        )}
-      </Show>
-      <Show when={hasFileInfo()}>
-        <Card class="grid grid-cols-2 gap-px overflow-hidden bg-border p-0 text-sm sm:grid-cols-3">
-          <Show when={dimensions()}>
-            <MetaCell label="Dimensions" value={dimensions()!} />
-          </Show>
-          <Show when={props.photo.format}>
-            <MetaCell label="Format" value={props.photo.format!} />
-          </Show>
-          <Show when={size()}>
-            <MetaCell label="Size" value={size()!} />
-          </Show>
-        </Card>
-      </Show>
-      <Show when={props.photo.tags?.length}>
-        <div>
-          <p class="mb-2 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Tags</p>
-          <div class="flex flex-wrap gap-1.5">
-            <For each={props.photo.tags}>{(tag) => <Badge variant="outline">{tag}</Badge>}</For>
-          </div>
-        </div>
-      </Show>
-    </div>
-  );
-}
-
-function Detail(props: LabelValueProps) {
-  return (
-    <Card class="p-3">
-      <p class="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{props.label}</p>
-      <p class="mt-1 text-sm text-foreground">{props.value}</p>
-    </Card>
-  );
-}
-
-function MetaCell(props: LabelValueProps) {
-  return (
-    <div class="bg-card p-3">
-      <p class="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{props.label}</p>
-      <p class="mt-1 text-sm text-foreground">{props.value}</p>
+      <dl class="divide-y divide-border border-y border-border text-sm">
+        <Show when={facts().place !== null || facts().position !== null}>
+          <Fact label="Place" icon={<MapPin size={15} />}>
+            <Show when={facts().place}>
+              <span class="block">{facts().place}</span>
+            </Show>
+            <Note>{facts().position}</Note>
+            <Show when={props.photo.geo}>
+              {(geo) => (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${geo().lat},${geo().lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open in Google Maps"
+                  class="relative mt-2 block aspect-3/1 overflow-hidden rounded-md border border-border bg-muted"
+                >
+                  <For each={MAPS}>
+                    {(map) => (
+                      <img
+                        src={`/api/photos/${props.photo.id}/map/${map.theme}`}
+                        alt=""
+                        loading="lazy"
+                        class={`size-full ${map.class}`}
+                      />
+                    )}
+                  </For>
+                  <span class="absolute inset-0 m-auto size-3 rounded-full bg-primary ring-3 ring-background" />
+                </a>
+              )}
+            </Show>
+          </Fact>
+        </Show>
+        <Fact label="Date" icon={<Clock size={15} />}>
+          <span class="block">{facts().time}</span>
+          <Note>{facts().zone}</Note>
+        </Fact>
+        <Show when={facts().camera !== null || facts().settings.length > 0}>
+          <Fact label="Camera" icon={<Aperture size={15} />}>
+            <Show when={facts().camera}>
+              <span class="block">{facts().camera}</span>
+            </Show>
+            <Note>{facts().lens}</Note>
+            <Readings readings={facts().settings} class="grid-cols-3" />
+          </Fact>
+        </Show>
+        <Fact label="Image" icon={<Scaling size={15} />}>
+          <span class="flex items-baseline justify-between tabular-nums">
+            {`${props.photo.width} × ${props.photo.height}`}
+            <Note>{facts().frame}</Note>
+          </span>
+        </Fact>
+        <Tones src={props.photo.thumbnailUrl} />
+      </dl>
     </div>
   );
 }

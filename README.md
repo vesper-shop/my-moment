@@ -20,11 +20,13 @@ images in `apps/moment/public/img/`; edit them in the repository.
 ## Data
 
 Photos live in Vesper. The worker reads them with a my-auth personal token (`VESPER_TOKEN`, scope
-`photos:read` only), shows only
-entries made public there, and caches the list for five minutes. The header card shows the
-token's workspace (`GET /api/workspace`, cached for an hour) and links to
-`https://<handle>.noted-this.date/`. The site has no sign-in and no writes: add, edit and delete
-photos in Vesper.
+`photos:read` only) and shows only entries made public there, with the place, time and camera
+settings each photo recorded; what a photo does not record is left out. Images are served as a 2560
+px and a 960 px JPEG under a versioned URL, so replacing a photo in Vesper changes its address; KV
+keeps each one for 30 days, so a region without a cached copy does not run into Vesper's request
+limit. The header card shows the token's workspace (`GET /api/workspace`, cached for an hour) and
+links to `https://<handle>.noted-this.date/`. The site has no sign-in and no writes: add, edit and
+delete photos in Vesper.
 
 ## API
 

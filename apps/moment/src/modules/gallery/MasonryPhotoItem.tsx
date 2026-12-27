@@ -23,23 +23,17 @@ export function MasonryPhotoItem(props: MasonryPhotoItemProps) {
     updateSettings({ selectedTags: newTags });
   };
 
-  const ratio = () => {
-    const ar =
-      photo().aspectRatio || (photo().width && photo().height ? photo().width / photo().height : 0);
-    return ar || 1;
-  };
-
   return (
     <button
       type="button"
       class="group relative w-full cursor-pointer overflow-hidden bg-muted text-left"
-      style={{ "padding-top": `${100 / ratio()}%` }}
+      style={{ "padding-top": `${(100 * photo().height) / photo().width}%` }}
       onClick={() => props.onClick?.()}
     >
       <LazyImage
         src={photo().thumbnailUrl}
         alt={photo().title}
-        thumbHash={photo().thumbHash ?? null}
+        thumbHash={photo().thumbHash}
         class="absolute inset-0 h-full w-full object-cover duration-300 group-hover:scale-105"
         rootMargin="400px"
         priority={props.priority}
@@ -57,10 +51,6 @@ export function MasonryPhotoItem(props: MasonryPhotoItemProps) {
             <span>
               {photo().width} × {photo().height}
             </span>
-            <Show when={photo().size}>
-              <span>•</span>
-              <span>{((photo().size ?? 0) / 1024 / 1024).toFixed(1)} MB</span>
-            </Show>
           </div>
 
           <Show when={photo().tags.length > 0}>
