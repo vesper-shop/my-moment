@@ -103,9 +103,7 @@ export function FilterBar(props: FilterBarProps) {
       <Show when={expanded()}>
         <div class="grid gap-5 border-y border-border/70 py-4 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border/70">
           <section class="min-w-0 lg:pr-6">
-            <p class="mb-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-              Category
-            </p>
+            <p class="mb-3 text-xs font-medium text-muted-foreground">Category</p>
             <div class="flex flex-wrap gap-1.5">
               <For each={Object.keys(CATEGORY_CONFIG) as Category[]}>
                 {(cat) => {
@@ -132,9 +130,7 @@ export function FilterBar(props: FilterBarProps) {
           </section>
 
           <section class="min-w-0 lg:px-6">
-            <p class="mb-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-              Rating
-            </p>
+            <p class="mb-3 text-xs font-medium text-muted-foreground">Rating</p>
             <div class="flex flex-wrap gap-2">
               <For each={Object.keys(RATING_CONFIG) as Rating[]}>
                 {(rating) => {
@@ -165,9 +161,7 @@ export function FilterBar(props: FilterBarProps) {
           </section>
 
           <section class="min-w-0 lg:pl-6">
-            <p class="mb-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
-              Order
-            </p>
+            <p class="mb-3 text-xs font-medium text-muted-foreground">Order</p>
             <div class="flex flex-wrap gap-1.5">
               <For each={SORT_OPTIONS}>
                 {(opt) => {
@@ -233,7 +227,7 @@ export function FilterBar(props: FilterBarProps) {
               >
                 <Badge
                   variant="outline"
-                  class="text-[11px]"
+                  class="text-xs"
                   style={{
                     "border-color": RATING_CONFIG[rating].color,
                     color: RATING_CONFIG[rating].color,
@@ -245,14 +239,14 @@ export function FilterBar(props: FilterBarProps) {
             )}
           </For>
           <Show when={props.store.filter().sortBy !== "newest"}>
-            <Badge variant="outline" class="px-1.5 py-0 text-[11px]">
+            <Badge variant="outline" class="px-1.5 py-0 text-xs">
               {SORT_OPTIONS.find((o) => o.value === props.store.filter().sortBy)?.label}
             </Badge>
           </Show>
           <Button
             variant="ghost"
             size="sm"
-            class="h-auto py-0.5 text-[11px]"
+            class="h-auto py-0.5 text-xs"
             onClick={props.store.resetFilter}
           >
             <RotateCcw size={10} />

@@ -197,7 +197,7 @@ function RootLayout() {
       >
         <header class="mx-auto hidden w-full max-w-[70rem] px-8 lg:flex flex-col gap-4 lg:flex-row lg:items-end lg:gap-5 pb-4 border-b border-border mb-4">
           <div class="flex flex-col gap-1.5 shrink-0">
-            <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-muted-foreground">
+            <p class="text-xs text-muted-foreground">
               {new Date().toLocaleDateString("en-US", {
                 weekday: "long",
                 month: "long",
@@ -208,7 +208,7 @@ function RootLayout() {
             <div class="flex items-baseline gap-3">
               <span class="relative font-serif font-semibold tracking-tight leading-none text-foreground text-[36px]">
                 my moment
-                <span class="absolute left-0 -bottom-1.75 h-0.75 w-13 rounded-sm bg-accent" />
+                <span class="absolute left-0 -bottom-1.75 h-0.75 w-13 rounded-sm bg-foreground" />
               </span>
               <span class="font-serif text-sm text-muted-foreground pb-0.5">私の瞬間</span>
             </div>
@@ -284,7 +284,7 @@ function RootLayout() {
               <Link
                 to={href}
                 aria-current={active ? "page" : undefined}
-                class={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:flex-none sm:flex-row sm:px-3 sm:py-2 sm:text-xs ${
+                class={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:flex-none sm:flex-row sm:px-3 sm:py-2 ${
                   active
                     ? "text-foreground bg-muted font-medium"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"

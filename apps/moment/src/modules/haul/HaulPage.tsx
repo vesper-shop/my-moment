@@ -133,7 +133,7 @@ export function HaulPage(props: HaulPageProps) {
           <Show when={items()}>
             {(data) => (
               <>
-                Haul · {data().length} item{data().length !== 1 ? "s" : ""}
+                {data().length} item{data().length !== 1 ? "s" : ""}
                 <Show when={filteredItems().length !== data().length}>
                   <span class="text-muted-foreground/60"> (filtered from {data().length})</span>
                 </Show>

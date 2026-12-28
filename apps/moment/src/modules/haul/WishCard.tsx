@@ -41,7 +41,7 @@ export function WishCard(props: WishCardProps) {
 
       <div class="flex min-w-0 flex-1 flex-col p-4 pt-3">
         <div class="flex items-center gap-2 mb-1">
-          <Badge variant="secondary" class="text-[10px]">
+          <Badge variant="secondary" class="text-xs">
             {category().label}
           </Badge>
         </div>

@@ -46,7 +46,7 @@ export function WishPage(props: WishPageProps) {
           <Show when={wishItems()}>
             {(data) => (
               <>
-                Wishlist · {data().length} item{data().length !== 1 ? "s" : ""} saved
+                {data().length} item{data().length !== 1 ? "s" : ""} saved
               </>
             )}
           </Show>

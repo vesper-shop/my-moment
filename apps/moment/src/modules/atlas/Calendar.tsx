@@ -30,11 +30,7 @@ export function Calendar(props: CalendarProps) {
     <div class="flex flex-col pb-6 sm:min-h-0 sm:flex-1">
       <div class="mb-2 grid shrink-0 grid-cols-7">
         <For each={WEEKDAYS}>
-          {(weekday) => (
-            <span class="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
-              {weekday}
-            </span>
-          )}
+          {(weekday) => <span class="text-center text-xs text-muted-foreground">{weekday}</span>}
         </For>
       </div>
 
@@ -62,7 +58,7 @@ export function Calendar(props: CalendarProps) {
                     >
                       <span
                         class={cn(
-                          "font-mono text-[11px] sm:text-sm",
+                          "font-mono text-xs sm:text-sm",
                           isToday ? TODAY : "text-muted-foreground/50",
                         )}
                       >
@@ -89,14 +85,14 @@ export function Calendar(props: CalendarProps) {
                         <span class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45" />
                         <span
                           class={cn(
-                            "absolute left-2 top-1.5 font-mono text-[11px] font-semibold sm:left-3 sm:top-2.5 sm:text-sm",
+                            "absolute left-2 top-1.5 font-mono text-xs font-semibold sm:left-3 sm:top-2.5 sm:text-sm",
                             isToday ? TODAY : "text-white drop-shadow",
                           )}
                         >
                           {label}
                         </span>
                         <Show when={list().length > 1}>
-                          <span class="absolute bottom-1.5 right-2 font-mono text-[10px] text-white/90 drop-shadow sm:bottom-2.5 sm:right-3 sm:text-xs">
+                          <span class="absolute bottom-1.5 right-2 font-mono text-xs text-white/90 drop-shadow sm:bottom-2.5 sm:right-3">
                             +{list().length - 1}
                           </span>
                         </Show>

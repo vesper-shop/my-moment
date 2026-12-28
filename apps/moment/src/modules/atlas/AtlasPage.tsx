@@ -163,7 +163,7 @@ export function AtlasPage() {
                             )}
                           >
                             <span>{label(entry.month)}</span>
-                            <span class="font-mono text-[10px] text-muted-foreground">
+                            <span class="font-mono text-xs text-muted-foreground">
                               {entry.count}
                             </span>
                           </PopoverClose>

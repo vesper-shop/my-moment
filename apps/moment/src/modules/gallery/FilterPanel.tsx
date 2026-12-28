@@ -39,10 +39,7 @@ export function FilterPanel(props: FilterPanelProps) {
         <section class="min-w-0" aria-labelledby="gallery-tags-label">
           <div class="mb-3 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h4
-                id="gallery-tags-label"
-                class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
-              >
+              <h4 id="gallery-tags-label" class="text-xs font-medium text-muted-foreground">
                 Filter by tag
               </h4>
               <p class="mt-1 text-xs text-muted-foreground/70">{props.tags.length} available</p>
@@ -58,7 +55,7 @@ export function FilterPanel(props: FilterPanelProps) {
                 onClick={() => updateSettings({ tagFilterMode: "union" })}
                 aria-pressed={settings().tagFilterMode === "union" ? "true" : "false"}
                 class={cn(
-                  "rounded px-2.5 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "rounded px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   settings().tagFilterMode === "union"
                     ? "bg-foreground text-background"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -71,7 +68,7 @@ export function FilterPanel(props: FilterPanelProps) {
                 onClick={() => updateSettings({ tagFilterMode: "intersection" })}
                 aria-pressed={settings().tagFilterMode === "intersection" ? "true" : "false"}
                 class={cn(
-                  "rounded px-2.5 py-1 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "rounded px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   settings().tagFilterMode === "intersection"
                     ? "bg-foreground text-background"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -119,10 +116,7 @@ export function FilterPanel(props: FilterPanelProps) {
           class="border-t border-border/70 pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"
           aria-labelledby="gallery-sort-label"
         >
-          <h4
-            id="gallery-sort-label"
-            class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
-          >
+          <h4 id="gallery-sort-label" class="text-xs font-medium text-muted-foreground">
             Order by date
           </h4>
           <div class="mt-3 grid grid-cols-2 rounded-md border border-border/80 bg-background/50 p-1">
@@ -153,7 +147,7 @@ export function FilterPanel(props: FilterPanelProps) {
               Oldest
             </button>
           </div>
-          <p class="mt-2 text-[11px] leading-4 text-muted-foreground/70">
+          <p class="mt-2 text-xs leading-4 text-muted-foreground/70">
             Photos without a date appear at the end.
           </p>
         </section>

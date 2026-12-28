@@ -56,7 +56,7 @@ Warm near-black ramp — L 0.165–0.27, C 0.006, H 65 on every background and b
 
 Controls are drawn in ink: the primary button, the selected option and today in the calendar use the text color as their surface, and hover and the current page use the muted surface. The photos stay the only strong color on the page.
 
-One accent, terracotta `oklch(0.67 0.13 39)` in both modes, points something out: a place on a map, the selected day, active filters behind a closed panel, the Amazing rating, and the line under the site name. It is never a button, a hover state or body text.
+One accent, terracotta `oklch(0.67 0.13 39)` in both modes, points something out: a place on a map, the selected day, active filters behind a closed panel and the Amazing rating. It is never a button, a hover state or body text.
 
 ### Semantic States
 

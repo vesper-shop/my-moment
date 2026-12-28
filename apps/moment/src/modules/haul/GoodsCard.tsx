@@ -24,19 +24,13 @@ export function GoodsCard(props: GoodsCardProps) {
       onClick={() => props.onClick?.(props.item)}
     >
       <Show when={!props.compact && props.item.imageUrl}>
-        <div class="relative aspect-4/3 overflow-hidden bg-muted rounded-t-lg">
+        <div class="aspect-4/3 overflow-hidden bg-muted rounded-t-lg">
           <img
             src={props.item.imageUrl}
             alt={props.item.name}
             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
           />
-          <div class="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-black/20 to-transparent" />
-          <div class="absolute top-3 right-3">
-            <span class="px-2.5 py-1 text-sm font-bold text-white bg-black/40 backdrop-blur-md rounded-full">
-              {formatPrice(props.item.price)}
-            </span>
-          </div>
         </div>
       </Show>
 
@@ -60,12 +54,12 @@ export function GoodsCard(props: GoodsCardProps) {
       <div class={cn("flex-1 min-w-0", props.compact ? "py-0.5" : "p-4 pt-3 flex flex-col")}>
         <div class="flex-1">
           <div class="flex items-center gap-2 mb-1.5">
-            <Badge variant="secondary" class="text-[11px]">
+            <Badge variant="secondary" class="text-xs">
               {category().label}
             </Badge>
             <Badge
               variant="outline"
-              class="text-[11px]"
+              class="text-xs"
               style={{
                 "border-color": ratingConfig().color,
                 color: ratingConfig().color,
@@ -88,7 +82,7 @@ export function GoodsCard(props: GoodsCardProps) {
         </div>
 
         <Show when={!props.compact}>
-          <div class="mt-3 pt-3 border-t border-border flex items-center gap-3 text-[11px] text-muted-foreground">
+          <div class="mt-3 pt-3 border-t border-border flex items-center gap-3 text-xs text-muted-foreground">
             <span class="font-semibold text-sm text-foreground">
               {formatPrice(props.item.price)}
             </span>

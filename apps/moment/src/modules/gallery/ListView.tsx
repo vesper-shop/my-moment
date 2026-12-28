@@ -55,7 +55,7 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
       tabindex={0}
       onClick={() => props.onClick?.()}
     >
-      <div class="relative w-full shrink-0 overflow-hidden rounded sm:h-full sm:w-56">
+      <div class="w-full shrink-0 overflow-hidden rounded sm:h-full sm:w-56">
         <Show
           when={!imageError()}
           fallback={
@@ -73,30 +73,6 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
             onError={() => setImageError(true)}
           />
         </Show>
-
-        <Show when={photo().tags.length > 0}>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap gap-1 p-2">
-            <For each={photo().tags.slice(0, 5)}>
-              {(tag) => (
-                <button
-                  type="button"
-                  class="pointer-events-auto"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    toggleTag(tag);
-                  }}
-                >
-                  <Badge
-                    variant="secondary"
-                    class="bg-black/40 text-white/90 backdrop-blur-sm text-[10px] px-1.5 py-0.5 cursor-pointer hover:bg-black/60"
-                  >
-                    {tag}
-                  </Badge>
-                </button>
-              )}
-            </For>
-          </div>
-        </Show>
       </div>
 
       <div class="flex min-w-0 flex-1 flex-col overflow-hidden py-0.5">
@@ -106,7 +82,27 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
           <p class="mb-2 line-clamp-2 text-xs text-muted-foreground">{photo().description}</p>
         </Show>
 
-        <div class="mt-auto space-y-1 text-[11px] text-muted-foreground">
+        <Show when={photo().tags.length > 0}>
+          <div class="flex flex-wrap gap-1">
+            <For each={photo().tags.slice(0, 5)}>
+              {(tag) => (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleTag(tag);
+                  }}
+                >
+                  <Badge variant="secondary" class="cursor-pointer font-normal hover:bg-border">
+                    {tag}
+                  </Badge>
+                </button>
+              )}
+            </For>
+          </div>
+        </Show>
+
+        <div class="mt-auto space-y-1 text-xs text-muted-foreground">
           <span>
             {new Date(photo().date).toLocaleDateString("zh-CN", {
               year: "numeric",
