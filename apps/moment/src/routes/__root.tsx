@@ -176,7 +176,7 @@ function RootLayout() {
             variant="ghost"
             size="icon"
             ref={setThemeBtnEl}
-            class="h-8 w-8 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+            class="h-8 w-8 rounded text-muted-foreground"
             onClick={(e) => toggleTheme(e.currentTarget)}
             aria-label={isDark() ? "Switch to light mode" : "Switch to dark mode"}
           >
@@ -225,9 +225,9 @@ function RootLayout() {
                   <Link
                     to={href}
                     aria-current={active ? "page" : undefined}
-                    class={`flex items-center gap-1.5 rounded px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                    class={`flex items-center gap-1.5 rounded px-2.5 py-1 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       active
-                        ? "text-foreground bg-accent/20 font-medium"
+                        ? "text-foreground bg-muted font-medium"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     }`}
                   >
@@ -242,9 +242,9 @@ function RootLayout() {
                   <Link
                     to={href}
                     aria-current={active ? "page" : undefined}
-                    class={`flex h-8 w-8 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                    class={`flex h-8 w-8 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       active
-                        ? "text-foreground bg-accent/20"
+                        ? "text-foreground bg-muted"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     }`}
                     aria-label={label}
@@ -261,7 +261,7 @@ function RootLayout() {
                 variant="ghost"
                 size="icon"
                 ref={setThemeBtnEl}
-                class="h-8 w-8 rounded text-muted-foreground hover:text-foreground hover:bg-muted"
+                class="h-8 w-8 rounded text-muted-foreground"
                 onClick={(e) => toggleTheme(e.currentTarget)}
                 aria-label={isDark() ? "Switch to light mode" : "Switch to dark mode"}
               >
@@ -284,9 +284,9 @@ function RootLayout() {
               <Link
                 to={href}
                 aria-current={active ? "page" : undefined}
-                class={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-0 sm:flex-none sm:flex-row sm:px-3 sm:py-2 sm:text-xs ${
+                class={`flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-md px-1 py-1.5 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:flex-none sm:flex-row sm:px-3 sm:py-2 sm:text-xs ${
                   active
-                    ? "text-foreground bg-accent/20 font-medium"
+                    ? "text-foreground bg-muted font-medium"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
@@ -301,9 +301,9 @@ function RootLayout() {
               <Link
                 to={href}
                 aria-current={active ? "page" : undefined}
-                class={`flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-md px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-0 sm:flex-none sm:px-2 sm:py-2 ${
+                class={`flex min-h-12 min-w-0 flex-1 items-center justify-center rounded-md px-1 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:min-h-0 sm:flex-none sm:px-2 sm:py-2 ${
                   active
-                    ? "text-foreground bg-accent/20"
+                    ? "text-foreground bg-muted"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
                 aria-label={label}

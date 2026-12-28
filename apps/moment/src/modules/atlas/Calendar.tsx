@@ -5,6 +5,7 @@ import { LazyImage } from "~/components/LazyImage";
 import type { AtlasMonth } from "~/types";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const TODAY = "rounded-full bg-foreground px-1.5 py-0.5 font-semibold text-background";
 
 interface CalendarProps {
   month: AtlasMonth;
@@ -43,7 +44,7 @@ export function Calendar(props: CalendarProps) {
           style={{ "--rows": String(rows()) }}
         >
           <For each={Array.from({ length: lead() })}>
-            {() => <div class="aspect-square bg-muted/30 sm:aspect-auto" />}
+            {() => <div class="aspect-square bg-background sm:aspect-auto" />}
           </For>
           <For each={days()}>
             {(day) => {
@@ -56,13 +57,13 @@ export function Calendar(props: CalendarProps) {
                     <div
                       class={cn(
                         "relative aspect-square bg-background p-2 sm:aspect-auto sm:p-3",
-                        day === props.selected && "ring-2 ring-inset ring-primary",
+                        day === props.selected && "ring-2 ring-inset ring-accent",
                       )}
                     >
                       <span
                         class={cn(
                           "font-mono text-[11px] sm:text-sm",
-                          isToday ? "font-semibold text-primary" : "text-muted-foreground/50",
+                          isToday ? TODAY : "text-muted-foreground/50",
                         )}
                       >
                         {label}
@@ -88,8 +89,8 @@ export function Calendar(props: CalendarProps) {
                         <span class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/45" />
                         <span
                           class={cn(
-                            "absolute left-2 top-1.5 font-mono text-[11px] font-semibold drop-shadow sm:left-3 sm:top-2.5 sm:text-sm",
-                            isToday ? "text-primary" : "text-white",
+                            "absolute left-2 top-1.5 font-mono text-[11px] font-semibold sm:left-3 sm:top-2.5 sm:text-sm",
+                            isToday ? TODAY : "text-white drop-shadow",
                           )}
                         >
                           {label}
@@ -111,7 +112,7 @@ export function Calendar(props: CalendarProps) {
                         </button>
                       </Show>
                       <Show when={day === props.selected}>
-                        <span class="pointer-events-none absolute inset-0 ring-2 ring-inset ring-primary" />
+                        <span class="pointer-events-none absolute inset-0 ring-2 ring-inset ring-accent" />
                       </Show>
                     </div>
                   )}
@@ -120,7 +121,7 @@ export function Calendar(props: CalendarProps) {
             }}
           </For>
           <For each={Array.from({ length: trail() })}>
-            {() => <div class="aspect-square bg-muted/30 sm:aspect-auto" />}
+            {() => <div class="aspect-square bg-background sm:aspect-auto" />}
           </For>
         </div>
       </div>

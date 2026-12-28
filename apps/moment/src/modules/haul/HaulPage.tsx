@@ -8,13 +8,12 @@ import {
   createEffect,
   type Accessor,
 } from "solid-js";
-import { Dialog, DialogContent, DialogBody, Button } from "@my-moment/ui";
+import { Dialog, DialogContent, DialogTitle, Button } from "@my-moment/ui";
 import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
-import Share2 from "@lucide/solid/icons/share-2";
 import {} from "@tanstack/solid-router";
 import { PageHeader } from "~/components/PageHeader";
+import { ShareButton } from "~/components/ShareButton";
 import { EmptyState } from "~/components/EmptyState";
-import { shareLink } from "~/lib/share";
 import { GoodsCard } from "./GoodsCard";
 import { FilterBar } from "./FilterBar";
 import type { FilterState, GoodsItem, Rating } from "~/types";
@@ -108,18 +107,6 @@ export function HaulPage(props: HaulPageProps) {
     resetFilter,
   };
 
-  const shareHaulLink = () =>
-    void shareLink({
-      url: `${window.location.origin}/haul`,
-      title: "My Haul",
-    });
-
-  const shareItemLink = (itemId: string, name?: string) =>
-    void shareLink({
-      url: `${window.location.origin}/haul?item=${itemId}`,
-      title: name,
-    });
-
   createEffect(
     () => ({ data: items(), initialOpenItem: props.initialOpenItem }),
     ({ data, initialOpenItem }) => {
@@ -137,15 +124,10 @@ export function HaulPage(props: HaulPageProps) {
       <PageHeader
         title="Haul"
         actions={
-          <>
-            <button
-              onClick={shareHaulLink}
-              class="flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label="Share haul"
-            >
-              <Share2 size={11} />
-            </button>
-          </>
+          <ShareButton
+            label="Share haul"
+            link={{ url: `${window.location.origin}/haul`, title: "My Haul" }}
+          />
         }
         subtitle={
           <Show when={items()}>
@@ -233,68 +215,62 @@ export function HaulPage(props: HaulPageProps) {
 
       <Dialog open={showDetail()} onOpenChange={setShowDetail}>
         <DialogContent onClose={() => setShowDetail(false)}>
-          <DialogBody>
-            <Show when={selectedItem()}>
-              {(item) => (
-                <>
-                  <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-semibold">{item().name}</h2>
-                    <div class="flex items-center gap-1 ml-2 shrink-0">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        class="size-7 text-muted-foreground hover:text-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
-                        onClick={() => shareItemLink(item().id, item().name)}
-                        aria-label="Share item"
-                      >
-                        <Share2 size={14} />
-                      </Button>
-                    </div>
+          <Show when={selectedItem()}>
+            {(item) => (
+              <>
+                <div class="flex items-center justify-between gap-2 pr-9">
+                  <DialogTitle class="leading-snug">{item().name}</DialogTitle>
+                  <ShareButton
+                    label="Share item"
+                    link={{
+                      url: `${window.location.origin}/haul?item=${item().id}`,
+                      title: item().name,
+                    }}
+                  />
+                </div>
+                <Show when={item().imageUrl}>
+                  <div class="overflow-hidden rounded-lg border border-border">
+                    <img
+                      src={item().imageUrl}
+                      alt={item().name}
+                      class="w-full max-h-60 object-cover"
+                    />
                   </div>
-                  <Show when={item().imageUrl}>
-                    <div class="mb-4 rounded-lg overflow-hidden border border-border">
-                      <img
-                        src={item().imageUrl}
-                        alt={item().name}
-                        class="w-full max-h-60 object-cover"
-                      />
-                    </div>
+                </Show>
+                <div class="space-y-3">
+                  <Show when={item().brand}>
+                    <p class="text-sm text-muted-foreground">Brand: {item().brand}</p>
                   </Show>
-                  <div class="space-y-3">
-                    <Show when={item().brand}>
-                      <p class="text-sm text-muted-foreground">Brand: {item().brand}</p>
-                    </Show>
-                    <p class="text-lg font-bold text-primary">{formatPrice(item().price)}</p>
-                    <Show when={item().comment}>
-                      <blockquote class="pl-4 py-2 border-l-4 border-primary/30 bg-primary/5 rounded-r-lg">
-                        <p class="text-sm text-muted-foreground italic">"{item().comment}"</p>
-                      </blockquote>
-                    </Show>
-                    <Show when={item().purchaseLink}>
-                      {(() => {
-                        const link = item().purchaseLink!;
-                        return /^https?:\/\//.test(link) ? (
-                          <a
-                            href={link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-1 text-sm text-primary hover:underline"
-                          >
-                            Buy again →
-                          </a>
-                        ) : (
-                          <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                            <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
-                            Delisted
-                          </span>
-                        );
-                      })()}
-                    </Show>
-                  </div>
-                </>
-              )}
-            </Show>
-          </DialogBody>
+                  <p class="text-lg font-bold text-primary">{formatPrice(item().price)}</p>
+                  <Show when={item().comment}>
+                    <blockquote class="pl-4 py-2 border-l-4 border-primary/30 bg-primary/5 rounded-r-lg">
+                      <p class="text-sm text-muted-foreground italic">"{item().comment}"</p>
+                    </blockquote>
+                  </Show>
+                  <Show when={item().purchaseLink}>
+                    {(() => {
+                      const link = item().purchaseLink!;
+                      return /^https?:\/\//.test(link) ? (
+                        <a
+                          href={link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 text-sm text-primary hover:underline"
+                        >
+                          Buy again →
+                        </a>
+                      ) : (
+                        <span class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                          <span class="inline-block w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
+                          Delisted
+                        </span>
+                      );
+                    })()}
+                  </Show>
+                </div>
+              </>
+            )}
+          </Show>
         </DialogContent>
       </Dialog>
     </div>

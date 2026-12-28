@@ -1,7 +1,7 @@
 @import "@my-moment/ui/styles";
 
 .atlas-place {
-  --marker-color: #d97757;
+  --marker-color: var(--color-accent);
   --marker-size: 10px;
   display: flex;
   width: 2rem;

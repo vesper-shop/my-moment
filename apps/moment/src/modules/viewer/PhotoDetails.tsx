@@ -59,7 +59,7 @@ export function PhotoDetails(props: PhotoDetailsProps) {
                       />
                     )}
                   </For>
-                  <span class="absolute inset-0 m-auto size-3 rounded-full bg-primary ring-3 ring-background" />
+                  <span class="absolute inset-0 m-auto size-3 rounded-full bg-accent ring-3 ring-background" />
                 </a>
               )}
             </Show>

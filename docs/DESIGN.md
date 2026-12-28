@@ -1,6 +1,6 @@
 # Design System
 
-Warm fog light, warm charcoal-amber dark. One theme, two modes, no decoration for its own sake.
+Warm fog light, warm near-black dark. One theme, two modes, no decoration for its own sake.
 
 ## Architecture
 
@@ -35,47 +35,28 @@ Warm fog neutrals — L 0.87–0.98, C ≤ 0.015, H 86–95. The background carr
 | sidebar         | `oklch(0.975 0.005 92)` | Slightly recessed panel | —              |
 | muted surface   | `oklch(0.94 0.01 88)`   | Oat tint                | —              |
 | border          | `oklch(0.87 0.008 86)`  | Soft warm divider       | —              |
-| secondary text  | `oklch(0.45 0.012 82)`  | Warm mid-grey           | 4.71 : 1       |
-| body / headings | `oklch(0.22 0.012 80)`  | Warm near-black         | 14.0 : 1       |
+| secondary text  | `oklch(0.45 0.012 82)`  | Warm mid-grey           | 7.03 : 1       |
+| body / headings | `oklch(0.22 0.012 80)`  | Warm near-black         | 16.4 : 1       |
 
 ### Dark
 
-Warm charcoal-amber ramp — L 0.165–0.27, C ≤ 0.015, H 88. Hue is locked to 88 across all background and border layers so the mode reads as a coherent warm-dark space rather than neutral grey.
+Warm near-black ramp — L 0.165–0.27, C 0.006, H 65 on every background and border. The chroma stays this low because a dark surface with more yellow in it reads as olive.
 
 | Role            | oklch value             | Description        | Contrast on bg |
 | --------------- | ----------------------- | ------------------ | -------------- |
-| page background | `oklch(0.165 0.014 88)` | Deep warm charcoal | —              |
-| card / popover  | `oklch(0.205 0.014 88)` | Raised surface     | —              |
-| sidebar         | `oklch(0.185 0.014 88)` | Recessed panel     | —              |
-| muted surface   | `oklch(0.24 0.014 88)`  | Elevated tint      | —              |
-| border          | `oklch(0.27 0.014 88)`  | Warm divider       | —              |
-| secondary text  | `oklch(0.62 0.010 88)`  | Warm mid-tone      | 5.10 : 1       |
-| body / headings | `oklch(0.93 0.008 92)`  | Warm off-white     | 13.8 : 1       |
+| page background | `oklch(0.165 0.006 65)` | Deep warm charcoal | —              |
+| card / popover  | `oklch(0.205 0.006 65)` | Raised surface     | —              |
+| sidebar         | `oklch(0.185 0.006 65)` | Recessed panel     | —              |
+| muted surface   | `oklch(0.24 0.006 65)`  | Elevated tint      | —              |
+| border          | `oklch(0.27 0.006 65)`  | Warm divider       | —              |
+| secondary text  | `oklch(0.65 0.006 75)`  | Warm mid-tone      | 5.96 : 1       |
+| body / headings | `oklch(0.93 0.008 92)`  | Warm off-white     | 15.7 : 1       |
 
-### Brand Accent — Smörkräm (Cream Yellow)
+### Ink and accent
 
-_Smörkräm_ (Swedish: butter cream) is the color of slow-churned Nordic dairy — the faint golden warmth of cream set in a shallow wooden bowl. Neither yellow nor white, it occupies the narrow, luminous band between the two. In Nordic design, warmth is never shouted; it is implied through materials and restraint. This accent does not demand attention, it rewards it.
+Controls are drawn in ink: the primary button, the selected option and today in the calendar use the text color as their surface, and hover and the current page use the muted surface. The photos stay the only strong color on the page.
 
-| Variable      | oklch value           | Mode  | Role                          | Contrast              |
-| ------------- | --------------------- | ----- | ----------------------------- | --------------------- |
-| primary light | `oklch(0.82 0.12 95)` | light | primary actions, focus ring   | background on primary |
-| accent light  | `oklch(0.88 0.10 95)` | light | hover states, accent surfaces | —                     |
-| primary dark  | `oklch(0.74 0.13 93)` | dark  | primary actions, focus ring   | background on primary |
-| accent dark   | `oklch(0.30 0.12 93)` | dark  | accent surfaces               | —                     |
-
-Accent-foreground (text **on** a primary-colored background):
-
-| Context    | oklch value            | Description     | Contrast             |
-| ---------- | ---------------------- | --------------- | -------------------- |
-| light mode | `oklch(0.28 0.025 78)` | Warm near-black | ≥ 4.5 : 1 on primary |
-| dark mode  | `oklch(0.18 0.02 78)`  | Deep warm-black | ≥ 4.5 : 1 on primary |
-
-Ring (focus outline) uses a slightly desaturated variant of the accent to remain calm:
-
-| Context    | oklch value           | Intention                   |
-| ---------- | --------------------- | --------------------------- |
-| light mode | `oklch(0.78 0.10 95)` | Visible but not aggressive  |
-| dark mode  | `oklch(0.72 0.10 93)` | Consistent softness in dark |
+One accent, terracotta `oklch(0.67 0.13 39)` in both modes, points something out: a place on a map, the selected day, active filters behind a closed panel, the Amazing rating, and the line under the site name. It is never a button, a hover state or body text.
 
 ### Semantic States
 
@@ -89,24 +70,23 @@ Drawn from Nordic natural materials — muted, credible, never alarming.
 
 ## Semantic Tokens
 
-| Token                          | Light                 | Dark                  | Use for                      |
-| ------------------------------ | --------------------- | --------------------- | ---------------------------- |
-| `--color-background`           | fog white             | deep warm charcoal    | page surface                 |
-| `--color-card`                 | near-white surface    | raised surface        | card, modal background       |
-| `--color-popover`              | near-white surface    | raised surface        | dropdown, tooltip            |
-| `--color-sidebar`              | recessed panel        | recessed panel        | sidebar rail                 |
-| `--color-muted`                | oat tint              | elevated tint         | muted / tinted surface       |
-| `--color-foreground`           | warm near-black       | warm off-white        | default body text            |
-| `--color-muted-foreground`     | warm mid-grey         | warm mid-tone         | secondary text, captions     |
-| `--color-border`               | soft warm divider     | warm divider          | outlines, dividers           |
-| `--color-ring`                 | softened cream accent | softened cream accent | focus rings                  |
-| `--color-primary`              | cream yellow          | cream yellow (dimmed) | CTA buttons, key actions     |
-| `--color-primary-foreground`   | warm near-black       | deep warm-black       | text on primary              |
-| `--color-secondary`            | muted surface         | muted surface         | secondary buttons            |
-| `--color-secondary-foreground` | body text             | body text             | text on secondary            |
-| `--color-accent`               | light cream accent    | dark cream accent     | hover tints, accent surfaces |
-| `--color-accent-foreground`    | warm near-black       | warm off-white        | text on accent background    |
-| `--color-destructive`          | muted brick-red       | muted brick-red       | errors, destructive actions  |
+| Token                          | Light              | Dark               | Use for                           |
+| ------------------------------ | ------------------ | ------------------ | --------------------------------- |
+| `--color-background`           | fog white          | deep warm charcoal | page surface                      |
+| `--color-card`                 | near-white surface | raised surface     | card, modal background            |
+| `--color-popover`              | near-white surface | raised surface     | dropdown, tooltip                 |
+| `--color-sidebar`              | recessed panel     | recessed panel     | sidebar rail                      |
+| `--color-muted`                | oat tint           | elevated tint      | muted / tinted surface            |
+| `--color-foreground`           | warm near-black    | warm off-white     | default body text                 |
+| `--color-muted-foreground`     | warm mid-grey      | warm mid-tone      | secondary text, captions          |
+| `--color-border`               | soft warm divider  | warm divider       | outlines, dividers                |
+| `--color-ring`                 | warm mid-grey      | warm mid-tone      | focus rings                       |
+| `--color-primary`              | body text          | body text          | primary buttons, selected options |
+| `--color-primary-foreground`   | page background    | page background    | text on primary                   |
+| `--color-secondary`            | muted surface      | muted surface      | secondary buttons                 |
+| `--color-secondary-foreground` | body text          | body text          | text on secondary                 |
+| `--color-accent`               | terracotta         | terracotta         | places, selected day, markers     |
+| `--color-destructive`          | muted brick-red    | muted brick-red    | errors, destructive actions       |
 
 ## Border Radius
 
@@ -201,10 +181,10 @@ Or through Tailwind utilities:
 
 ## Principles
 
-1. **Warm in both modes** — light and dark share the same hue family (H 88–95). Neither mode is cold or neutral.
+1. **Warm in both modes** — light sits on warm fog (H 86–95), dark on a near-black with a trace of warmth (H 65). Neither mode is blue.
 2. **Semantic tokens only in code** — never write a raw `oklch()` literal or a palette value in component files.
-3. **Accent is restrained** — the cream-yellow covers ≤ 5 % of visible area. Primary buttons, focus rings only. Resist using it as a highlight or decoration.
-4. **Low chroma always** — C ≤ 0.015 for backgrounds, C ≤ 0.014 for dark surfaces. If a new neutral color reads as tinted, it is too saturated.
+3. **Accent is restrained** — terracotta marks a place or a choice in small shapes. Hover, selection and buttons use ink and the muted surface.
+4. **Low chroma always** — C ≤ 0.015 for light backgrounds, C ≤ 0.006 for dark surfaces. If a new neutral color reads as tinted, it is too saturated.
 5. **Breathing room** — generous whitespace and relaxed line-height are design decisions, not gaps to fill. Resist the impulse to compress.
 6. **Flat over layered** — prefer border and background contrast to establish depth. Reach for shadow only when an element genuinely floats above the page.
 7. **New oklch literal goes to palette first** — add it to `palette.css` with a descriptive name, then reference it from `tokens.css`.

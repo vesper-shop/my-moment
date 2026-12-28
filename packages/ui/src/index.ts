@@ -27,7 +27,6 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-  DialogBody,
 } from "./components/Dialog";
 
 // AlertDialog (Kobalte)
@@ -46,19 +45,7 @@ export {
 } from "./components/AlertDialog";
 
 // Toast (Kobalte)
-export {
-  Toaster,
-  ToastRoot,
-  ToastContent,
-  ToastTitle,
-  ToastDescription,
-  ToastClose,
-  ToastProgress,
-  toast,
-  showToast,
-  type ToastVariant,
-  type ToastData,
-} from "./components/Toast";
+export { Toaster, toast } from "./components/Toast";
 
 // Select (Kobalte)
 export {

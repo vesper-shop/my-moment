@@ -308,12 +308,12 @@ export function AtlasMap(props: AtlasMapProps) {
       />
 
       <Show when={!ready() && !error()}>
-        <div class="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-2 rounded-lg border border-border bg-background/90 px-3 py-2 text-xs text-muted-foreground shadow-md backdrop-blur-md">
+        <div class="pointer-events-none absolute inset-0 z-20 m-auto flex h-fit w-fit items-center gap-2 rounded-lg border border-border bg-background/90 px-3 py-2 text-xs text-muted-foreground shadow-md backdrop-blur-md">
           <Spinner size="sm" /> Loading map…
         </div>
       </Show>
       <Show when={error()}>
-        <div class="pointer-events-none absolute bottom-3 left-3 z-20 max-w-sm rounded-lg border border-destructive/30 bg-background/90 px-3 py-2 text-xs text-destructive shadow-md backdrop-blur-md">
+        <div class="pointer-events-none absolute inset-0 z-20 m-auto h-fit w-fit max-w-[min(24rem,90%)] rounded-lg border border-destructive/30 bg-background/90 px-3 py-2 text-xs text-destructive shadow-md backdrop-blur-md">
           {error()}
         </div>
       </Show>

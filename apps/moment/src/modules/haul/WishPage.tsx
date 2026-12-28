@@ -1,9 +1,8 @@
 import { Show, For, Match, Switch, createSignal, createEffect, type Accessor } from "solid-js";
-import { Dialog, DialogContent, DialogBody, Button } from "@my-moment/ui";
-import Share2 from "@lucide/solid/icons/share-2";
+import { Dialog, DialogContent, DialogTitle } from "@my-moment/ui";
 import {} from "@tanstack/solid-router";
-import { shareLink } from "~/lib/share";
 import { PageHeader } from "~/components/PageHeader";
+import { ShareButton } from "~/components/ShareButton";
 import { EmptyState } from "~/components/EmptyState";
 import { WishCard } from "./WishCard";
 import type { WishItem } from "~/types";
@@ -20,18 +19,6 @@ export function WishPage(props: WishPageProps) {
 
   const [selectedWish, setSelectedWish] = createSignal<WishItem | null>(null);
   const [showWishDetail, setShowWishDetail] = createSignal(false);
-
-  const shareWishlistLink = () =>
-    void shareLink({
-      url: `${window.location.origin}/wish`,
-      title: "My Wishlist",
-    });
-
-  const shareWishLink = (wishId: string, name?: string) =>
-    void shareLink({
-      url: `${window.location.origin}/wish?item=${wishId}`,
-      title: name,
-    });
 
   createEffect(
     () => ({ data: wishItems(), initialOpenItem: props.initialOpenItem }),
@@ -50,15 +37,10 @@ export function WishPage(props: WishPageProps) {
       <PageHeader
         title="Wishlist"
         actions={
-          <>
-            <button
-              onClick={shareWishlistLink}
-              class="flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label="Share wishlist"
-            >
-              <Share2 size={11} />
-            </button>
-          </>
+          <ShareButton
+            label="Share wishlist"
+            link={{ url: `${window.location.origin}/wish`, title: "My Wishlist" }}
+          />
         }
         subtitle={
           <Show when={wishItems()}>
@@ -103,43 +85,37 @@ export function WishPage(props: WishPageProps) {
 
       <Dialog open={showWishDetail()} onOpenChange={setShowWishDetail}>
         <DialogContent onClose={() => setShowWishDetail(false)}>
-          <DialogBody>
-            <Show when={selectedWish()}>
-              {(item) => (
-                <>
-                  <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-lg font-semibold">{item().name}</h2>
-                    <div class="flex items-center gap-1 ml-2 shrink-0">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        class="size-7 text-muted-foreground hover:text-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
-                        onClick={() => shareWishLink(item().id, item().name)}
-                        aria-label="Share wish"
-                      >
-                        <Share2 size={14} />
-                      </Button>
-                    </div>
+          <Show when={selectedWish()}>
+            {(item) => (
+              <>
+                <div class="flex items-center justify-between gap-2 pr-9">
+                  <DialogTitle class="leading-snug">{item().name}</DialogTitle>
+                  <ShareButton
+                    label="Share wish"
+                    link={{
+                      url: `${window.location.origin}/wish?item=${item().id}`,
+                      title: item().name,
+                    }}
+                  />
+                </div>
+                <Show when={item().imageUrl}>
+                  <div class="overflow-hidden rounded-lg border border-border">
+                    <img
+                      src={item().imageUrl}
+                      alt={item().name}
+                      class="w-full max-h-60 object-cover"
+                    />
                   </div>
-                  <Show when={item().imageUrl}>
-                    <div class="mb-4 rounded-lg overflow-hidden border border-border">
-                      <img
-                        src={item().imageUrl}
-                        alt={item().name}
-                        class="w-full max-h-60 object-cover"
-                      />
-                    </div>
+                </Show>
+                <div class="space-y-3">
+                  <Show when={item().brand}>
+                    <p class="text-sm text-muted-foreground">Brand: {item().brand}</p>
                   </Show>
-                  <div class="space-y-3">
-                    <Show when={item().brand}>
-                      <p class="text-sm text-muted-foreground">Brand: {item().brand}</p>
-                    </Show>
-                    <p class="text-lg font-bold text-primary">{formatPrice(item().price)}</p>
-                  </div>
-                </>
-              )}
-            </Show>
-          </DialogBody>
+                  <p class="text-lg font-bold text-primary">{formatPrice(item().price)}</p>
+                </div>
+              </>
+            )}
+          </Show>
         </DialogContent>
       </Dialog>
     </div>

@@ -32,7 +32,7 @@ export const RATING_CONFIG: Record<Rating, { label: string; color: string; descr
     },
     amazing: {
       label: "Amazing",
-      color: "var(--color-warning)",
+      color: "var(--color-accent)",
       description: "Can't go back after using it",
     },
     godtier: {

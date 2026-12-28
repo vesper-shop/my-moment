@@ -35,6 +35,7 @@ const photos = Array.from({ length: 30 }, (_, index) => ({
 
 /** The built Worker, with Vesper answered here so no request leaves the machine. */
 const test = base.extend<object, { origin: string }>({
+  permissions: ["clipboard-write"],
   origin: [
     async ({}, use) => {
       const { fetch } = globalThis;
@@ -76,6 +77,8 @@ test("a shared link opens its photo and the keyboard moves through the viewer", 
   await page.goto("/?photo=photo-27");
   await expect(page.getByText(/^27 \/ \d+$/)).toBeVisible();
   await expect(page.getByRole("dialog")).toBeFocused();
+  await page.getByRole("button", { name: "Share photo" }).click();
+  await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
   await page.keyboard.press("ArrowLeft");
   await expect(page).toHaveURL(/photo=photo-26$/);
   await page.keyboard.press("Escape");

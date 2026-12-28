@@ -1,11 +1,10 @@
 import { createEffect, createSignal, Show } from "solid-js";
 import { useNavigate, useRouter, useSearch } from "@tanstack/solid-router";
-import Share2 from "@lucide/solid/icons/share-2";
 import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
 import { Segment } from "~/components/Segment";
 import { PageHeader } from "~/components/PageHeader";
+import { ShareButton } from "~/components/ShareButton";
 import { Button, Spinner } from "@my-moment/ui";
-import { shareLink } from "~/lib/share";
 import { MasonryView } from "./MasonryView";
 import { ListView } from "./ListView";
 import { FilterPanel, ActiveFilterChips } from "./FilterPanel";
@@ -57,23 +56,15 @@ export function PhotosRoot(props: PhotosRootProps) {
     },
   );
 
-  const shareGalleryLink = () =>
-    void shareLink({ url: `${window.location.origin}/`, title: "Gallery" });
-
   return (
     <main class="pb-10">
       <PageHeader
         title="Gallery"
         actions={
-          <>
-            <button
-              onClick={shareGalleryLink}
-              class="flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              aria-label="Share gallery"
-            >
-              <Share2 size={11} />
-            </button>
-          </>
+          <ShareButton
+            label="Share gallery"
+            link={{ url: `${window.location.origin}/`, title: "Gallery" }}
+          />
         }
         subtitle={
           <Show

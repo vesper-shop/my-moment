@@ -26,7 +26,7 @@ export function Segment<T extends string>(props: SegmentProps<T>) {
               class={cn(
                 "rounded-sm text-xs font-medium transition-colors",
                 isActive()
-                  ? "bg-card text-foreground shadow-sm"
+                  ? "bg-card text-foreground shadow-sm hover:bg-card"
                   : "text-muted-foreground hover:text-foreground",
               )}
               onClick={() => props.onChange(option.value)}

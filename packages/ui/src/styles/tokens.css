@@ -11,16 +11,15 @@
   --color-muted: oklch(0.94 0.01 88);
   --color-muted-foreground: oklch(0.45 0.012 82);
   --color-border: oklch(0.87 0.008 86);
-  --color-ring: oklch(0.78 0.1 95);
+  --color-ring: var(--color-muted-foreground);
 
-  --color-primary: oklch(0.82 0.12 95);
-  --color-primary-foreground: oklch(0.28 0.025 78);
+  --color-primary: var(--color-foreground);
+  --color-primary-foreground: var(--color-background);
 
   --color-secondary: oklch(0.93 0.006 88);
   --color-secondary-foreground: oklch(0.28 0.012 80);
 
-  --color-accent: oklch(0.88 0.1 95);
-  --color-accent-foreground: oklch(0.26 0.022 78);
+  --color-accent: oklch(0.67 0.13 39);
 
   --color-destructive: oklch(0.55 0.22 25);
   --color-destructive-foreground: oklch(0.985 0 0);
@@ -63,28 +62,21 @@
 }
 
 .dark {
-  --color-background: oklch(0.165 0.014 88);
+  --color-background: oklch(0.165 0.006 65);
   --color-foreground: oklch(0.93 0.008 92);
-  --color-card: oklch(0.205 0.014 88);
+  --color-card: oklch(0.205 0.006 65);
   --color-card-foreground: oklch(0.93 0.008 92);
-  --color-popover: oklch(0.205 0.014 88);
+  --color-popover: oklch(0.205 0.006 65);
   --color-popover-foreground: oklch(0.93 0.008 92);
-  --color-sidebar: oklch(0.185 0.014 88);
+  --color-sidebar: oklch(0.185 0.006 65);
   --color-sidebar-foreground: oklch(0.93 0.008 92);
 
-  --color-muted: oklch(0.24 0.014 88);
-  --color-muted-foreground: oklch(0.62 0.01 88);
-  --color-border: oklch(0.27 0.014 88);
-  --color-ring: oklch(0.72 0.1 93);
+  --color-muted: oklch(0.24 0.006 65);
+  --color-muted-foreground: oklch(0.65 0.006 75);
+  --color-border: oklch(0.27 0.006 65);
 
-  --color-primary: oklch(0.74 0.13 93);
-  --color-primary-foreground: oklch(0.18 0.02 78);
-
-  --color-secondary: oklch(0.24 0.012 80);
+  --color-secondary: oklch(0.24 0.006 65);
   --color-secondary-foreground: oklch(0.92 0.008 90);
-
-  --color-accent: oklch(0.3 0.12 93);
-  --color-accent-foreground: oklch(0.93 0.008 92);
 
   --color-destructive: oklch(0.62 0.2 25);
   --color-destructive-foreground: oklch(0.985 0 0);

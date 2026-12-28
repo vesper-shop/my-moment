@@ -5,9 +5,9 @@ import { omit } from "solid-js";
 const variants = {
   default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm",
   destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
-  outline: "border border-border bg-transparent hover:bg-accent hover:text-accent-foreground",
+  outline: "border border-border bg-transparent hover:bg-muted hover:text-foreground",
   secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-sm",
-  ghost: "hover:bg-accent hover:text-accent-foreground",
+  ghost: "hover:bg-muted hover:text-foreground",
   link: "text-primary underline-offset-4 hover:underline",
 } as const;
 
@@ -31,7 +31,7 @@ export function Button(props: ButtonProps) {
     <button
       {...rest}
       class={cn(
-        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-ring transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-ring ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
         variants[local.variant ?? "default"],
         sizes[local.size ?? "default"],
         local.class,

@@ -75,9 +75,7 @@ export function GoodsCard(props: GoodsCardProps) {
             </Badge>
           </div>
 
-          <h3 class="text-[15px] font-semibold leading-snug truncate group-hover:text-primary transition-colors">
-            {props.item.name}
-          </h3>
+          <h3 class="text-[15px] font-semibold leading-snug truncate">{props.item.name}</h3>
           <Show when={props.item.brand}>
             <p class="text-xs text-muted-foreground mt-0.5 truncate">{props.item.brand}</p>
           </Show>

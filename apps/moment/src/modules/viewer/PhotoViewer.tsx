@@ -2,15 +2,15 @@ import { For, Show, createEffect, createSignal, onSettled } from "solid-js";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import Info from "@lucide/solid/icons/info";
-import Share2 from "@lucide/solid/icons/share-2";
 import X from "@lucide/solid/icons/x";
 import { Button, Dialog, DialogPortal, cn, type ButtonProps } from "@my-moment/ui";
+import { ShareButton } from "~/components/ShareButton";
 import { Thumbhash } from "~/components/Thumbhash";
-import { shareLink } from "~/lib/share";
 import type { PhotoItem } from "~/types";
 import { PhotoDetails } from "./PhotoDetails";
 
 const SWIPE_DISTANCE = 48;
+const CONTROL = "size-11 rounded-full bg-card text-muted-foreground shadow-sm lg:size-9";
 const ARROW = "row-start-1 hidden place-self-center lg:inline-flex";
 
 interface PhotoViewerProps {
@@ -85,17 +85,15 @@ export function PhotoViewer(props: PhotoViewerProps) {
             >
               <Info size={16} />
             </Control>
-            <Control
-              aria-label="Share photo"
-              onClick={() =>
-                void shareLink({
-                  url: `${window.location.origin}/?photo=${encodeURIComponent(photo().id)}`,
-                  title: photo().title,
-                })
-              }
-            >
-              <Share2 size={15} />
-            </Control>
+            <ShareButton
+              variant="outline"
+              class={CONTROL}
+              label="Share photo"
+              link={{
+                url: `${window.location.origin}/?photo=${encodeURIComponent(photo().id)}`,
+                title: photo().title,
+              }}
+            />
           </div>
 
           <div
@@ -157,7 +155,7 @@ export function PhotoViewer(props: PhotoViewerProps) {
                   type="button"
                   aria-label={`Open ${item.title}`}
                   aria-current={index() === props.index ? "true" : "false"}
-                  class="relative size-12 shrink-0 cursor-pointer overflow-hidden rounded-sm ring-ring ring-offset-2 ring-offset-background transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 aria-[current=true]:ring-2"
+                  class="relative size-12 shrink-0 cursor-pointer overflow-hidden rounded-sm ring-foreground ring-offset-2 ring-offset-background transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 aria-[current=true]:ring-2"
                   onClick={() => props.onIndexChange(index())}
                 >
                   <Thumbhash thumbHash={item.thumbHash} class="absolute inset-0 object-cover" />
@@ -185,10 +183,7 @@ function Control(props: ButtonProps) {
       variant="outline"
       size="icon"
       title={props["aria-label"]}
-      class={cn(
-        "size-11 rounded-full bg-card text-muted-foreground shadow-sm lg:size-9",
-        props.class,
-      )}
+      class={cn(CONTROL, props.class)}
     />
   );
 }

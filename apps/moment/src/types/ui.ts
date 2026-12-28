@@ -29,5 +29,4 @@ export interface PhotoDetailsProps {
 export interface ShareLinkOptions {
   url: string;
   title?: string;
-  successMessage?: string;
 }
