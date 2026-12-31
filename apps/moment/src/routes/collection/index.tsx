@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate, useSearch } from "@tanstack/solid-router";
 import { Errored, Loading, Match, Switch, createMemo } from "solid-js";
 import { z } from "zod";
-import { Button, Spinner } from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Spinner } from "@my-design/ui/spinner";
 import { PageHeader } from "~/components/PageHeader";
-import { Segment, type SegmentOption } from "~/components/Segment";
+import { Segment } from "~/components/Segment";
 import { EmptyState } from "~/components/EmptyState";
 import { MusicView, PosterGrid } from "~/modules/collection";
 import type { MediaItem } from "~/types";
@@ -11,7 +12,7 @@ import { publicPageMeta } from "~/lib/seo";
 
 type CollectionSection = "music" | "anime" | "film";
 
-const SECTION_OPTIONS: SegmentOption<CollectionSection>[] = [
+const SECTION_OPTIONS: { value: CollectionSection; label: string }[] = [
   { value: "anime", label: "Anime" },
   { value: "film", label: "Film" },
   { value: "music", label: "Music" },
@@ -56,6 +57,7 @@ function CollectionPage() {
           subtitle="Playlists, anime, films, and the things I love."
           controls={
             <Segment<CollectionSection>
+              label="Section"
               options={SECTION_OPTIONS}
               value={section()}
               onChange={(view) => navigate({ search: { view }, replace: true })}
@@ -86,7 +88,7 @@ function CollectionPage() {
               <Loading
                 fallback={
                   <div class="flex items-center justify-center gap-2 py-20 text-muted-foreground">
-                    <Spinner size="sm" />
+                    <Spinner />
                     <p class="text-sm">Loading...</p>
                   </div>
                 }
@@ -112,7 +114,7 @@ function CollectionPage() {
               <Loading
                 fallback={
                   <div class="flex items-center justify-center gap-2 py-20 text-muted-foreground">
-                    <Spinner size="sm" />
+                    <Spinner />
                     <p class="text-sm">Loading...</p>
                   </div>
                 }

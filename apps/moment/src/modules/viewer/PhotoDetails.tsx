@@ -3,7 +3,7 @@ import Aperture from "@lucide/solid/icons/aperture";
 import Clock from "@lucide/solid/icons/clock";
 import MapPin from "@lucide/solid/icons/map-pin";
 import Scaling from "@lucide/solid/icons/scaling";
-import { DialogTitle } from "@my-moment/ui";
+import { DialogTitle } from "@my-design/ui/dialog";
 import { photoFacts } from "~/lib/camera";
 import type { PhotoDetailsProps } from "~/types";
 import { Fact, Note, Readings } from "./Fact";
@@ -20,7 +20,9 @@ export function PhotoDetails(props: PhotoDetailsProps) {
   return (
     <div class="photo-details flex flex-col justify-between gap-6">
       <div class="space-y-3 lg:min-h-50">
-        <DialogTitle class="font-serif text-2xl leading-tight">{props.photo.title}</DialogTitle>
+        <DialogTitle class="font-serif text-2xl font-semibold leading-tight">
+          {props.photo.title}
+        </DialogTitle>
         <Show when={props.photo.description}>
           <p class="whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
             {props.photo.description}

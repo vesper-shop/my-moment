@@ -1,6 +1,6 @@
 import { For, Show } from "solid-js";
 import MapPin from "@lucide/solid/icons/map-pin";
-import { cn } from "@my-moment/ui";
+import { cn } from "~/lib/cn";
 import { LazyImage } from "~/components/LazyImage";
 import type { AtlasMonth } from "~/types";
 

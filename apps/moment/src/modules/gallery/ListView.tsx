@@ -1,5 +1,6 @@
 import { For, Show, createSignal } from "solid-js";
-import { Card, Badge } from "@my-moment/ui";
+import { Badge } from "@my-design/ui/badge";
+import { Card } from "@my-design/ui/card";
 import { useGallerySettings } from "~/providers/gallery-settings-provider";
 import type { PhotoItem } from "~/types";
 import { EmptyState } from "~/components/EmptyState";
@@ -50,7 +51,7 @@ function PhotoCard(props: { photo: PhotoItem; onClick?: () => void }) {
 
   return (
     <Card
-      class="group flex flex-col gap-2 p-3 backdrop-blur-sm transition-colors hover:border-border/80 sm:h-44 sm:flex-row sm:gap-3"
+      class="group flex flex-col gap-2 p-3 transition-colors hover:border-border/80 sm:h-44 sm:flex-row sm:gap-3"
       role="button"
       tabindex={0}
       onClick={() => props.onClick?.()}

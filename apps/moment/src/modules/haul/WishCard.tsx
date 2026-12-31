@@ -1,5 +1,6 @@
 import { Show } from "solid-js";
-import { Badge, cn } from "@my-moment/ui";
+import { Badge } from "@my-design/ui/badge";
+import { cn } from "~/lib/cn";
 import Heart from "@lucide/solid/icons/heart";
 import { CATEGORY_CONFIG, type WishItem } from "~/types";
 import { formatPrice } from "./utils";
@@ -15,7 +16,7 @@ export function WishCard(props: WishCardProps) {
   return (
     <div
       class={cn(
-        "group flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-card",
+        "group flex h-full flex-col overflow-hidden rounded-xl border border-border/60 bg-surface",
         "transition-all duration-200 hover:border-primary/30 hover:shadow-md hover:-translate-y-0.5",
         "cursor-pointer",
       )}

@@ -1,5 +1,5 @@
 import { Show, For, Match, Switch, createSignal, createEffect, type Accessor } from "solid-js";
-import { Dialog, DialogContent, DialogTitle } from "@my-moment/ui";
+import { Dialog, DialogContent, DialogTitle } from "@my-design/ui/dialog";
 import {} from "@tanstack/solid-router";
 import { PageHeader } from "~/components/PageHeader";
 import { ShareButton } from "~/components/ShareButton";
@@ -84,11 +84,11 @@ export function WishPage(props: WishPageProps) {
       </Switch>
 
       <Dialog open={showWishDetail()} onOpenChange={setShowWishDetail}>
-        <DialogContent onClose={() => setShowWishDetail(false)}>
+        <DialogContent closeLabel="Close" initialFocus="content">
           <Show when={selectedWish()}>
             {(item) => (
               <>
-                <div class="flex items-center justify-between gap-2 pr-9">
+                <div class="-my-2 flex items-center justify-between gap-2 pr-8">
                   <DialogTitle class="leading-snug">{item().name}</DialogTitle>
                   <ShareButton
                     label="Share wish"

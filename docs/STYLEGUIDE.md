@@ -6,12 +6,9 @@ nearby code and keep changes small.
 
 ## Scope
 
-- These rules apply most strictly to production code in `apps/moment/src` and
-  `packages/ui/src`.
-- Dev-only demos under `packages/ui/dev` may use inline layout styles when that keeps
-  examples compact.
-- Theme foundation files (`tokens.css`, `palette.css`, `theme.css`) may define raw
-  CSS variables and hex values; application code should consume semantic tokens.
+- These rules apply most strictly to production code in `apps/moment/src`.
+- Only `src/styles/theme.css` may hold raw color values; application code uses
+  semantic tokens.
 - Official brand artwork may keep its required brand colors.
 
 ## Core Rules
@@ -153,21 +150,21 @@ Fallbacks should describe deliberate product behavior, not hide invalid state.
 
 ## Styling
 
-The project uses Tailwind CSS v4 through `@tailwindcss/vite`. `theme.css` maps
-`--color-*`, `--radius-*`, `--shadow-*`, and `--font-*` tokens to Tailwind utilities.
+The project uses Tailwind CSS v4 through `@tailwindcss/vite`. `@my-design/ui` supplies the
+tokens and maps them to Tailwind utilities; `theme.css` replaces its colors.
 
 - Use semantic token utilities such as `bg-background`, `text-muted-foreground`,
-  `rounded-lg`, and `shadow-sm`.
+  and `rounded-lg`.
 - Do not use raw color utilities such as `bg-gray-100` or `text-blue-500` in
   application code.
-- Do not write bare hex colors outside theme foundation files or official brand SVGs.
+- Do not write bare hex colors outside `theme.css` or official brand SVGs.
 - Prefer Tailwind utilities over `style=` for layout, spacing, typography, color, and
   radius.
 - Use CSS custom properties for dynamic numeric styles:
   `style="--w:{value}%" class="w-[var(--w)]"`.
 - Use arbitrary values only for one-off details outside the scale. Promote repeated
-  values to `tokens.css` and `theme.css`.
-- Compose conditional class strings with `cn()` from `@my-moment/ui`; simple binary
+  values to a token.
+- Compose conditional class strings with `cn()` from `~/lib/cn`; simple binary
   interpolation is fine.
 - Use scoped `<style>` blocks only for selectors or third-party overrides Tailwind
   cannot express cleanly.
@@ -182,7 +179,7 @@ The project uses Tailwind CSS v4 through `@tailwindcss/vite`. `theme.css` maps
   when it is clearer, but keep it inside the owning repository.
 - Use Solid primitives (`createResource`, `createMemo`, `Show`, `Switch`) directly; make
   loading, missing, unauthorized, and failed states distinct.
-- Use `@my-moment/ui` for generic UI primitives.
+- Use `@my-design/ui` for generic UI primitives.
 - Use Cloudflare D1, R2, and KV bindings directly at server boundaries until a wrapper
   has clear value.
 - Use standard library helpers before adding local utilities.

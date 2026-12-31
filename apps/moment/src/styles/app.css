@@ -1,4 +1,6 @@
-@import "@my-moment/ui/styles";
+@import "tailwindcss";
+@import "@my-design/ui/styles/tailwind.css";
+@import "./theme.css";
 
 .atlas-place {
   --marker-color: var(--color-accent);
@@ -58,7 +60,7 @@
   height: 2.75rem;
   padding: 0;
   overflow: hidden;
-  border: 2px solid var(--color-card);
+  border: 2px solid var(--color-surface);
   border-radius: var(--radius-md);
   background: var(--color-muted);
   box-shadow: 0 4px 14px rgb(0 0 0 / 22%);
@@ -78,12 +80,12 @@
   height: 3rem;
   padding: 0;
   overflow: hidden;
-  border: 2px solid var(--color-card);
+  border: 2px solid var(--color-surface);
   border-radius: var(--radius-md);
   background: var(--color-muted);
   box-shadow:
-    4px -4px 0 -2px var(--color-card),
-    8px -8px 0 -4px color-mix(in srgb, var(--color-card) 70%, transparent),
+    4px -4px 0 -2px var(--color-surface),
+    8px -8px 0 -4px color-mix(in srgb, var(--color-surface) 70%, transparent),
     0 4px 14px rgb(0 0 0 / 22%);
   cursor: pointer;
 }

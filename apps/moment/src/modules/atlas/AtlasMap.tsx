@@ -6,7 +6,10 @@ import Globe2 from "@lucide/solid/icons/earth";
 import Images from "@lucide/solid/icons/images";
 import LocateFixed from "@lucide/solid/icons/locate-fixed";
 import MapIcon from "@lucide/solid/icons/map";
-import { Button, Spinner, cn, toast } from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Spinner } from "@my-design/ui/spinner";
+import { toast } from "@my-design/ui/toast";
+import { cn } from "~/lib/cn";
 import { MAPBOX_TOKEN } from "~/lib/map";
 import type { AtlasPoint, PlaceGroup } from "~/types";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -309,11 +312,11 @@ export function AtlasMap(props: AtlasMapProps) {
 
       <Show when={!ready() && !error()}>
         <div class="pointer-events-none absolute inset-0 z-20 m-auto flex h-fit w-fit items-center gap-2 rounded-lg border border-border bg-background/90 px-3 py-2 text-xs text-muted-foreground shadow-md backdrop-blur-md">
-          <Spinner size="sm" /> Loading map…
+          <Spinner /> Loading map…
         </div>
       </Show>
       <Show when={error()}>
-        <div class="pointer-events-none absolute inset-0 z-20 m-auto h-fit w-fit max-w-[min(24rem,90%)] rounded-lg border border-destructive/30 bg-background/90 px-3 py-2 text-xs text-destructive shadow-md backdrop-blur-md">
+        <div class="pointer-events-none absolute inset-0 z-20 m-auto h-fit w-fit max-w-[min(24rem,90%)] rounded-lg border border-error/30 bg-background/90 px-3 py-2 text-xs text-error shadow-md backdrop-blur-md">
           {error()}
         </div>
       </Show>
@@ -323,8 +326,8 @@ export function AtlasMap(props: AtlasMapProps) {
           <div class="inline-flex rounded-full border border-white/20 bg-background/75 p-1 shadow-lg backdrop-blur-md">
             <Button
               variant="ghost"
-              size="icon"
-              class={cn("size-8 rounded-full", projection() !== "globe" && "opacity-35")}
+              size="icon-sm"
+              class={cn("rounded-full", projection() !== "globe" && "opacity-35")}
               onClick={() => changeProjection("globe")}
               aria-label="Globe projection"
             >
@@ -332,8 +335,8 @@ export function AtlasMap(props: AtlasMapProps) {
             </Button>
             <Button
               variant="ghost"
-              size="icon"
-              class={cn("size-8 rounded-full", projection() !== "mercator" && "opacity-35")}
+              size="icon-sm"
+              class={cn("rounded-full", projection() !== "mercator" && "opacity-35")}
               onClick={() => changeProjection("mercator")}
               aria-label="Flat map projection"
             >
@@ -343,7 +346,7 @@ export function AtlasMap(props: AtlasMapProps) {
           <Button
             variant="ghost"
             size="icon"
-            class="size-10 rounded-full border border-white/20 bg-background/75 shadow-lg backdrop-blur-md"
+            class="size-10 min-h-10 rounded-full border border-white/20 bg-background/75 shadow-lg backdrop-blur-md"
             onClick={() => {
               setLocating(true);
               navigator.geolocation.getCurrentPosition(
@@ -377,7 +380,7 @@ export function AtlasMap(props: AtlasMapProps) {
             disabled={locating() || !ready()}
             aria-label="Locate me"
           >
-            <Show when={!locating()} fallback={<Spinner size="sm" />}>
+            <Show when={!locating()} fallback={<Spinner />}>
               <LocateFixed size={17} />
             </Show>
           </Button>

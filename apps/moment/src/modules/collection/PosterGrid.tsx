@@ -50,7 +50,7 @@ export function PosterGrid(props: PosterGridProps) {
                 <For each={section.items}>
                   {(item) => (
                     <div class="group flex flex-col">
-                      <div class="relative aspect-[2/3] overflow-hidden rounded-lg bg-muted shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
+                      <div class="relative aspect-[2/3] overflow-hidden rounded-lg bg-muted transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
                         <Show
                           when={item.imageUrl}
                           fallback={

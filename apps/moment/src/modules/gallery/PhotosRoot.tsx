@@ -4,7 +4,8 @@ import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
 import { Segment } from "~/components/Segment";
 import { PageHeader } from "~/components/PageHeader";
 import { ShareButton } from "~/components/ShareButton";
-import { Button, Spinner } from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Spinner } from "@my-design/ui/spinner";
 import { MasonryView } from "./MasonryView";
 import { ListView } from "./ListView";
 import { FilterPanel, ActiveFilterChips } from "./FilterPanel";
@@ -84,14 +85,18 @@ export function PhotosRoot(props: PhotosRootProps) {
           <>
             <Button
               variant={showFilters() ? "default" : "ghost"}
-              size="icon"
-              class="size-8"
+              size="icon-sm"
               onClick={() => setShowFilters(!showFilters())}
               aria-label="Toggle filters"
             >
               <SlidersHorizontal size={16} />
             </Button>
-            <Segment<ViewMode> options={VIEW_OPTIONS} value={viewMode()} onChange={setViewMode} />
+            <Segment<ViewMode>
+              label="View"
+              options={VIEW_OPTIONS}
+              value={viewMode()}
+              onChange={setViewMode}
+            />
           </>
         }
       />
@@ -119,7 +124,7 @@ export function PhotosRoot(props: PhotosRootProps) {
       <Show when={props.hasMore}>
         <div ref={props.loadMoreRef} class="mt-8 flex justify-center">
           <Button variant="outline" disabled={props.loadingMore} onClick={props.onLoadMore}>
-            <Show when={!props.loadingMore} fallback={<Spinner size="sm" />}>
+            <Show when={!props.loadingMore} fallback={<Spinner />}>
               Load more
             </Show>
           </Button>

@@ -8,7 +8,8 @@ import {
   createEffect,
   type Accessor,
 } from "solid-js";
-import { Dialog, DialogContent, DialogTitle, Button } from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@my-design/ui/dialog";
 import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
 import {} from "@tanstack/solid-router";
 import { PageHeader } from "~/components/PageHeader";
@@ -151,8 +152,7 @@ export function HaulPage(props: HaulPageProps) {
           <>
             <Button
               variant={showFilters() ? "default" : "ghost"}
-              size="icon"
-              class="size-8"
+              size="icon-sm"
               onClick={() => setShowFilters(!showFilters())}
               aria-label="Toggle filters"
             >
@@ -214,11 +214,11 @@ export function HaulPage(props: HaulPageProps) {
       </Switch>
 
       <Dialog open={showDetail()} onOpenChange={setShowDetail}>
-        <DialogContent onClose={() => setShowDetail(false)}>
+        <DialogContent closeLabel="Close" initialFocus="content">
           <Show when={selectedItem()}>
             {(item) => (
               <>
-                <div class="flex items-center justify-between gap-2 pr-9">
+                <div class="-my-2 flex items-center justify-between gap-2 pr-8">
                   <DialogTitle class="leading-snug">{item().name}</DialogTitle>
                   <ShareButton
                     label="Share item"

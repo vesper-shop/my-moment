@@ -1,7 +1,8 @@
 import { Show, createEffect, createSignal, omit } from "solid-js";
 import Check from "@lucide/solid/icons/check";
 import Share2 from "@lucide/solid/icons/share-2";
-import { Button, cn, type ButtonProps } from "@my-moment/ui";
+import { Button, type ButtonProps } from "@my-design/ui/button";
+import { cn } from "~/lib/cn";
 import { shareLink } from "~/lib/share";
 import type { ShareLinkOptions } from "~/types";
 
@@ -31,9 +32,9 @@ export function ShareButton(props: ShareButtonProps) {
     <Button
       type="button"
       variant="ghost"
-      size="icon"
+      size="icon-sm"
       {...rest}
-      class={cn("size-7 text-muted-foreground", props.class)}
+      class={cn("text-muted-foreground", props.class)}
       aria-label={label()}
       title={label()}
       onClick={() => void share()}

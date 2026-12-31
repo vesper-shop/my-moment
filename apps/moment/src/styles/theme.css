@@ -1,0 +1,38 @@
+/* The colors of My Moment, over the ones of @my-design/ui. */
+:root {
+  --shadow-color: oklch(0.22 0.01 80);
+
+  --color-background: oklch(0.98 0.008 95);
+  --color-surface: oklch(0.992 0.002 90);
+  --color-raised: var(--color-surface);
+  --color-muted: oklch(0.94 0.01 88);
+  --color-border: oklch(0.87 0.008 86);
+  --color-border-strong: oklch(0.76 0.01 86);
+  --color-foreground: oklch(0.22 0.012 80);
+  --color-muted-foreground: oklch(0.45 0.012 82);
+  --color-primary: var(--color-foreground);
+  --color-primary-foreground: var(--color-background);
+  --color-accent: oklch(0.67 0.13 39);
+  --color-accent-soft: color-mix(in oklch, var(--color-accent) 30%, transparent);
+  --color-ring: var(--color-muted-foreground);
+  --color-success: oklch(0.45 0.12 145);
+  --color-warning: oklch(0.5 0.14 70);
+  --color-error: oklch(0.55 0.22 25);
+  --color-info: oklch(0.55 0.15 250);
+}
+.dark {
+  --shadow-color: black;
+
+  --color-background: oklch(0.165 0.006 65);
+  --color-surface: oklch(0.205 0.006 65);
+  --color-raised: oklch(0.32 0.006 65);
+  --color-muted: oklch(0.24 0.006 65);
+  --color-border: oklch(0.27 0.006 65);
+  --color-border-strong: oklch(0.4 0.006 65);
+  --color-foreground: oklch(0.93 0.008 92);
+  --color-muted-foreground: oklch(0.65 0.006 75);
+  --color-success: oklch(0.75 0.1 145);
+  --color-warning: oklch(0.78 0.11 80);
+  --color-error: oklch(0.62 0.2 25);
+  --color-info: oklch(0.7 0.12 250);
+}

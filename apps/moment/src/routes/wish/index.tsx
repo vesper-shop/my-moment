@@ -1,7 +1,8 @@
 import { createFileRoute, useSearch } from "@tanstack/solid-router";
 import { Errored, Loading, createMemo, refresh } from "solid-js";
 import { z } from "zod";
-import { Button, Spinner } from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Spinner } from "@my-design/ui/spinner";
 import { EmptyState } from "~/components/EmptyState";
 import { WishPage } from "~/modules/haul";
 import type { WishItem } from "~/types";
@@ -42,7 +43,7 @@ function WishRoutePage() {
       <Loading
         fallback={
           <div class="flex items-center justify-center gap-2 py-20 text-muted-foreground">
-            <Spinner size="sm" />
+            <Spinner />
             <p class="text-sm">Loading...</p>
           </div>
         }

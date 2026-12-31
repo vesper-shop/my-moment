@@ -1,7 +1,8 @@
 import { For, Show } from "solid-js";
 import Check from "@lucide/solid/icons/check";
 import RotateCcw from "@lucide/solid/icons/rotate-ccw";
-import { Tag, cn } from "@my-moment/ui";
+import { Tag } from "@my-design/ui/tag";
+import { cn } from "~/lib/cn";
 import { useGallerySettings } from "~/providers/gallery-settings-provider";
 import type { TagCount } from "~/types";
 
@@ -95,7 +96,7 @@ export function FilterPanel(props: FilterPanelProps) {
                       class={cn(
                         "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         selected()
-                          ? "border-foreground bg-foreground text-background shadow-sm"
+                          ? "border-foreground bg-foreground text-background"
                           : "border-border/80 bg-background/40 text-muted-foreground hover:border-foreground/25 hover:bg-muted hover:text-foreground",
                       )}
                     >
@@ -127,7 +128,7 @@ export function FilterPanel(props: FilterPanelProps) {
               class={cn(
                 "rounded px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 settings().sortOrder === "desc"
-                  ? "bg-muted font-medium text-foreground shadow-sm"
+                  ? "bg-muted font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -140,7 +141,7 @@ export function FilterPanel(props: FilterPanelProps) {
               class={cn(
                 "rounded px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 settings().sortOrder === "asc"
-                  ? "bg-muted font-medium text-foreground shadow-sm"
+                  ? "bg-muted font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
@@ -187,7 +188,7 @@ export function ActiveFilterChips() {
       <div class="flex flex-wrap items-center gap-2">
         <For each={settings().selectedTags}>
           {(tag) => (
-            <Tag variant="secondary" removable onRemove={() => removeTag(tag)}>
+            <Tag removeLabel={`Remove ${tag}`} onRemove={() => removeTag(tag)}>
               {tag}
             </Tag>
           )}

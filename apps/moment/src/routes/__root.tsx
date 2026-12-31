@@ -9,15 +9,11 @@ import ShoppingBag from "@lucide/solid/icons/shopping-bag";
 import Heart from "@lucide/solid/icons/heart";
 import Sun from "@lucide/solid/icons/sun";
 import Moon from "@lucide/solid/icons/moon";
-import {
-  Avatar,
-  Button,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  Toaster,
-  applyTheme,
-} from "@my-moment/ui";
+import { Avatar, AvatarFallback, AvatarImage } from "@my-design/ui/avatar";
+import { Button } from "@my-design/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@my-design/ui/popover";
+import { Toaster } from "@my-design/ui/toast";
+import { revealTheme } from "@my-design/ui/theme";
 import { GallerySettingsProvider } from "~/providers/gallery-settings-provider";
 
 export const Route = createRootRoute({
@@ -54,18 +50,27 @@ const ownerSchema = z.object({ profile: profileSchema.nullable() });
 
 type Profile = z.infer<typeof profileSchema>;
 
+function OwnerAvatar(props: { profile: Profile; size: "sm" | "lg" }) {
+  return (
+    <Avatar size={props.size}>
+      <Show when={props.profile.image}>{(image) => <AvatarImage src={image()} alt="" />}</Show>
+      <AvatarFallback>{props.profile.name.charAt(0).toUpperCase()}</AvatarFallback>
+    </Avatar>
+  );
+}
+
 function OwnerCard(props: { profile: Profile }) {
   return (
-    <Popover placement="bottom-end" gutter={8}>
+    <Popover>
       <PopoverTrigger
         class="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={props.profile.name}
       >
-        <Avatar src={props.profile.image} fallback={props.profile.name} size="sm" />
+        <OwnerAvatar profile={props.profile} size="sm" />
       </PopoverTrigger>
-      <PopoverContent class="w-52">
-        <div class="flex flex-col items-center gap-3 py-1">
-          <Avatar src={props.profile.image} fallback={props.profile.name} size="lg" />
+      <PopoverContent class="w-52" align="end" sideOffset={8} aria-label={props.profile.name}>
+        <div class="flex w-full flex-col items-center gap-3 py-1">
+          <OwnerAvatar profile={props.profile} size="lg" />
           <a
             href={`https://${props.profile.handle}.noted-this.date/`}
             target="_blank"
@@ -86,7 +91,6 @@ function RootLayout() {
 
   const [isDark, setIsDark] = createSignal(false);
   const [profile, setProfile] = createSignal<Profile | null>(null);
-  const [themeBtnEl, setThemeBtnEl] = createSignal<HTMLButtonElement | null>(null);
 
   onSettled(() => {
     void fetch("/api/profile")
@@ -104,10 +108,10 @@ function RootLayout() {
     document.documentElement.classList.toggle("dark", dark);
   });
 
-  const toggleTheme = (btn?: HTMLButtonElement) => {
+  const toggleTheme = (button: Element) => {
     const next = !isDark();
     setIsDark(next);
-    applyTheme(next, btn ?? themeBtnEl());
+    revealTheme(() => document.documentElement.classList.toggle("dark", next), button);
     localStorage.setItem(THEME_KEY, next ? "dark" : "light");
   };
 
@@ -174,9 +178,8 @@ function RootLayout() {
         <div class="flex items-center gap-1">
           <Button
             variant="ghost"
-            size="icon"
-            ref={setThemeBtnEl}
-            class="h-8 w-8 rounded text-muted-foreground"
+            size="icon-sm"
+            class="text-muted-foreground"
             onClick={(e) => toggleTheme(e.currentTarget)}
             aria-label={isDark() ? "Switch to light mode" : "Switch to dark mode"}
           >
@@ -259,9 +262,8 @@ function RootLayout() {
             <div class="flex items-center gap-2 shrink-0">
               <Button
                 variant="ghost"
-                size="icon"
-                ref={setThemeBtnEl}
-                class="h-8 w-8 rounded text-muted-foreground"
+                size="icon-sm"
+                class="text-muted-foreground"
                 onClick={(e) => toggleTheme(e.currentTarget)}
                 aria-label={isDark() ? "Switch to light mode" : "Switch to dark mode"}
               >
@@ -323,7 +325,7 @@ function RootLayout() {
           </GallerySettingsProvider>
         </div>
 
-        <Toaster />
+        <Toaster label="Notifications" closeLabel="Dismiss" />
       </div>
     </div>
   );

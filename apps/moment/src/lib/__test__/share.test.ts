@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { shareLink } from "../share";
 
 const toast = vi.hoisted(() => ({ error: vi.fn() }));
-vi.mock("@my-moment/ui", () => ({ toast }));
+vi.mock("@my-design/ui/toast", () => ({ toast }));
 
 const link = { url: "https://moment.example/?photo=p1", title: "Edinburgh" };
 

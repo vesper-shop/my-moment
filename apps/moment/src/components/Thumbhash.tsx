@@ -1,7 +1,7 @@
 import { createMemo } from "solid-js";
 import type { ComponentProps } from "@solidjs/web";
 import { thumbHashToDataURL } from "thumbhash";
-import { cn } from "@my-moment/ui";
+import { cn } from "~/lib/cn";
 import { omit } from "solid-js";
 import { decompressUint8Array } from "~/lib/thumbhash";
 

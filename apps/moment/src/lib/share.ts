@@ -1,4 +1,4 @@
-import { toast } from "@my-moment/ui";
+import { toast } from "@my-design/ui/toast";
 import type { ShareLinkOptions } from "~/types";
 
 export async function shareLink(options: ShareLinkOptions): Promise<boolean> {

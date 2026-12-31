@@ -1,7 +1,7 @@
 import { createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createVisibilityObserver } from "@solid-primitives/intersection-observer";
-import { cn } from "@my-moment/ui";
+import { cn } from "~/lib/cn";
 import { omit } from "solid-js";
 import { Thumbhash } from "./Thumbhash";
 

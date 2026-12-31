@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/solid-router";
 import { Show, createEffect, createSignal, onCleanup, onSettled } from "solid-js";
 import { z } from "zod";
-import { Spinner, toast } from "@my-moment/ui";
+import { Spinner } from "@my-design/ui/spinner";
+import { toast } from "@my-design/ui/toast";
 import { PhotosRoot } from "~/modules/gallery/PhotosRoot";
 import { photoItemSchema, tagCountSchema, type PhotoItem, type TagCount } from "~/types";
 import { publicPageMeta } from "~/lib/seo";
@@ -117,15 +118,12 @@ function HomePage() {
   );
 
   return (
-    <Show
-      when={!error()}
-      fallback={<p class="py-16 text-center text-sm text-destructive">{error()}</p>}
-    >
+    <Show when={!error()} fallback={<p class="py-16 text-center text-sm text-error">{error()}</p>}>
       <Show
         when={!loading() || photos().length > 0}
         fallback={
           <div class="flex items-center justify-center gap-2 py-20 text-muted-foreground">
-            <Spinner size="sm" />
+            <Spinner />
             <p class="text-sm">Loading...</p>
           </div>
         }

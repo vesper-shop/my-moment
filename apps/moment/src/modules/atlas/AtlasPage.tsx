@@ -6,15 +6,10 @@ import ChevronDown from "@lucide/solid/icons/chevron-down";
 import ChevronLeft from "@lucide/solid/icons/chevron-left";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import X from "@lucide/solid/icons/x";
-import {
-  Button,
-  Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverTrigger,
-  Spinner,
-  cn,
-} from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@my-design/ui/popover";
+import { Spinner } from "@my-design/ui/spinner";
+import { cn } from "~/lib/cn";
 import { PageHeader } from "~/components/PageHeader";
 import { Segment } from "~/components/Segment";
 import { PhotoViewer } from "~/modules/viewer/PhotoViewer";
@@ -135,27 +130,26 @@ export function AtlasPage() {
                 <div class="flex items-center">
                   <Button
                     variant="ghost"
-                    size="icon"
-                    class="size-8 rounded-full"
+                    size="icon-sm"
+                    class="rounded-full"
                     disabled={position() >= months().length - 1}
                     onClick={() => go(months()[position() + 1].month)}
                     aria-label="Previous month"
                   >
                     <ChevronLeft size={16} />
                   </Button>
-                  <Popover placement="bottom">
-                    <PopoverTrigger
-                      as={"div"}
-                      class="flex min-w-36 cursor-pointer items-center justify-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-foreground transition-colors hover:bg-muted"
-                    >
+                  <Popover>
+                    <PopoverTrigger class="flex min-w-36 cursor-pointer items-center justify-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-foreground transition-colors hover:bg-muted">
                       {label(month().month)}
                       <ChevronDown size={14} class="opacity-50" />
                     </PopoverTrigger>
-                    <PopoverContent class="max-h-72 w-52 overflow-y-auto p-1">
+                    <PopoverContent
+                      class="max-h-72 w-52 gap-0 overflow-y-auto p-1"
+                      aria-label="Month"
+                    >
                       <For each={months()}>
                         {(entry) => (
                           <PopoverClose
-                            as={"button"}
                             onClick={() => go(entry.month)}
                             class={cn(
                               "flex w-full items-center justify-between rounded-sm px-2.5 py-1.5 text-sm transition-colors hover:bg-muted",
@@ -173,8 +167,8 @@ export function AtlasPage() {
                   </Popover>
                   <Button
                     variant="ghost"
-                    size="icon"
-                    class="size-8 rounded-full"
+                    size="icon-sm"
+                    class="rounded-full"
                     disabled={position() <= 0}
                     onClick={() => go(months()[position() - 1].month)}
                     aria-label="Next month"
@@ -183,7 +177,12 @@ export function AtlasPage() {
                   </Button>
                 </div>
               </Show>
-              <Segment<AtlasView> options={VIEW_OPTIONS} value={view()} onChange={show} />
+              <Segment<AtlasView>
+                label="View"
+                options={VIEW_OPTIONS}
+                value={view()}
+                onChange={show}
+              />
             </>
           }
           class="mb-4"
@@ -192,13 +191,13 @@ export function AtlasPage() {
 
       <Show
         when={!error()}
-        fallback={<p class="py-16 text-center text-sm text-destructive">{error()}</p>}
+        fallback={<p class="py-16 text-center text-sm text-error">{error()}</p>}
       >
         <Show
           when={!loading()}
           fallback={
             <div class="flex items-center justify-center gap-2 py-20 text-muted-foreground">
-              <Spinner size="sm" />
+              <Spinner />
               <p class="text-sm">Loading...</p>
             </div>
           }
@@ -243,8 +242,8 @@ export function AtlasPage() {
                     <span class="text-muted-foreground">· {points().length} on the map</span>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      class="size-7 rounded-full"
+                      size="icon-sm"
+                      class="rounded-full"
                       onClick={() => show("calendar")}
                       aria-label="Show this day in the calendar"
                     >
@@ -252,8 +251,8 @@ export function AtlasPage() {
                     </Button>
                     <Button
                       variant="ghost"
-                      size="icon"
-                      class="size-7 rounded-full"
+                      size="icon-sm"
+                      class="rounded-full"
                       onClick={() => void navigate({ search: { view: "map" }, replace: true })}
                       aria-label="Show every photo"
                     >

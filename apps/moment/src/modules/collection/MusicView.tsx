@@ -1,7 +1,8 @@
 import { Errored, Loading, Show, createMemo } from "solid-js";
 import ExternalLink from "@lucide/solid/icons/external-link";
 import Music2 from "@lucide/solid/icons/eighth-note";
-import { Button, Spinner } from "@my-moment/ui";
+import { Button } from "@my-design/ui/button";
+import { Spinner } from "@my-design/ui/spinner";
 import { EmptyState } from "~/components/EmptyState";
 import type { MusicResponse } from "~/types";
 
@@ -32,7 +33,7 @@ export function MusicView() {
       <Loading
         fallback={
           <div class="flex items-center justify-center gap-2 py-20 text-muted-foreground">
-            <Spinner size="sm" />
+            <Spinner />
             <p class="text-sm">Loading...</p>
           </div>
         }

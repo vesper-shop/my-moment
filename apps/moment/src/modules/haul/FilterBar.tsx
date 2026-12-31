@@ -1,5 +1,9 @@
 import { Show, For, createSignal } from "solid-js";
-import { Button, Badge, Input, Tag, cn } from "@my-moment/ui";
+import { Badge } from "@my-design/ui/badge";
+import { Button } from "@my-design/ui/button";
+import { Input } from "@my-design/ui/input";
+import { Tag } from "@my-design/ui/tag";
+import { cn } from "~/lib/cn";
 import Search from "@lucide/solid/icons/search";
 import SlidersHorizontal from "@lucide/solid/icons/sliders-horizontal";
 import X from "@lucide/solid/icons/x";
@@ -68,7 +72,7 @@ export function FilterBar(props: FilterBarProps) {
           onInput={(event) => props.store.updateFilter({ search: event.currentTarget.value })}
           placeholder="Search items, brands, categories…"
           aria-label="Search collection"
-          class="h-full rounded-none border-0 bg-transparent pl-10 pr-24 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+          class="h-full border-0 bg-transparent pl-10 pr-24 outline-none"
         />
         <div class="absolute inset-y-0 right-0 flex items-center">
           <Show when={props.store.filter().search}>
@@ -116,7 +120,7 @@ export function FilterBar(props: FilterBarProps) {
                       class={cn(
                         "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isActive()
-                          ? "border-foreground bg-foreground text-background shadow-sm"
+                          ? "border-foreground bg-foreground text-background"
                           : "border-border/80 bg-background/40 text-muted-foreground hover:border-foreground/25 hover:bg-muted hover:text-foreground",
                       )}
                       aria-pressed={isActive() ? "true" : "false"}
@@ -173,7 +177,7 @@ export function FilterBar(props: FilterBarProps) {
                       class={cn(
                         "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isActive()
-                          ? "border-foreground bg-foreground text-background shadow-sm"
+                          ? "border-foreground bg-foreground text-background"
                           : "border-border/80 bg-background/40 text-muted-foreground hover:border-foreground/25 hover:bg-muted hover:text-foreground",
                       )}
                       aria-pressed={isActive() ? "true" : "false"}
@@ -196,7 +200,7 @@ export function FilterBar(props: FilterBarProps) {
                   props.store.resetFilter();
                   setExpanded(false);
                 }}
-                class="h-auto px-2 py-1 text-xs text-muted-foreground"
+                class="text-muted-foreground"
               >
                 <RotateCcw size={12} />
                 Reset all filters
@@ -212,7 +216,7 @@ export function FilterBar(props: FilterBarProps) {
             {(cat) => {
               const config = CATEGORY_CONFIG[cat];
               return (
-                <Tag variant="default" removable onRemove={() => toggleCategory(cat)}>
+                <Tag removeLabel={`Remove ${config.label}`} onRemove={() => toggleCategory(cat)}>
                   {config.label}
                 </Tag>
               );
@@ -243,12 +247,7 @@ export function FilterBar(props: FilterBarProps) {
               {SORT_OPTIONS.find((o) => o.value === props.store.filter().sortBy)?.label}
             </Badge>
           </Show>
-          <Button
-            variant="ghost"
-            size="sm"
-            class="h-auto py-0.5 text-xs"
-            onClick={props.store.resetFilter}
-          >
+          <Button variant="ghost" size="sm" onClick={props.store.resetFilter}>
             <RotateCcw size={10} />
             Clear
           </Button>

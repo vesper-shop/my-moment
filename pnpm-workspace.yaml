@@ -1,5 +1,4 @@
 packages:
-  - "packages/*"
   - "apps/*"
 
 allowBuilds:
@@ -10,6 +9,9 @@ allowBuilds:
   msw: true
   sharp: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - "@my-design/ui"
 
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@8.4.5000

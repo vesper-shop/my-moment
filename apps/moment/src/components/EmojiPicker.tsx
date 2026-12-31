@@ -1,6 +1,6 @@
 import { For, Show, createMemo, createSignal } from "solid-js";
 import Smile from "@lucide/solid/icons/face-slightly-smiling";
-import { Popover, PopoverContent, PopoverTrigger } from "@my-moment/ui";
+import { Popover, PopoverContent, PopoverTrigger } from "@my-design/ui/popover";
 import { EMOJI_PACKS, emojiInputValue } from "~/lib/emojis";
 
 interface EmojiPickerProps {
@@ -20,7 +20,7 @@ export function EmojiPicker(props: EmojiPickerProps) {
   };
 
   return (
-    <Popover open={open()} onOpenChange={setOpen} placement="top-start" gutter={8}>
+    <Popover open={open()} onOpenChange={setOpen}>
       <PopoverTrigger
         class="inline-flex h-7 items-center gap-1.5 rounded px-2 text-xs text-muted-foreground transition-all hover:bg-muted hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Choose an emoji"
@@ -28,7 +28,13 @@ export function EmojiPicker(props: EmojiPickerProps) {
         <Smile size={14} />
         Emoji
       </PopoverTrigger>
-      <PopoverContent class="w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0">
+      <PopoverContent
+        class="w-[min(22rem,calc(100vw-2rem))] overflow-hidden p-0"
+        side="top"
+        align="start"
+        sideOffset={8}
+        aria-label="Emoji"
+      >
         <div class="max-h-60 overflow-y-auto p-2">
           <Show when={activePack()}>
             {(pack) => (

@@ -1,5 +1,7 @@
 import { Show } from "solid-js";
-import { Card, Badge, cn } from "@my-moment/ui";
+import { Badge } from "@my-design/ui/badge";
+import { Card } from "@my-design/ui/card";
+import { cn } from "~/lib/cn";
 import Calendar from "@lucide/solid/icons/calendar";
 import ChevronRight from "@lucide/solid/icons/chevron-right";
 import { CATEGORY_CONFIG, RATING_CONFIG, type GoodsItem } from "~/types";
@@ -19,12 +21,12 @@ export function GoodsCard(props: GoodsCardProps) {
     <Card
       class={cn(
         "group relative cursor-pointer transition-all duration-300 hover:shadow-md hover:-translate-y-0.5",
-        props.compact ? "flex gap-3 p-3" : "flex flex-col",
+        props.compact ? "flex gap-3 p-3" : "flex flex-col gap-0 overflow-hidden p-0",
       )}
       onClick={() => props.onClick?.(props.item)}
     >
       <Show when={!props.compact && props.item.imageUrl}>
-        <div class="aspect-4/3 overflow-hidden bg-muted rounded-t-lg">
+        <div class="aspect-4/3 overflow-hidden bg-muted">
           <img
             src={props.item.imageUrl}
             alt={props.item.name}

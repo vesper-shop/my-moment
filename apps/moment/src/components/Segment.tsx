@@ -1,41 +1,25 @@
 import { For } from "solid-js";
-import { Button, cn } from "@my-moment/ui";
+import { SegmentedControl, SegmentedControlItem } from "@my-design/ui/segmented-control";
 
-export interface SegmentOption<T extends string> {
-  value: T;
+interface SegmentProps<T extends string> {
   label: string;
-}
-
-export interface SegmentProps<T extends string> {
-  options: SegmentOption<T>[];
+  options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
-  class?: string;
 }
 
 export function Segment<T extends string>(props: SegmentProps<T>) {
   return (
-    <div class={cn("inline-flex rounded-md border border-border bg-muted p-0.5", props.class)}>
+    <SegmentedControl
+      aria-label={props.label}
+      value={props.value}
+      onValueChange={(value) => value !== null && props.onChange(value)}
+    >
       <For each={props.options}>
-        {(option) => {
-          const isActive = () => option.value === props.value;
-          return (
-            <Button
-              variant="ghost"
-              size="sm"
-              class={cn(
-                "rounded-sm text-xs font-medium transition-colors",
-                isActive()
-                  ? "bg-card text-foreground shadow-sm hover:bg-card"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-              onClick={() => props.onChange(option.value)}
-            >
-              {option.label}
-            </Button>
-          );
-        }}
+        {(option) => (
+          <SegmentedControlItem value={option.value}>{option.label}</SegmentedControlItem>
+        )}
       </For>
-    </div>
+    </SegmentedControl>
   );
 }

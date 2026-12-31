@@ -1,5 +1,5 @@
 import { Show } from "solid-js";
-import { cn } from "@my-moment/ui";
+import { cn } from "~/lib/cn";
 import type { PageHeaderProps } from "~/types";
 
 export function PageHeader(props: PageHeaderProps) {
