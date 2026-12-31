@@ -76,6 +76,12 @@ test("a shared link opens its photo and the keyboard moves through the viewer", 
 }) => {
   await page.goto("/?photo=photo-27");
   await expect(page.getByText(/^27 \/ \d+$/)).toBeVisible();
+  await expect(page).toHaveTitle("Photo 27 — My Moment");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", /photo=photo-27$/);
+  await expect(page.locator("meta[property='og:title']")).toHaveAttribute(
+    "content",
+    "Photo 27 — My Moment",
+  );
   await expect(page.getByRole("dialog")).toBeFocused();
   await page.getByRole("button", { name: "Share photo" }).click();
   await expect(page.getByRole("button", { name: "Link copied" })).toBeVisible();
@@ -83,6 +89,8 @@ test("a shared link opens its photo and the keyboard moves through the viewer", 
   await expect(page).toHaveURL(/photo=photo-26$/);
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/\/$/);
+  await expect(page).toHaveTitle("My Moment — 私の瞬間");
+  await expect(page.locator("link[rel=canonical]")).toHaveCount(0);
 });
 
 test("recorded and missing details of a photo", async ({ page }) => {
@@ -141,4 +149,13 @@ test("the theme choice survives a reload", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+});
+
+test("only assets that exist are cached for a year", async ({ page }) => {
+  const script = page.waitForResponse((response) => /\/assets\/.+\.js$/.test(response.url()));
+  await page.goto("/");
+  expect((await script).headers()["cache-control"]).toContain("immutable");
+  const missing = await page.request.get("/assets/missing.js");
+  expect(missing.status()).toBe(404);
+  expect(JSON.stringify(missing.headers())).not.toContain("immutable");
 });

@@ -17,6 +17,7 @@ export function MasonryPhotoItem(props: MasonryPhotoItemProps) {
       class="group relative w-full cursor-pointer overflow-hidden bg-muted text-left"
       style={{ "padding-top": `${(100 * photo().height) / photo().width}%` }}
       onClick={() => props.onClick?.()}
+      aria-label={photo().title}
     >
       <LazyImage
         src={photo().thumbnailUrl}

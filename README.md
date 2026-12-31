@@ -57,4 +57,4 @@ Vesper mocked, so neither the network nor the live cache is touched.
 
 ## License
 
-[AGPL-v3](LICENSE)
+Code: [AGPL-v3](LICENSE). Photos: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), credited to Pleasure1234.

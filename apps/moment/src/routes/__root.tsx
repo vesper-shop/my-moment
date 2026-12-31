@@ -1,4 +1,5 @@
-import { createEffect, createSignal, onSettled, Show } from "solid-js";
+import { createSignal, onSettled, Show } from "solid-js";
+import { useHead, type HeadTag } from "@solidjs/web";
 import { z } from "zod";
 import { createRootRoute, HeadContent, Link, Outlet, useRouter } from "@tanstack/solid-router";
 import Images from "@lucide/solid/icons/images";
@@ -86,6 +87,27 @@ function OwnerCard(props: { profile: Profile }) {
   );
 }
 
+const HEAD_TAGS: HeadTag["tag"][] = ["title", "meta", "link", "script"];
+
+/** The Worker's head describes the opened photo or item, which route heads cannot see. */
+function EntryHead() {
+  const router = useRouter();
+  const entry = router.state.location.href;
+  const tags = HEAD_TAGS.flatMap((tag) =>
+    Array.from(document.head.querySelectorAll(`${tag}[data-static-head]`), (element) => {
+      element.remove();
+      element.removeAttribute("data-static-head");
+      const attributes = Array.from(element.attributes, ({ name, value }) => [name, value]);
+      return {
+        tag,
+        props: { ...Object.fromEntries(attributes), children: element.textContent },
+      };
+    }),
+  );
+  useHead(() => (router.state.location.href === entry ? tags : []));
+  return null;
+}
+
 function RootLayout() {
   const router = useRouter();
 
@@ -116,42 +138,6 @@ function RootLayout() {
   };
 
   const currentPath = () => router.state.location.pathname ?? "/";
-  let initialPath: string | undefined;
-  let hasNavigated = false;
-
-  onSettled(() => {
-    initialPath = currentPath();
-    queueMicrotask(() => {
-      const staticElements = document.head.querySelectorAll<HTMLElement>("[data-static-head]");
-      staticElements.forEach((element) => {
-        const isShadowed = Array.from(document.head.children).some((candidate) => {
-          if (candidate === element || candidate.hasAttribute("data-static-head")) return false;
-          if (candidate.tagName !== element.tagName) return false;
-          if (element.tagName === "TITLE") return true;
-          if (element.tagName === "META") {
-            return (
-              candidate.getAttribute("name") === element.getAttribute("name") &&
-              candidate.getAttribute("property") === element.getAttribute("property")
-            );
-          }
-          return (
-            element.tagName === "LINK" &&
-            candidate.getAttribute("rel") === element.getAttribute("rel")
-          );
-        });
-        if (isShadowed) element.remove();
-      });
-    });
-  });
-
-  createEffect(currentPath, (path) => {
-    if (!initialPath) return;
-    if (path !== initialPath) hasNavigated = true;
-    if (!hasNavigated) return;
-    queueMicrotask(() => {
-      document.head.querySelectorAll("[data-static-head]").forEach((element) => element.remove());
-    });
-  });
 
   const isAtlas = () => currentPath() === "/atlas" || currentPath().startsWith("/atlas/");
   const isMusicView = () => {
@@ -171,6 +157,7 @@ function RootLayout() {
       class="min-h-screen bg-background text-foreground font-sans overflow-x-hidden overflow-y-auto"
     >
       <HeadContent />
+      <EntryHead />
       <header class="sticky top-0 z-30 flex items-center justify-between px-4 h-12 bg-background/95 backdrop-blur-sm border-b border-border lg:hidden">
         <div class="flex items-center gap-2">
           <span class="font-serif font-semibold text-foreground tracking-tight">my moment</span>

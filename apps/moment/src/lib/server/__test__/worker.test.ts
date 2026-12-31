@@ -52,6 +52,7 @@ const vesper = {
     },
   ],
   crop: true,
+  image: () => bytes("image/jpeg"),
 };
 
 const json = (value: unknown, status = 200) => Response.json(value, { status });
@@ -64,7 +65,7 @@ async function route(input: string | URL | Request, init: RequestInit = {}) {
   if (url.origin === "https://noted-this.date") {
     if (url.pathname === "/api/photos")
       return json(url.searchParams.get("before") === "older" ? vesper.pages[1] : vesper.pages[0]);
-    if (url.pathname.startsWith("/api/photos/")) return bytes("image/jpeg");
+    if (url.pathname.startsWith("/api/photos/")) return vesper.image();
     if (url.pathname === "/api/workspace")
       return auth === "Bearer vesper-token"
         ? json({
@@ -110,6 +111,7 @@ beforeEach(() => {
   kv = memoryKv();
   caches = memoryCaches();
   vesper.crop = true;
+  vesper.image = () => bytes("image/jpeg");
   ownerImage = null;
   runtime.waitUntil.mockReset();
   vi.stubGlobal("fetch", vi.fn(route));
@@ -227,6 +229,21 @@ describe("photo API", () => {
     expect(reads()).toBe(1);
   });
 
+  it.each([
+    [429, 503, "60"],
+    [503, 503, null],
+    [500, 502, null],
+    [401, 502, null],
+  ])("Vesper status %i as %i", async (status, expected, retryAfter) => {
+    const headers = new Headers(retryAfter === null ? {} : { "retry-after": retryAfter });
+    vesper.image = () => new Response("refused", { status, headers });
+    const failed = await request("/api/photos/p1/large?v=4f1d");
+    expect(failed.status).toBe(expected);
+    expect(failed.headers.get("retry-after")).toBe(retryAfter);
+    vesper.image = () => bytes("image/jpeg");
+    expect((await request("/api/photos/p1/large?v=4f1d")).status).toBe(200);
+  });
+
   it("current copy for embeds and replaced versions", async () => {
     for (const [path, target] of [
       ["/api/photos/p1/original", "/api/photos/p1/large?v=4f1d"],
@@ -321,7 +338,7 @@ describe("owner profile", () => {
   });
 
   it("fails when Vesper refuses the token", async () => {
-    expect((await request("/api/profile", { VESPER_TOKEN: "revoked" })).status).toBe(500);
+    expect((await request("/api/profile", { VESPER_TOKEN: "revoked" })).status).toBe(502);
     expect(kv.values.has("vesper:owner-card")).toBe(false);
   });
 });

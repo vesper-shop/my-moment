@@ -1,3 +1,4 @@
+import { HTTPException } from "hono/http-exception";
 import { z } from "zod";
 import type { WorkerBindings } from "~/types";
 
@@ -16,15 +17,20 @@ export const profileSchema = z.object({
   image: z.string().nullable(),
 });
 
-export class VesperError extends Error {}
-
 export async function vesperFetch(env: WorkerBindings, path: string) {
   const response = await fetch(`${VESPER_ORIGIN}${path}`, {
     headers: { ...HEADERS, authorization: `Bearer ${env.VESPER_TOKEN}` },
   });
-  if (!response.ok)
-    throw new VesperError(`${path}: ${response.status} ${(await response.text()).slice(0, 200)}`);
-  return response;
+  if (response.ok) return response;
+  console.error(`${path}: ${response.status} ${(await response.text()).slice(0, 200)}`);
+  const busy = response.status === 429 || response.status === 503;
+  const retryAfter = response.headers.get("retry-after");
+  throw new HTTPException(busy ? 503 : 502, {
+    res: Response.json(
+      { error: "Vesper unavailable" },
+      { headers: retryAfter === null ? {} : { "retry-after": retryAfter } },
+    ),
+  });
 }
 
 /** The owner card: the workspace behind VESPER_TOKEN, cached for an hour. */

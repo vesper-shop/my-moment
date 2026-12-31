@@ -208,11 +208,14 @@ app.get("*", async (c) => {
   if (!c.env.ASSETS) return c.notFound();
 
   const url = new URL(c.req.url);
-  if (
-    url.pathname.startsWith("/@") ||
-    url.pathname.startsWith("/assets/") ||
-    /\.[a-zA-Z0-9]+$/.test(url.pathname)
-  ) {
+  if (url.pathname.startsWith("/assets/")) {
+    const asset = await c.env.ASSETS.fetch(c.req.raw);
+    if (!asset.ok) return asset;
+    const response = new Response(asset.body, asset);
+    response.headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    return response;
+  }
+  if (url.pathname.startsWith("/@") || /\.[a-zA-Z0-9]+$/.test(url.pathname)) {
     return c.env.ASSETS.fetch(c.req.raw);
   }
 

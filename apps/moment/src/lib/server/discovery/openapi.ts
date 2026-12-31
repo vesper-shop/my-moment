@@ -44,7 +44,7 @@ export function openApi(origin: string) {
       title: `${SITE_NAME} API`,
       version: "1.0.0",
       description:
-        "Read-only and public. Photos come from the Vesper journal @yiming1234. Image paths in responses are relative to the site origin.",
+        "Read-only and public. Photos come from the Vesper journal @yiming1234. Image paths in responses are relative to the site origin. Requests that have to reach Vesper answer 503 while it is busy, with Retry-After when known, and 502 when it fails.",
     },
     servers: [{ url: origin }],
     security: [],

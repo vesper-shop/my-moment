@@ -47,6 +47,10 @@ describe("discovery documents", () => {
       contentUrl: "https://moment.example/api/photos/photo/large?v=4f1d",
       encodingFormat: "image/jpeg",
       contentLocation: { name: "Whitby" },
+      creditText: "Pleasure1234",
+      copyrightNotice: "© Pleasure1234",
+      license: "https://creativecommons.org/licenses/by-nc/4.0/",
+      acquireLicensePage: "https://kawa.ee/",
     });
   });
 });

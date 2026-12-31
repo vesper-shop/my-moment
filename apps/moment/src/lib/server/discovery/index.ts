@@ -208,6 +208,10 @@ export function photoJsonLd(photo: PhotoItem, origin: string): JsonObject {
     height: photo.height,
     dateCreated: photo.date,
     creator: SITE_AUTHOR,
+    creditText: SITE_AUTHOR.name,
+    copyrightNotice: `© ${SITE_AUTHOR.name}`,
+    license: "https://creativecommons.org/licenses/by-nc/4.0/",
+    acquireLicensePage: SITE_AUTHOR.url,
     ...(photo.tags.length > 0 ? { keywords: photo.tags } : {}),
     ...(photo.geo
       ? {
